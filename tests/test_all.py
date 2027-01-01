@@ -498,7 +498,7 @@ class TestKeyedSources(unittest.TestCase):
             sources, _ = fetch.load_sources()
         finally:
             common.http = orig
-        self.assertEqual([d["provider"] for d in fetch.NOT_CONFIGURED], ["jooble"])
+        self.assertEqual(sorted(d["provider"] for d in fetch.NOT_CONFIGURED), ["email", "jooble"])  # email = the mailbox login check
         self.assertEqual(fetch.NOT_CONFIGURED[0]["missing"], ["JOOBLE_API_KEY"])
         self.assertFalse([s for s in sources if s["provider"] == "jooble"])
 
@@ -573,7 +573,7 @@ class TestEmailFramework(unittest.TestCase):
 
     def test_every_sender_is_off_until_a_parser_exists(self):
         custom = json.loads((ROOT / "custom.json").read_text(encoding="utf-8"))["sources"]
-        em = {c["company"]: c for c in custom if c["provider"] == "email"}
+        em = {c["company"]: c for c in custom if c["provider"] == "email" and c["company"] != mailbox_alerts.LOGIN_CHECK}
         self.assertEqual(sorted(em), sorted(self.names))
         self.assertTrue(all(c["enabled"] is False and c["ref"] == c["company"] for c in em.values()))
         from email_parsers import PARSERS
