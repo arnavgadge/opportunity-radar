@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01T11:50:56+00:00",
+  "generated": "2027-01-01T11:57:33+00:00",
   "sources": [
     {
       "key": "workday|Cadence",
@@ -22,6 +22,14 @@
       "last_success": "2027-01-01T08:13:03+00:00",
       "raw_count": 162,
       "kept": 14
+    },
+    {
+      "key": "email|Mailbox login check",
+      "company": "Mailbox login check",
+      "provider": "email",
+      "status": "not_configured",
+      "error": "not configured: set GMAIL_ADDRESS and GMAIL_APP_PASSWORD (GitHub Secret / environment variable); no request was made",
+      "kept": 0
     },
     {
       "key": "jooble|Jooble",

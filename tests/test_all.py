@@ -592,7 +592,7 @@ class TestEmailFramework(unittest.TestCase):
             imaplib.IMAP4_SSL = real
 
     def test_secrets_are_required_from_the_environment(self):
-        self.assertEqual(mailbox_alerts.ENV, ["GMAIL_USER", "GMAIL_APP_PASSWORD"])
+        self.assertEqual(mailbox_alerts.ENV, ["GMAIL_ADDRESS", "GMAIL_APP_PASSWORD"])
 
     def test_sender_must_match_exactly_not_as_a_substring(self):
         ok = ["alerts@sender.invalid"]
@@ -613,6 +613,25 @@ class TestEmailFramework(unittest.TestCase):
         out, closed = lifecycle.merge([l("email|Shine|1"), l("feed|X|1")], {"email|Shine": keep, "feed|X": keep}, now, cfg,
                                       {"email|Shine", "feed|X"}, set(), {"email|Shine", "feed|X"})
         self.assertEqual([c["id"] for c in closed], ["email|Shine|1"])  # 37 days old: past 30, inside 45
+
+    def test_failed_login_raises_a_readable_error_without_leaking_secrets(self):
+        import imaplib, os
+        class Box:  # stands in for the IMAP server; the library call is the only thing faked
+            def __init__(self, *a, **k): pass
+            def login(self, u, p): raise imaplib.IMAP4.error(f"[AUTHENTICATIONFAILED] rejected {p} for {u}")
+            def logout(self): pass
+        real, env = imaplib.IMAP4_SSL, dict(os.environ)
+        imaplib.IMAP4_SSL = Box
+        os.environ.update(GMAIL_ADDRESS="who@sender.invalid", GMAIL_APP_PASSWORD="hunter2")
+        try:
+            with self.assertRaises(RuntimeError) as cm:
+                mailbox_alerts.fetch(mailbox_alerts.LOGIN_CHECK, {})
+        finally:
+            imaplib.IMAP4_SSL = real
+            os.environ.clear(); os.environ.update(env)
+        self.assertIn("login failed", str(cm.exception))
+        self.assertNotIn("hunter2", str(cm.exception))
+        self.assertNotIn("who@sender.invalid", str(cm.exception))
 
 
 if __name__ == "__main__":

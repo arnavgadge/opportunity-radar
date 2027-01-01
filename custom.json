@@ -75,7 +75,7 @@
       "confirmed": true,
       "enabled": false,
       "disabled_reason": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
-      "note": "Phase 6 alert-email source; needs GMAIL_USER and GMAIL_APP_PASSWORD."
+      "note": "Phase 6 alert-email source; needs GMAIL_ADDRESS and GMAIL_APP_PASSWORD."
     },
     {
       "company": "Naukri",
@@ -84,7 +84,7 @@
       "confirmed": true,
       "enabled": false,
       "disabled_reason": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
-      "note": "Phase 6 alert-email source; needs GMAIL_USER and GMAIL_APP_PASSWORD."
+      "note": "Phase 6 alert-email source; needs GMAIL_ADDRESS and GMAIL_APP_PASSWORD."
     },
     {
       "company": "Indeed",
@@ -93,7 +93,7 @@
       "confirmed": true,
       "enabled": false,
       "disabled_reason": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
-      "note": "Phase 6 alert-email source; needs GMAIL_USER and GMAIL_APP_PASSWORD."
+      "note": "Phase 6 alert-email source; needs GMAIL_ADDRESS and GMAIL_APP_PASSWORD."
     },
     {
       "company": "Glassdoor",
@@ -102,7 +102,7 @@
       "confirmed": true,
       "enabled": false,
       "disabled_reason": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
-      "note": "Phase 6 alert-email source; needs GMAIL_USER and GMAIL_APP_PASSWORD."
+      "note": "Phase 6 alert-email source; needs GMAIL_ADDRESS and GMAIL_APP_PASSWORD."
     },
     {
       "company": "Foundit",
@@ -111,7 +111,7 @@
       "confirmed": true,
       "enabled": false,
       "disabled_reason": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
-      "note": "Phase 6 alert-email source; needs GMAIL_USER and GMAIL_APP_PASSWORD."
+      "note": "Phase 6 alert-email source; needs GMAIL_ADDRESS and GMAIL_APP_PASSWORD."
     },
     {
       "company": "Wellfound",
@@ -120,7 +120,7 @@
       "confirmed": true,
       "enabled": false,
       "disabled_reason": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
-      "note": "Phase 6 alert-email source; needs GMAIL_USER and GMAIL_APP_PASSWORD."
+      "note": "Phase 6 alert-email source; needs GMAIL_ADDRESS and GMAIL_APP_PASSWORD."
     },
     {
       "company": "Instahyre",
@@ -129,7 +129,7 @@
       "confirmed": true,
       "enabled": false,
       "disabled_reason": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
-      "note": "Phase 6 alert-email source; needs GMAIL_USER and GMAIL_APP_PASSWORD."
+      "note": "Phase 6 alert-email source; needs GMAIL_ADDRESS and GMAIL_APP_PASSWORD."
     },
     {
       "company": "Cutshort",
@@ -138,7 +138,7 @@
       "confirmed": true,
       "enabled": false,
       "disabled_reason": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
-      "note": "Phase 6 alert-email source; needs GMAIL_USER and GMAIL_APP_PASSWORD."
+      "note": "Phase 6 alert-email source; needs GMAIL_ADDRESS and GMAIL_APP_PASSWORD."
     },
     {
       "company": "Hirist",
@@ -147,7 +147,7 @@
       "confirmed": true,
       "enabled": false,
       "disabled_reason": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
-      "note": "Phase 6 alert-email source; needs GMAIL_USER and GMAIL_APP_PASSWORD."
+      "note": "Phase 6 alert-email source; needs GMAIL_ADDRESS and GMAIL_APP_PASSWORD."
     },
     {
       "company": "Shine",
@@ -156,7 +156,15 @@
       "confirmed": true,
       "enabled": false,
       "disabled_reason": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
-      "note": "Phase 6 alert-email source; needs GMAIL_USER and GMAIL_APP_PASSWORD."
+      "note": "Phase 6 alert-email source; needs GMAIL_ADDRESS and GMAIL_APP_PASSWORD."
+    },
+    {
+      "company": "Mailbox login check",
+      "provider": "email",
+      "ref": "Mailbox login check",
+      "confirmed": true,
+      "enabled": true,
+      "note": "Logs in to the alerts Gmail (read-only) and reads nothing; needs GMAIL_ADDRESS and GMAIL_APP_PASSWORD. Failure shows on the Sources tab and never fails the workflow."
     }
   ]
 }
