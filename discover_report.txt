@@ -1,0 +1,83 @@
+DISCOVERY REPORT  (2027-01-01)  companies in companies.txt: 470
+Companies with at least one board found: 149   NOT FOUND: 321
+
+== Found per provider (boards | total listings | listings whose location text matches India) ==
+  greenhouse  boards=102  confirmed-by-name=102  listings=13955   india-matching=819
+  lever       boards=18   confirmed-by-name=0    listings=2012    india-matching=351
+  ashby       boards=23   confirmed-by-name=0    listings=2624    india-matching=71
+  workable    boards=4    confirmed-by-name=4    listings=333     india-matching=7
+  recruitee   boards=1    confirmed-by-name=1    listings=2       india-matching=0
+  workday     boards=7    confirmed-by-name=0    listings=4009    india-matching=n/a (Workday: 'N Locations' needs detail call)
+  workday: probed 177/470 companies so far (slow: shared 2.5 s rate limit, ~15 s/company). Run 'python scripts/discover.py' again to resume.
+  amazon      custom.json (own search API), not guessed
+  smartrecruiters  NOT probed: api.smartrecruiters.com/robots.txt disallows all crawlers except LinkedInBot
+
+== SPOT-CHECK list (board exists but the API does not name the company; confirm the company/board match) ==
+  Airwallex                        ashby      airwallex                                     516 listings, e.g. 'Technical Account Manager, Enterprise'
+  Apollo.io                        ashby      apollo                                        28 listings, e.g. 'Compensation Manager'  [LOW CONFIDENCE: slug is only part of the name]
+  AppFolio                         ashby      appfolio                                      35 listings, e.g. 'Growth Account Executive, Emerging'
+  Applied Intuition                ashby      applied                                       233 listings, e.g. 'System Designer'  [LOW CONFIDENCE: slug is only part of the name]
+  CRED                             lever      cred                                          12 listings, e.g. 'area collections manager -jaipur - Recoveries'
+  Cadence                          workday    cadence.wd1.myworkdayjobs.com/External_Careers 638 listings, e.g. 'Mixed-Signal, Sr Principal Design Engineer'
+  Capital One                      lever      capital                                       37 listings, e.g. 'Application Security Architect'  [LOW CONFIDENCE: slug is only part of the name]
+  Capital One                      workday    capitalone.wd12.myworkdayjobs.com/Capital_One 1932 listings, e.g. 'Investment Banking Summer Internship Analyst - TripleTree - Summer 2028'
+  Circle                           ashby      circle                                        4 listings, e.g. 'Director of Strategic Partnerships'
+  Compass                          workday    compass.wd501.myworkdayjobs.com/Radian_External_Career_Site 2 listings, e.g. 'Pricing Intern (Summer 2027) Must sit 1-2 days in office within Greater Philadelphia'
+  Criteo                           workday    criteo.wd3.myworkdayjobs.com/CentraleSupelec2026 1 listings, e.g. 'Machine Learning Engineer Intern'
+  DXC Technology                   workday    dxctechnology.wd1.myworkdayjobs.com/DXCJobs   1357 listings, e.g. 'Technical Support (San Jose, CA - ON SITE)'
+  Dataminr                         workday    dataminr.wd12.myworkdayjobs.com/Dataminr      28 listings, e.g. 'Field Marketing Associate - EMEA & APAC (6-month FTC)'
+  Deliveroo                        ashby      deliveroo                                     13 listings, e.g. 'Warehouse Supervisor'
+  Google                           workday    google.wd501.myworkdayjobs.com/GOCJobs        51 listings, e.g. 'Technical Delivery Manager - Applied AI and Engineering'
+  Hive                             lever      hive                                          76 listings, e.g. 'Account Executive'
+  Houzz                            lever      houzz                                         9 listings, e.g. 'Customer Growth Manager'
+  Jane Street                      ashby      jane                                          21 listings, e.g. 'Sr. IT Identity & Access Management Engineer'  [LOW CONFIDENCE: slug is only part of the name]
+  Jump Trading                     ashby      jump                                          3 listings, e.g. 'Join the Jump Product & Design Talent Pool '  [LOW CONFIDENCE: slug is only part of the name]
+  LinkedIn                         lever      linkedin                                      23 listings, e.g. 'Anirban jobReq 3 - public'
+  Mapbox                           ashby      mapbox                                        35 listings, e.g. 'Solutions Architect, Automotive '
+  Meesho                           lever      meesho                                        61 listings, e.g. 'AM/ Manager - Risk & Decision Science'
+  Mindtickle                       lever      mindtickle                                    16 listings, e.g. 'AI Product Engineer'
+  Navi                             ashby      navi                                          5 listings, e.g. 'Founding Software Engineer'
+  Notion                           ashby      notion                                        174 listings, e.g. 'Head of Global Security Assurance'
+  OpenAI                           ashby      openai                                        875 listings, e.g. 'Technical Program Manager, Compute Infrastructure'
+  Palantir Technologies            lever      palantir                                      315 listings, e.g. 'Administrative Business Partner'  [LOW CONFIDENCE: slug is only part of the name]
+  Patreon                          ashby      patreon                                       10 listings, e.g. 'Porto Site Lead'
+  Paytm                            lever      paytm                                         189 listings, e.g. 'Account Director - Agentic AI Enterprise Sales'
+  Pocket Gems                      ashby      pocket                                        14 listings, e.g. 'Engineering Generalist - Product Impact (Full Stack)'  [LOW CONFIDENCE: slug is only part of the name]
+  Poshmark                         ashby      poshmark                                      28 listings, e.g. 'Software Engineer II, Cloud Platform'
+  Pure Storage                     ashby      pure                                          5 listings, e.g. 'Founding GTM Leader (Sales)'  [LOW CONFIDENCE: slug is only part of the name]
+  Quora                            ashby      quora                                         6 listings, e.g. 'Detection & CorpSec Engineer (Remote)'
+  Sentry                           ashby      sentry                                        32 listings, e.g. 'Staff Software Engineer, AI Platform'
+  Snowflake                        ashby      snowflake                                     390 listings, e.g. 'Field Marketing Manager, Germany'
+  Tekion                           ashby      tekion                                        44 listings, e.g. 'Associate Principal Graphic Designer'
+  ThoughtWorks                     ashby      thoughtworks                                  45 listings, e.g. 'Graduate Developer (Associate)'
+  Tiger Analytics                  ashby      tiger                                         4 listings, e.g. 'Infrastructure Engineer'  [LOW CONFIDENCE: slug is only part of the name]
+  Toptal                           lever      toptal                                        10 listings, e.g. 'Chief Technology Officer'
+  Turvo                            lever      turvo                                         5 listings, e.g. 'Engineering Manager - Data'
+  UiPath                           ashby      uipath                                        104 listings, e.g. 'Principal Expert, US Insurance Industry'
+  Veeva Systems                    lever      veeva                                         869 listings, e.g. 'Account Director'  [LOW CONFIDENCE: slug is only part of the name]
+  WatchGuard                       lever      watchguard                                    27 listings, e.g. 'Channel Account Manager'
+  WeRide                           lever      weride                                        4 listings, e.g. 'Forward Deployed Engineer'
+  Wealthfront                      lever      wealthfront                                   13 listings, e.g. 'Backend Engineer'
+  Zeta                             lever      zeta                                          31 listings, e.g. 'Analyst II - SIEM/SecOps'
+  Zoox                             lever      zoox                                          284 listings, e.g. 'Administrative Business Partner, Product'
+  zeta suite                       lever      zeta                                          31 listings, e.g. 'Analyst II - SIEM/SecOps'  [LOW CONFIDENCE: slug is only part of the name]
+
+== REJECTED guesses (a board exists at the slug but it names a different company) ==
+  Apollo.io                        greenhouse slug=apollo board says 'Apollo Education Systems'
+  Apollo.io                        workable   slug=apollo board says 'South Texas Janitorial'
+  Disney                           greenhouse slug=disney board says "Sgt. Pepper's Lonely Hearts Club Band"
+  General Motors                   greenhouse slug=general board says 'General Interest '
+  Lowe's                           greenhouse slug=lowe board says 'Lowe Mechanical Services'
+  Pure Storage                     greenhouse slug=purestorage board says 'Everpure'
+  tcs                              greenhouse slug=tcs board says 'Thornbury Community Services'
+  Meta                             recruitee  slug=meta board says 'Addis Ababa University'
+  Credit Karma                     workable   slug=credit board says 'CCA'
+  Navi                             workable   slug=navi board says 'Natus Vincere'
+  Riot Games                       workable   slug=riot board says 'Riot Security'
+  Societe Generale                 workable   slug=societe-generale board says 'Société Générale'
+  Uber                             workable   slug=uber board says 'Über'
+  Urban Company                    workable   slug=urban board says 'Urban-Old'
+  Virtu Financial                  workable   slug=virtu board says 'Virtutech'
+
+== NOT FOUND ==
+  AMD; Accenture; Accolite; Acko; Activision; Adobe; Airbus SE; Airtel; Akamai; Alibaba; Altimetrik; Amadeus; Amazon; Amdocs; American Express; Analytics quotient; Anduril; Aon; AppDynamics; Apple; Arcesium; Arista Networks; Atlassian; Audible; Aurora; Autodesk; Avalara; Avito; BILL Holdings; BNY Mellon; BP; Bank of America; Barclays; Bentley Systems; BharatPe; BlackRock; Blizzard; Bloomberg; Bolt; Booking.com; Bosch; Box; Bridgewater Associates; ByteDance; CARS24; CEDCOSS; CME Group; CTC; CVENT; Capgemini; Cashfree; Chewy; Cisco; Citadel; Citigroup; Citrix; Clari; Cleartrip; Cloudera; Coforge; Cognizant; Cohesity; Comcast; Confluent; ConsultAdd; Coursera; Coveo; Credit Karma; CrowdStrike; Cruise; CureFit; DE Shaw; DP world; DRW; Darwinbox; Delhivery; Dell; Deloitte; DeltaX; Deutsche Bank; Devsinc; Devtron; Directi; Disney; Docusign; DoorDash; Dream11; Dunzo; EPAM Systems; EY; Edelweiss Group; Electronic Arts; Epic Systems; Expedia; FPT; FactSet; Fastenal; Fidelity; Fiverr; Flexera; Flipkart; Fortinet; Freecharge; FreshWorks; GE Digital; GE Healthcare; GSN Games; Gameskraft; Garmin; Geico; General Motors; Genpact; Gojek; Goldman Sachs; Grab; Grammarly; Graviton; Grubhub; Guidewire; HCL; HPE; HSBC; Harness; HashedIn; Hertz; HiLabs; Highspot; Hiver; Honeywell; Hotstar; Huawei; Hubspot; Hudson River Trading; Hulu; IBM; IIT Bombay; INDmoney; IVP; IXL; Info Edge; Informatica; Infosys; Intel; Intuit; J.P. Morgan; Juniper Networks; Juspay; KLA; Kakao; Komprise; LINE; LTI; Larsen & Toubro; Lendingkart Technologies; Lenskart; Licious; LiveRamp; Lowe's; Lucid; Luxoft; MAQ Software; MSCI; Machine Zone; MakeMyTrip; Mastercard; MathWorks; McKinsey; Media.net; Meta; Microsoft; Microstrategy; Millennium; MindTree; Miro; Mitsogo; Mobileye; Moengage; Morgan Stanley; Mountblue; Moveworks; Myntra; NCR; Nagarro; National Payments Corporation of India; Navan; NetApp; NetEase; Netflix; Netsuite; Niantic; Nielsen; Nike; NinjaCart; Nokia; Nordstrom; Nutanix; Nvidia; Nykaa; Odoo; Ola Cabs; Opendoor; Optum; Oracle; Ozon; Palo Alto Networks; PayPal; PayU; Paycom; PhonePe; Pony.ai; PornHub; Postmates; Publicis Sapient; Pwc; QBurst; Qualcomm; RBC; Rakuten; Remitly; Revolut; Rippling; Rivian; Roche; Rokt; SAP; SIG; SOTI; Salesforce; Samsung; ServiceNow; ShareChat; Shopee; Shopify; Siemens; Snap; Snapdeal; Societe Generale; Softwire; Sony; SoundHound; Splunk; Spotify; Sprinklr; Swiggy; Synopsys; Target; Tech Mahindra; Tejas Networks; Tencent; Teradata; Tesco; Tesla; Texas Instruments; Thomson Reuters; ThousandEyes; TikTok; Tinder; Tinkoff; Trilogy; TuSimple; Turo; Two Sigma; UBS; UKG; USAA; Uber; Unity; Urban Company; VK; VMware; Valve; Vanguard; Verily; Vimeo; Virtusa; Visa; Walmart Labs; Warnermedia; Wayfair; Wells Fargo; Western Digital; Whatnot; WinZO; Wipro; Wish; Wissen Technology; Wix; Workday; Works Applications; X; Yahoo; Yandex; Yelp; ZS Associates; Zalando; Zendesk; Zenefits; Zepto; Zillow; Zluri; Zoho; Zomato; Zoom; Zopsmart; Zynga; athenahealth; blinkit; carwale; ciena; eBay; instabase; jio; josh technology; opentext; oyo; peak6; persistent systems; razorpay; redbus; tcs; thoughtspot

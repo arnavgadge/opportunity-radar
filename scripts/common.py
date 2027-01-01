@@ -1,0 +1,128 @@
+"""Shared helpers: polite HTTP, slug guessing, config loading. Standard library only."""
+import json
+import re
+import sys
+import threading
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent.parent
+USER_AGENT = "opportunity-radar/1.0 (personal project)"
+MIN_GAP = 1.0  # seconds between requests to the same host
+
+# Windows consoles default to cp1252; job data is full of non-ASCII characters.
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
+_lock = threading.Lock()
+_next_ok = {}  # host -> earliest time of next request
+
+
+def _wait(host):
+    if host.endswith(".myworkdayjobs.com"):
+        host = "myworkdayjobs.com"  # all tenants share one rate limit (429 seen when hitting them in parallel)
+    gap = 2.5 if host == "myworkdayjobs.com" else MIN_GAP  # Workday returns 429 when hit faster
+    with _lock:
+        now = time.monotonic()
+        at = max(now, _next_ok.get(host, 0.0))
+        _next_ok[host] = at + gap
+    if at > now:
+        time.sleep(at - now)
+
+
+def http(url, body=None, timeout=30):
+    """One polite request (1 retry on network error / 5xx).
+    Returns (status, text). status 0 = network failure (text = error message)."""
+    host = urlparse(url).netloc
+    headers = {"User-Agent": USER_AGENT, "Accept": "application/json, text/plain, */*"}
+    data = None
+    if body is not None:
+        data = json.dumps(body).encode()
+        headers["Content-Type"] = "application/json"
+    last = (0, "")
+    for attempt in range(2):
+        _wait(host)
+        req = urllib.request.Request(url, data=data, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.status, r.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            text = e.read().decode("utf-8", "replace")
+            if e.code < 429 or (e.code < 500 and e.code != 429):
+                return e.code, text
+            last = (e.code, text)
+            if e.code == 429 and attempt == 0:
+                time.sleep(15)  # rate limited: back off, then the one allowed retry
+        except Exception as e:  # DNS failure, timeout, reset ...
+            last = (0, f"{type(e).__name__}: {e}")
+    return last
+
+
+def get_json(url, body=None):
+    """Returns (status, parsed_json_or_None, error_text)."""
+    status, text = http(url, body)
+    if status != 200:
+        return status, None, text[:200]
+    try:
+        return status, json.loads(text), ""
+    except ValueError as e:
+        return status, None, f"invalid JSON: {e}"
+
+
+def load_json(name, default=None):
+    p = ROOT / name
+    if p.exists():
+        return json.loads(p.read_text(encoding="utf-8"))
+    return default
+
+
+def save_json(name, obj):
+    p = ROOT / name
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def norm(s):
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
+
+_SUFFIX = re.compile(r"\b(inc|incorporated|ltd|limited|llc|corp|corporation|plc|co|company|se|ag|gmbh|group|technologies|technology|labs|systems)\b\.?", re.I)
+
+
+def slug_variants(company):
+    """Candidate board slugs for a company name (max 4, most likely first)."""
+    base = re.sub(r"\([^)]*\)", " ", company)
+    base = base.replace("&", " and ")
+    words = re.findall(r"[A-Za-z0-9]+", base)
+    short = re.findall(r"[A-Za-z0-9]+", _SUFFIX.sub(" ", base)) or words
+    out = []
+    for w in (short, words):
+        if w:
+            out.append("".join(w).lower())
+            out.append("-".join(w).lower())
+    out.append(short[0].lower() if short else "")
+    seen, res = set(), []
+    for s in out:
+        if s and s not in seen:
+            seen.add(s)
+            res.append(s)
+    return res[:4]
+
+
+def names_match(company, found):
+    a, b = norm(company), norm(found)
+    if not a or not b:
+        return False
+    return a == b or a.startswith(b) or b.startswith(a) or (len(b) >= 4 and b in a) or (len(a) >= 4 and a in b)
+
+
+def india_regex():
+    cfg = load_json("config.json", {})
+    cities = cfg.get("india", {}).get("locations", [])
+    return re.compile(r"\b(" + "|".join(re.escape(c) for c in cities) + r")\b", re.I) if cities else None

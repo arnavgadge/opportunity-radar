@@ -1,0 +1,1726 @@
+{
+  "generated": "2027-01-01T06:39:07+00:00",
+  "companies": {
+    "AQR Capital Management": [
+      {
+        "count": 42,
+        "india": 9,
+        "sample": "2027 Business Development Analyst - US Wealth",
+        "provider": "greenhouse",
+        "ref": "aqr",
+        "board_name": "AQR",
+        "confirmed": true
+      }
+    ],
+    "Affirm": [
+      {
+        "count": 194,
+        "india": 0,
+        "sample": "Affirm Bank Accounting Lead",
+        "provider": "greenhouse",
+        "ref": "affirm",
+        "board_name": "Affirm",
+        "confirmed": true
+      }
+    ],
+    "Agoda": [
+      {
+        "count": 284,
+        "india": 3,
+        "sample": "2027 Support Associate - Korean&English(Seoul)",
+        "provider": "greenhouse",
+        "ref": "agoda",
+        "board_name": "Agoda",
+        "confirmed": true
+      }
+    ],
+    "Airbnb": [
+      {
+        "count": 197,
+        "india": 2,
+        "sample": "Account Executive",
+        "provider": "greenhouse",
+        "ref": "airbnb",
+        "board_name": "Airbnb",
+        "confirmed": true
+      }
+    ],
+    "Airwallex": [
+      {
+        "count": 516,
+        "india": 12,
+        "sample": "Technical Account Manager, Enterprise",
+        "provider": "ashby",
+        "ref": "airwallex",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Akuna Capital": [
+      {
+        "count": 31,
+        "india": 0,
+        "sample": "Akuna Capital's Talent Community",
+        "provider": "greenhouse",
+        "ref": "akunacapital",
+        "board_name": "Akuna Capital",
+        "confirmed": true
+      }
+    ],
+    "Apollo.io": [
+      {
+        "count": 28,
+        "india": 4,
+        "sample": "Compensation Manager",
+        "provider": "ashby",
+        "ref": "apollo",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "AppFolio": [
+      {
+        "count": 35,
+        "india": 0,
+        "sample": "Growth Account Executive, Emerging",
+        "provider": "ashby",
+        "ref": "appfolio",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Applied Intuition": [
+      {
+        "count": 233,
+        "india": 0,
+        "sample": "System Designer",
+        "provider": "ashby",
+        "ref": "applied",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Asana": [
+      {
+        "count": 116,
+        "india": 0,
+        "sample": "AI Success Architect",
+        "provider": "greenhouse",
+        "ref": "asana",
+        "board_name": "Asana",
+        "confirmed": true
+      }
+    ],
+    "Attentive": [
+      {
+        "count": 35,
+        "india": 0,
+        "sample": "Account Executive I, Mid-Market",
+        "provider": "greenhouse",
+        "ref": "attentive",
+        "board_name": "Attentive",
+        "confirmed": true
+      }
+    ],
+    "Axon": [
+      {
+        "count": 444,
+        "india": 0,
+        "sample": "Account Executive",
+        "provider": "greenhouse",
+        "ref": "axon",
+        "board_name": "Axon",
+        "confirmed": true
+      }
+    ],
+    "Baidu": [
+      {
+        "count": 27,
+        "india": 0,
+        "sample": "Account Executive (New Business)",
+        "provider": "greenhouse",
+        "ref": "baidu",
+        "board_name": "Baidu USA",
+        "confirmed": true
+      }
+    ],
+    "BitGo": [
+      {
+        "count": 53,
+        "india": 4,
+        "sample": "Associate, Customer Success Manager ",
+        "provider": "greenhouse",
+        "ref": "bitgo",
+        "board_name": "BitGo",
+        "confirmed": true
+      }
+    ],
+    "BlackStone": [
+      {
+        "count": 3,
+        "india": 0,
+        "sample": "Range Associate (firearms)",
+        "provider": "workable",
+        "ref": "blackstone",
+        "board_name": "Blackstone Shooting Sports",
+        "confirmed": true
+      }
+    ],
+    "Block": [
+      {
+        "count": 173,
+        "india": 0,
+        "sample": "ビジネスデベロップメントレプレゼンタティブ",
+        "provider": "greenhouse",
+        "ref": "block",
+        "board_name": "Block",
+        "confirmed": true
+      }
+    ],
+    "Braze": [
+      {
+        "count": 379,
+        "india": 0,
+        "sample": "Account Executive, Emerging Enterprise",
+        "provider": "greenhouse",
+        "ref": "braze",
+        "board_name": "Braze",
+        "confirmed": true
+      }
+    ],
+    "Brex": [
+      {
+        "count": 283,
+        "india": 0,
+        "sample": "Account Executive, Mid Market",
+        "provider": "greenhouse",
+        "ref": "brex",
+        "board_name": "Brex",
+        "confirmed": true
+      }
+    ],
+    "CRED": [
+      {
+        "count": 12,
+        "india": 9,
+        "sample": "area collections manager -jaipur - Recoveries",
+        "provider": "lever",
+        "ref": "cred",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Cadence": [
+      {
+        "count": 638,
+        "india": null,
+        "sample": "Mixed-Signal, Sr Principal Design Engineer",
+        "provider": "workday",
+        "ref": {
+          "host": "cadence.wd1.myworkdayjobs.com",
+          "tenant": "cadence",
+          "site": "External_Careers"
+        },
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Canonical": [
+      {
+        "count": 320,
+        "india": 0,
+        "sample": "Accountant",
+        "provider": "greenhouse",
+        "ref": "canonical",
+        "board_name": "Canonical",
+        "confirmed": true
+      }
+    ],
+    "Capital One": [
+      {
+        "count": 37,
+        "india": 0,
+        "sample": "Application Security Architect",
+        "provider": "lever",
+        "ref": "capital",
+        "board_name": null,
+        "confirmed": false
+      },
+      {
+        "count": 1932,
+        "india": null,
+        "sample": "Investment Banking Summer Internship Analyst - TripleTree - Summer 2028",
+        "provider": "workday",
+        "ref": {
+          "host": "capitalone.wd12.myworkdayjobs.com",
+          "tenant": "capitalone",
+          "site": "Capital_One"
+        },
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Careem": [
+      {
+        "count": 7,
+        "india": 0,
+        "sample": "Account Manager I",
+        "provider": "greenhouse",
+        "ref": "careem",
+        "board_name": "Careem",
+        "confirmed": true
+      }
+    ],
+    "Celigo": [
+      {
+        "count": 12,
+        "india": 1,
+        "sample": "Account Manager",
+        "provider": "greenhouse",
+        "ref": "celigo",
+        "board_name": "Celigo",
+        "confirmed": true
+      }
+    ],
+    "Chime": [
+      {
+        "count": 75,
+        "india": 0,
+        "sample": "AI/ML Engineer",
+        "provider": "greenhouse",
+        "ref": "chime",
+        "board_name": "Chime Financial, Inc",
+        "confirmed": true
+      }
+    ],
+    "Circle": [
+      {
+        "count": 4,
+        "india": 0,
+        "sample": "Director of Strategic Partnerships",
+        "provider": "ashby",
+        "ref": "circle",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Cloudflare": [
+      {
+        "count": 531,
+        "india": 0,
+        "sample": "Account Executive, Commercial",
+        "provider": "greenhouse",
+        "ref": "cloudflare",
+        "board_name": "Cloudflare",
+        "confirmed": true
+      }
+    ],
+    "Coinbase": [
+      {
+        "count": 211,
+        "india": 5,
+        "sample": "Accounting Intern",
+        "provider": "greenhouse",
+        "ref": "coinbase",
+        "board_name": "Coinbase",
+        "confirmed": true
+      }
+    ],
+    "Commvault": [
+      {
+        "count": 51,
+        "india": 6,
+        "sample": "Associate Sales Engineer",
+        "provider": "greenhouse",
+        "ref": "commvault",
+        "board_name": "Commvault",
+        "confirmed": true
+      }
+    ],
+    "Compass": [
+      {
+        "count": 2,
+        "india": null,
+        "sample": "Pricing Intern (Summer 2027) Must sit 1-2 days in office within Greater Philadelphia",
+        "provider": "workday",
+        "ref": {
+          "host": "compass.wd501.myworkdayjobs.com",
+          "tenant": "compass",
+          "site": "Radian_External_Career_Site"
+        },
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Coupang": [
+      {
+        "count": 670,
+        "india": 35,
+        "sample": "[쿠팡 자회사 떠나요] 셀러 운영 및 영업지원 담당자 (계약직)",
+        "provider": "greenhouse",
+        "ref": "coupang",
+        "board_name": "Coupang",
+        "confirmed": true
+      }
+    ],
+    "Criteo": [
+      {
+        "count": 1,
+        "india": null,
+        "sample": "Machine Learning Engineer Intern",
+        "provider": "workday",
+        "ref": {
+          "host": "criteo.wd3.myworkdayjobs.com",
+          "tenant": "criteo",
+          "site": "CentraleSupelec2026"
+        },
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "DXC Technology": [
+      {
+        "count": 1357,
+        "india": null,
+        "sample": "Technical Support (San Jose, CA - ON SITE)",
+        "provider": "workday",
+        "ref": {
+          "host": "dxctechnology.wd1.myworkdayjobs.com",
+          "tenant": "dxctechnology",
+          "site": "DXCJobs"
+        },
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Databricks": [
+      {
+        "count": 683,
+        "india": 47,
+        "sample": "デリバリーソリューションアーキテクト",
+        "provider": "greenhouse",
+        "ref": "databricks",
+        "board_name": "Databricks",
+        "confirmed": true
+      }
+    ],
+    "Datadog": [
+      {
+        "count": 373,
+        "india": 6,
+        "sample": "AI Research Engineer - Datadog AI Research",
+        "provider": "greenhouse",
+        "ref": "datadog",
+        "board_name": "Datadog",
+        "confirmed": true
+      }
+    ],
+    "Dataminr": [
+      {
+        "count": 28,
+        "india": null,
+        "sample": "Field Marketing Associate - EMEA & APAC (6-month FTC)",
+        "provider": "workday",
+        "ref": {
+          "host": "dataminr.wd12.myworkdayjobs.com",
+          "tenant": "dataminr",
+          "site": "Dataminr"
+        },
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Deliveroo": [
+      {
+        "count": 180,
+        "india": 13,
+        "sample": "Account Management Lead - Editions France",
+        "provider": "greenhouse",
+        "ref": "deliveroo",
+        "board_name": "Deliveroo ",
+        "confirmed": true
+      },
+      {
+        "count": 13,
+        "india": 0,
+        "sample": "Warehouse Supervisor",
+        "provider": "ashby",
+        "ref": "deliveroo",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "DevRev": [
+      {
+        "count": 2,
+        "india": 2,
+        "sample": "Sales Development Representative",
+        "provider": "greenhouse",
+        "ref": "devrev",
+        "board_name": "DevRev",
+        "confirmed": true
+      }
+    ],
+    "Dropbox": [
+      {
+        "count": 88,
+        "india": 0,
+        "sample": "Account Executive, Acquisition",
+        "provider": "greenhouse",
+        "ref": "dropbox",
+        "board_name": "Dropbox",
+        "confirmed": true
+      }
+    ],
+    "Druva": [
+      {
+        "count": 19,
+        "india": 8,
+        "sample": "Bay Area Sales - Future Opportunities",
+        "provider": "greenhouse",
+        "ref": "druva",
+        "board_name": "Druva",
+        "confirmed": true
+      }
+    ],
+    "Duolingo": [
+      {
+        "count": 61,
+        "india": 1,
+        "sample": "Ad Sales Lead, Programmatic",
+        "provider": "greenhouse",
+        "ref": "duolingo",
+        "board_name": "Duolingo",
+        "confirmed": true
+      }
+    ],
+    "EarnIn": [
+      {
+        "count": 31,
+        "india": 6,
+        "sample": "Assistant Treasurer",
+        "provider": "greenhouse",
+        "ref": "earnin",
+        "board_name": "EarnIn",
+        "confirmed": true
+      }
+    ],
+    "Faire": [
+      {
+        "count": 70,
+        "india": 0,
+        "sample": "Customer Experience Associate (3 Month Fixed-Term Contract)",
+        "provider": "greenhouse",
+        "ref": "faire",
+        "board_name": "Faire",
+        "confirmed": true
+      }
+    ],
+    "Flexport": [
+      {
+        "count": 236,
+        "india": 6,
+        "sample": "Account Executive ",
+        "provider": "greenhouse",
+        "ref": "flexport",
+        "board_name": "Flexport",
+        "confirmed": true
+      }
+    ],
+    "GSA Capital": [
+      {
+        "count": 10,
+        "india": 0,
+        "sample": "Business Operations - General Application",
+        "provider": "greenhouse",
+        "ref": "gsacapital",
+        "board_name": "GSA",
+        "confirmed": true
+      }
+    ],
+    "GoDaddy": [
+      {
+        "count": 17,
+        "india": 2,
+        "sample": "Director AI Ecosystem Partnerships",
+        "provider": "greenhouse",
+        "ref": "godaddy",
+        "board_name": "GoDaddy",
+        "confirmed": true
+      }
+    ],
+    "Google": [
+      {
+        "count": 51,
+        "india": null,
+        "sample": "Technical Delivery Manager - Applied AI and Engineering",
+        "provider": "workday",
+        "ref": {
+          "host": "google.wd501.myworkdayjobs.com",
+          "tenant": "google",
+          "site": "GOCJobs"
+        },
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Groupon": [
+      {
+        "count": 18,
+        "india": 0,
+        "sample": "AI Builder - Sales Tools",
+        "provider": "greenhouse",
+        "ref": "groupon",
+        "board_name": "Groupon",
+        "confirmed": true
+      }
+    ],
+    "Groww": [
+      {
+        "count": 9,
+        "india": 9,
+        "sample": "Assistant Manager - Internal Audit",
+        "provider": "greenhouse",
+        "ref": "groww",
+        "board_name": "Groww",
+        "confirmed": true
+      }
+    ],
+    "Gusto": [
+      {
+        "count": 85,
+        "india": 0,
+        "sample": "AI Quality and Evals Analyst",
+        "provider": "greenhouse",
+        "ref": "gusto",
+        "board_name": "Gusto, Inc.",
+        "confirmed": true
+      }
+    ],
+    "HP": [
+      {
+        "count": 26,
+        "india": 0,
+        "sample": "Agentic AI Systems Evaluation Engineer ",
+        "provider": "greenhouse",
+        "ref": "hp",
+        "board_name": "HP",
+        "confirmed": true
+      }
+    ],
+    "Hive": [
+      {
+        "count": 76,
+        "india": 0,
+        "sample": "Account Executive",
+        "provider": "lever",
+        "ref": "hive",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Houzz": [
+      {
+        "count": 9,
+        "india": 0,
+        "sample": "Customer Growth Manager",
+        "provider": "lever",
+        "ref": "houzz",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "IMC": [
+      {
+        "count": 141,
+        "india": 14,
+        "sample": "2027 ANZ Chess Academy Interest Form",
+        "provider": "greenhouse",
+        "ref": "imc",
+        "board_name": "IMC",
+        "confirmed": true
+      }
+    ],
+    "InMobi": [
+      {
+        "count": 55,
+        "india": 34,
+        "sample": "Account Manager - Microsoft Ads - Cairo - Egypt",
+        "provider": "greenhouse",
+        "ref": "inmobi",
+        "board_name": "InMobi ",
+        "confirmed": true
+      }
+    ],
+    "Indeed": [
+      {
+        "count": 0,
+        "india": 0,
+        "sample": "",
+        "provider": "greenhouse",
+        "ref": "indeed",
+        "board_name": "Indeed",
+        "confirmed": true
+      }
+    ],
+    "Instacart": [
+      {
+        "count": 69,
+        "india": 0,
+        "sample": "Ads Counsel",
+        "provider": "greenhouse",
+        "ref": "instacart",
+        "board_name": "Instacart",
+        "confirmed": true
+      }
+    ],
+    "Jane Street": [
+      {
+        "count": 213,
+        "india": 0,
+        "sample": "AML Onboarding Analyst",
+        "provider": "greenhouse",
+        "ref": "janestreet",
+        "board_name": "Jane Street",
+        "confirmed": true
+      },
+      {
+        "count": 21,
+        "india": 0,
+        "sample": "Sr. IT Identity & Access Management Engineer",
+        "provider": "ashby",
+        "ref": "jane",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Jump Trading": [
+      {
+        "count": 58,
+        "india": 3,
+        "sample": "Campus AI/ML Researcher (Intern)",
+        "provider": "greenhouse",
+        "ref": "jumptrading",
+        "board_name": "Jump Trading",
+        "confirmed": true
+      },
+      {
+        "count": 3,
+        "india": 0,
+        "sample": "Join the Jump Product & Design Talent Pool ",
+        "provider": "ashby",
+        "ref": "jump",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Karat": [
+      {
+        "count": 10,
+        "india": 2,
+        "sample": "Associate General Counsel (United States)",
+        "provider": "greenhouse",
+        "ref": "karat",
+        "board_name": "Karat",
+        "confirmed": true
+      }
+    ],
+    "Liftoff": [
+      {
+        "count": 31,
+        "india": 0,
+        "sample": "Account Coordinator, Demand - Greater China Region",
+        "provider": "greenhouse",
+        "ref": "liftoff",
+        "board_name": "Liftoff",
+        "confirmed": true
+      }
+    ],
+    "LinkedIn": [
+      {
+        "count": 23,
+        "india": 14,
+        "sample": "Anirban jobReq 3 - public",
+        "provider": "lever",
+        "ref": "linkedin",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Lyft": [
+      {
+        "count": 155,
+        "india": 0,
+        "sample": "Accountant, Lease & Fleet",
+        "provider": "greenhouse",
+        "ref": "lyft",
+        "board_name": "Lyft",
+        "confirmed": true
+      }
+    ],
+    "Mapbox": [
+      {
+        "count": 35,
+        "india": 0,
+        "sample": "Solutions Architect, Automotive ",
+        "provider": "ashby",
+        "ref": "mapbox",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Meesho": [
+      {
+        "count": 61,
+        "india": 61,
+        "sample": "AM/ Manager - Risk & Decision Science",
+        "provider": "lever",
+        "ref": "meesho",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Mercari": [
+      {
+        "count": 0,
+        "india": 0,
+        "sample": "",
+        "provider": "greenhouse",
+        "ref": "mercari",
+        "board_name": "Mercari",
+        "confirmed": true
+      }
+    ],
+    "Mindtickle": [
+      {
+        "count": 16,
+        "india": 15,
+        "sample": "AI Product Engineer",
+        "provider": "lever",
+        "ref": "mindtickle",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Mixpanel": [
+      {
+        "count": 42,
+        "india": 4,
+        "sample": "Account Executive",
+        "provider": "greenhouse",
+        "ref": "mixpanel",
+        "board_name": "Mixpanel",
+        "confirmed": true
+      }
+    ],
+    "Moloco": [
+      {
+        "count": 45,
+        "india": 0,
+        "sample": "Data Scientist II, Product - Moloco Commerce Media",
+        "provider": "greenhouse",
+        "ref": "moloco",
+        "board_name": "Moloco",
+        "confirmed": true
+      }
+    ],
+    "MongoDB": [
+      {
+        "count": 426,
+        "india": 83,
+        "sample": "2027 - Finance Intern, San Francisco",
+        "provider": "greenhouse",
+        "ref": "mongodb",
+        "board_name": "MongoDB",
+        "confirmed": true
+      }
+    ],
+    "National Instruments": [
+      {
+        "count": 7,
+        "india": 0,
+        "sample": "Conseiller(ère) principal(e), Positionnement corporatif  ",
+        "provider": "greenhouse",
+        "ref": "national",
+        "board_name": "NATIONAL",
+        "confirmed": true
+      }
+    ],
+    "Navi": [
+      {
+        "count": 5,
+        "india": 0,
+        "sample": "Founding Software Engineer",
+        "provider": "ashby",
+        "ref": "navi",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Netskope": [
+      {
+        "count": 126,
+        "india": 13,
+        "sample": "AI Agent Developer",
+        "provider": "greenhouse",
+        "ref": "netskope",
+        "board_name": "Netskope",
+        "confirmed": true
+      }
+    ],
+    "Nextdoor": [
+      {
+        "count": 34,
+        "india": 0,
+        "sample": "Account Manager",
+        "provider": "greenhouse",
+        "ref": "nextdoor",
+        "board_name": "Nextdoor",
+        "confirmed": true
+      }
+    ],
+    "Notion": [
+      {
+        "count": 174,
+        "india": 1,
+        "sample": "Head of Global Security Assurance",
+        "provider": "ashby",
+        "ref": "notion",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Nuro": [
+      {
+        "count": 99,
+        "india": 0,
+        "sample": "2027 Summer Intern, Embedded Software Engineer",
+        "provider": "greenhouse",
+        "ref": "nuro",
+        "board_name": "Nuro",
+        "confirmed": true
+      }
+    ],
+    "OKX": [
+      {
+        "count": 421,
+        "india": 0,
+        "sample": "Ad Creative Strategist (AIGC Creative Producer)",
+        "provider": "greenhouse",
+        "ref": "okx",
+        "board_name": "OKX",
+        "confirmed": true
+      }
+    ],
+    "Okta": [
+      {
+        "count": 306,
+        "india": 86,
+        "sample": "AE, Okta & Auth0",
+        "provider": "greenhouse",
+        "ref": "okta",
+        "board_name": "Okta",
+        "confirmed": true
+      }
+    ],
+    "OpenAI": [
+      {
+        "count": 875,
+        "india": 11,
+        "sample": "Technical Program Manager, Compute Infrastructure",
+        "provider": "ashby",
+        "ref": "openai",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Optiver": [
+      {
+        "count": 0,
+        "india": 0,
+        "sample": "",
+        "provider": "greenhouse",
+        "ref": "optiver",
+        "board_name": "Optiver",
+        "confirmed": true
+      }
+    ],
+    "Otter.ai": [
+      {
+        "count": 13,
+        "india": 0,
+        "sample": "Director of AI Research",
+        "provider": "greenhouse",
+        "ref": "otterai",
+        "board_name": "Otter.ai",
+        "confirmed": true
+      }
+    ],
+    "Palantir Technologies": [
+      {
+        "count": 315,
+        "india": 0,
+        "sample": "Administrative Business Partner",
+        "provider": "lever",
+        "ref": "palantir",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Patreon": [
+      {
+        "count": 10,
+        "india": 0,
+        "sample": "Porto Site Lead",
+        "provider": "ashby",
+        "ref": "patreon",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "PayPay": [
+      {
+        "count": 87,
+        "india": 0,
+        "sample": "セールスエンジニア",
+        "provider": "greenhouse",
+        "ref": "paypay",
+        "board_name": "PayPay",
+        "confirmed": true
+      }
+    ],
+    "Paytm": [
+      {
+        "count": 189,
+        "india": 171,
+        "sample": "Account Director - Agentic AI Enterprise Sales",
+        "provider": "lever",
+        "ref": "paytm",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Peloton": [
+      {
+        "count": 56,
+        "india": 0,
+        "sample": "Associate, Studio Experience - UK Studio",
+        "provider": "greenhouse",
+        "ref": "peloton",
+        "board_name": "Peloton",
+        "confirmed": true
+      }
+    ],
+    "Pinterest": [
+      {
+        "count": 135,
+        "india": 0,
+        "sample": "CAO Transformation Program Manager",
+        "provider": "greenhouse",
+        "ref": "pinterest",
+        "board_name": "Pinterest",
+        "confirmed": true
+      }
+    ],
+    "Pocket Gems": [
+      {
+        "count": 14,
+        "india": 0,
+        "sample": "Engineering Generalist - Product Impact (Full Stack)",
+        "provider": "ashby",
+        "ref": "pocket",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Point72": [
+      {
+        "count": 200,
+        "india": 44,
+        "sample": "2027 Asia Economist (NUS Event)",
+        "provider": "greenhouse",
+        "ref": "point72",
+        "board_name": "Point72 ",
+        "confirmed": true
+      }
+    ],
+    "Poshmark": [
+      {
+        "count": 0,
+        "india": 0,
+        "sample": "",
+        "provider": "greenhouse",
+        "ref": "poshmark",
+        "board_name": "Poshmark",
+        "confirmed": true
+      },
+      {
+        "count": 28,
+        "india": 3,
+        "sample": "Software Engineer II, Cloud Platform",
+        "provider": "ashby",
+        "ref": "poshmark",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "PubMatic": [
+      {
+        "count": 82,
+        "india": 26,
+        "sample": "Account Executive, Advertiser Solutions - Agencies (Dentsu)",
+        "provider": "greenhouse",
+        "ref": "pubmatic",
+        "board_name": "PubMatic",
+        "confirmed": true
+      }
+    ],
+    "Pure Storage": [
+      {
+        "count": 5,
+        "india": 0,
+        "sample": "Founding GTM Leader (Sales)",
+        "provider": "ashby",
+        "ref": "pure",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Qualtrics": [
+      {
+        "count": 208,
+        "india": 1,
+        "sample": "Accountant",
+        "provider": "greenhouse",
+        "ref": "qualtrics",
+        "board_name": "Qualtrics",
+        "confirmed": true
+      }
+    ],
+    "Quora": [
+      {
+        "count": 6,
+        "india": 0,
+        "sample": "Detection & CorpSec Engineer (Remote)",
+        "provider": "ashby",
+        "ref": "quora",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Reddit": [
+      {
+        "count": 167,
+        "india": 0,
+        "sample": "Agency Partner Manager",
+        "provider": "greenhouse",
+        "ref": "reddit",
+        "board_name": "Reddit",
+        "confirmed": true
+      }
+    ],
+    "Riot Games": [
+      {
+        "count": 189,
+        "india": 0,
+        "sample": "3D Character Artist (Contract)",
+        "provider": "greenhouse",
+        "ref": "riotgames",
+        "board_name": "Riot Games",
+        "confirmed": true
+      }
+    ],
+    "Ripple": [
+      {
+        "count": 100,
+        "india": 0,
+        "sample": "Account Executive",
+        "provider": "greenhouse",
+        "ref": "ripple",
+        "board_name": "Ripple ",
+        "confirmed": true
+      }
+    ],
+    "Robinhood": [
+      {
+        "count": 214,
+        "india": 0,
+        "sample": "Accounts Receivable Operations Analyst",
+        "provider": "greenhouse",
+        "ref": "robinhood",
+        "board_name": "Robinhood",
+        "confirmed": true
+      }
+    ],
+    "Roblox": [
+      {
+        "count": 251,
+        "india": 17,
+        "sample": "[2027] Analytics Data Product Intern",
+        "provider": "greenhouse",
+        "ref": "roblox",
+        "board_name": "Roblox",
+        "confirmed": true
+      }
+    ],
+    "Roku": [
+      {
+        "count": 89,
+        "india": 5,
+        "sample": "Account Executive",
+        "provider": "greenhouse",
+        "ref": "roku",
+        "board_name": "Roku",
+        "confirmed": true
+      }
+    ],
+    "Rubrik": [
+      {
+        "count": 239,
+        "india": 39,
+        "sample": "Account Executive, Cloud Product Specialist",
+        "provider": "greenhouse",
+        "ref": "rubrik",
+        "board_name": "Rubrik Job Board",
+        "confirmed": true
+      }
+    ],
+    "Samsara": [
+      {
+        "count": 304,
+        "india": 5,
+        "sample": "Account Development Representative - Canada",
+        "provider": "greenhouse",
+        "ref": "samsara",
+        "board_name": "Samsara",
+        "confirmed": true
+      }
+    ],
+    "Scale AI": [
+      {
+        "count": 152,
+        "india": 0,
+        "sample": "Account Executive, Army",
+        "provider": "greenhouse",
+        "ref": "scaleai",
+        "board_name": "Scale AI",
+        "confirmed": true
+      }
+    ],
+    "Sentry": [
+      {
+        "count": 32,
+        "india": 0,
+        "sample": "Staff Software Engineer, AI Platform",
+        "provider": "ashby",
+        "ref": "sentry",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Sigmoid": [
+      {
+        "count": 46,
+        "india": 42,
+        "sample": "Associate Director - Delivery",
+        "provider": "greenhouse",
+        "ref": "sigmoid",
+        "board_name": "Sigmoid",
+        "confirmed": true
+      }
+    ],
+    "Slice": [
+      {
+        "count": 5,
+        "india": 0,
+        "sample": "Global People Operations Specialist",
+        "provider": "greenhouse",
+        "ref": "slice",
+        "board_name": "Slice",
+        "confirmed": true
+      }
+    ],
+    "Smartsheet": [
+      {
+        "count": 77,
+        "india": 27,
+        "sample": "AI ML Ops- Senior Engineer I",
+        "provider": "greenhouse",
+        "ref": "smartsheet",
+        "board_name": "Smartsheet",
+        "confirmed": true
+      }
+    ],
+    "Snowflake": [
+      {
+        "count": 390,
+        "india": 10,
+        "sample": "Field Marketing Manager, Germany",
+        "provider": "ashby",
+        "ref": "snowflake",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "SoFi": [
+      {
+        "count": 78,
+        "india": 0,
+        "sample": "Affiliates Manager",
+        "provider": "greenhouse",
+        "ref": "sofi",
+        "board_name": "SoFi",
+        "confirmed": true
+      }
+    ],
+    "Squarepoint Capital": [
+      {
+        "count": 84,
+        "india": 22,
+        "sample": "Assistant Controller — CLO Products",
+        "provider": "greenhouse",
+        "ref": "squarepointcapital",
+        "board_name": "Squarepoint Capital",
+        "confirmed": true
+      }
+    ],
+    "Squarespace": [
+      {
+        "count": 27,
+        "india": 0,
+        "sample": "Associate Creative Director- Copy",
+        "provider": "greenhouse",
+        "ref": "squarespace",
+        "board_name": "Squarespace",
+        "confirmed": true
+      }
+    ],
+    "StackAdapt": [
+      {
+        "count": 69,
+        "india": 0,
+        "sample": "Account Executive - Pacific Northwest",
+        "provider": "greenhouse",
+        "ref": "stackadapt",
+        "board_name": "StackAdapt",
+        "confirmed": true
+      }
+    ],
+    "Stackline": [
+      {
+        "count": 7,
+        "india": 0,
+        "sample": "Associate Director, Programmatic Media Strategy",
+        "provider": "greenhouse",
+        "ref": "stackline",
+        "board_name": "Stackline",
+        "confirmed": true
+      }
+    ],
+    "Stripe": [
+      {
+        "count": 717,
+        "india": 41,
+        "sample": "Account Executive, AI Sales",
+        "provider": "greenhouse",
+        "ref": "stripe",
+        "board_name": "Stripe",
+        "confirmed": true
+      }
+    ],
+    "Sumo Logic": [
+      {
+        "count": 27,
+        "india": 10,
+        "sample": "Account Executive",
+        "provider": "greenhouse",
+        "ref": "sumologic",
+        "board_name": "Sumo Logic",
+        "confirmed": true
+      }
+    ],
+    "Tanium": [
+      {
+        "count": 71,
+        "india": 0,
+        "sample": "AI Data Scientist Intern - Summer 2027 ",
+        "provider": "greenhouse",
+        "ref": "tanium",
+        "board_name": "Tanium",
+        "confirmed": true
+      }
+    ],
+    "Tekion": [
+      {
+        "count": 44,
+        "india": 21,
+        "sample": "Associate Principal Graphic Designer",
+        "provider": "ashby",
+        "ref": "tekion",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "The Trade Desk": [
+      {
+        "count": 158,
+        "india": 0,
+        "sample": "Accountant",
+        "provider": "greenhouse",
+        "ref": "thetradedesk",
+        "board_name": "The Trade Desk",
+        "confirmed": true
+      }
+    ],
+    "ThoughtWorks": [
+      {
+        "count": 45,
+        "india": 1,
+        "sample": "Graduate Developer (Associate)",
+        "provider": "ashby",
+        "ref": "thoughtworks",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Tiger Analytics": [
+      {
+        "count": 4,
+        "india": 0,
+        "sample": "Infrastructure Engineer",
+        "provider": "ashby",
+        "ref": "tiger",
+        "board_name": null,
+        "confirmed": false
+      },
+      {
+        "count": 237,
+        "india": 3,
+        "sample": "Agentic AI Architect",
+        "provider": "workable",
+        "ref": "tiger-analytics",
+        "board_name": "Tiger Analytics Inc.",
+        "confirmed": true
+      }
+    ],
+    "Toast": [
+      {
+        "count": 283,
+        "india": 9,
+        "sample": "Account Executive - Hotels & Resorts",
+        "provider": "greenhouse",
+        "ref": "toast",
+        "board_name": "Toast",
+        "confirmed": true
+      }
+    ],
+    "Toptal": [
+      {
+        "count": 10,
+        "india": 0,
+        "sample": "Chief Technology Officer",
+        "provider": "lever",
+        "ref": "toptal",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Tower Research Capital": [
+      {
+        "count": 87,
+        "india": 12,
+        "sample": "Agentic System Developer",
+        "provider": "greenhouse",
+        "ref": "towerresearchcapital",
+        "board_name": "Tower Research Capital",
+        "confirmed": true
+      }
+    ],
+    "Trexquant": [
+      {
+        "count": 62,
+        "india": 4,
+        "sample": "Associate General Counsel - Investment and Trading (USA)",
+        "provider": "workable",
+        "ref": "trexquant",
+        "board_name": "Trexquant Investment",
+        "confirmed": true
+      }
+    ],
+    "Tripadvisor": [
+      {
+        "count": 25,
+        "india": 0,
+        "sample": "B2B Marketing Specialist",
+        "provider": "greenhouse",
+        "ref": "tripadvisor",
+        "board_name": "Tripadvisor",
+        "confirmed": true
+      }
+    ],
+    "Turing": [
+      {
+        "count": 30,
+        "india": 8,
+        "sample": "AI Engagement Lead",
+        "provider": "greenhouse",
+        "ref": "turing",
+        "board_name": "Turing",
+        "confirmed": true
+      }
+    ],
+    "Turvo": [
+      {
+        "count": 5,
+        "india": 5,
+        "sample": "Engineering Manager - Data",
+        "provider": "lever",
+        "ref": "turvo",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Twilio": [
+      {
+        "count": 111,
+        "india": 10,
+        "sample": "Architect",
+        "provider": "greenhouse",
+        "ref": "twilio",
+        "board_name": "Twilio",
+        "confirmed": true
+      }
+    ],
+    "Twitch": [
+      {
+        "count": 46,
+        "india": 0,
+        "sample": "Applied Scientist",
+        "provider": "greenhouse",
+        "ref": "twitch",
+        "board_name": "Twitch",
+        "confirmed": true
+      }
+    ],
+    "UiPath": [
+      {
+        "count": 104,
+        "india": 8,
+        "sample": "Principal Expert, US Insurance Industry",
+        "provider": "ashby",
+        "ref": "uipath",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Upstart": [
+      {
+        "count": 55,
+        "india": 0,
+        "sample": "Account Executive - HELOC",
+        "provider": "greenhouse",
+        "ref": "upstart",
+        "board_name": "Upstart",
+        "confirmed": true
+      }
+    ],
+    "Veeva Systems": [
+      {
+        "count": 869,
+        "india": 26,
+        "sample": "Account Director",
+        "provider": "lever",
+        "ref": "veeva",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Veritas": [
+      {
+        "count": 2,
+        "india": 0,
+        "sample": "Platform Engineer (Azure & Data Platform)",
+        "provider": "recruitee",
+        "ref": "veritas",
+        "board_name": "Veritas",
+        "confirmed": true
+      }
+    ],
+    "Verkada": [
+      {
+        "count": 366,
+        "india": 0,
+        "sample": "Account Executive, Benelux",
+        "provider": "greenhouse",
+        "ref": "verkada",
+        "board_name": "Verkada",
+        "confirmed": true
+      }
+    ],
+    "Virtu Financial": [
+      {
+        "count": 40,
+        "india": 0,
+        "sample": "2027 Internship – Core Operations Engineer ",
+        "provider": "greenhouse",
+        "ref": "virtu",
+        "board_name": "Virtu Financial",
+        "confirmed": true
+      }
+    ],
+    "WatchGuard": [
+      {
+        "count": 27,
+        "india": 0,
+        "sample": "Channel Account Manager",
+        "provider": "lever",
+        "ref": "watchguard",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Waymo": [
+      {
+        "count": 292,
+        "india": 3,
+        "sample": "2027 Summer Intern, BS/MS/PhD, Software Engineer, Eval Data Infra",
+        "provider": "greenhouse",
+        "ref": "waymo",
+        "board_name": "Waymo",
+        "confirmed": true
+      }
+    ],
+    "WeRide": [
+      {
+        "count": 4,
+        "india": 0,
+        "sample": "Forward Deployed Engineer",
+        "provider": "lever",
+        "ref": "weride",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Wealthfront": [
+      {
+        "count": 13,
+        "india": 0,
+        "sample": "Backend Engineer",
+        "provider": "lever",
+        "ref": "wealthfront",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "Wise": [
+      {
+        "count": 18,
+        "india": 0,
+        "sample": "Supplemental Sales Agent - Cleveland, Ohio",
+        "provider": "greenhouse",
+        "ref": "wise",
+        "board_name": "Wise Worksite Field Sales ",
+        "confirmed": true
+      }
+    ],
+    "WorldQuant": [
+      {
+        "count": 79,
+        "india": 6,
+        "sample": "AI Engineer ",
+        "provider": "greenhouse",
+        "ref": "worldquant",
+        "board_name": "WorldQuant",
+        "confirmed": true
+      }
+    ],
+    "Yext": [
+      {
+        "count": 27,
+        "india": 8,
+        "sample": "AI Transformation Engineer",
+        "provider": "greenhouse",
+        "ref": "yext",
+        "board_name": "Yext",
+        "confirmed": true
+      }
+    ],
+    "ZScaler": [
+      {
+        "count": 303,
+        "india": 77,
+        "sample": "Account Executive",
+        "provider": "greenhouse",
+        "ref": "zscaler",
+        "board_name": "Zscaler",
+        "confirmed": true
+      }
+    ],
+    "Zeta": [
+      {
+        "count": 31,
+        "india": 25,
+        "sample": "Analyst II - SIEM/SecOps",
+        "provider": "lever",
+        "ref": "zeta",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "ZipRecruiter": [
+      {
+        "count": 47,
+        "india": 0,
+        "sample": "Agency Relationship Manager",
+        "provider": "greenhouse",
+        "ref": "ziprecruiter",
+        "board_name": "ZipRecruiter",
+        "confirmed": true
+      }
+    ],
+    "Zoox": [
+      {
+        "count": 284,
+        "india": 0,
+        "sample": "Administrative Business Partner, Product",
+        "provider": "lever",
+        "ref": "zoox",
+        "board_name": null,
+        "confirmed": false
+      }
+    ],
+    "fourkites": [
+      {
+        "count": 13,
+        "india": 3,
+        "sample": "Associate Product Manager ",
+        "provider": "greenhouse",
+        "ref": "fourkites",
+        "board_name": "FourKites",
+        "confirmed": true
+      }
+    ],
+    "smartnews": [
+      {
+        "count": 31,
+        "india": 0,
+        "sample": "(障がい者採用 / アルバイト) コンテンツ編成アルバイト",
+        "provider": "workable",
+        "ref": "smartnews",
+        "board_name": "SmartNews",
+        "confirmed": true
+      }
+    ],
+    "zeta suite": [
+      {
+        "count": 31,
+        "india": 25,
+        "sample": "Analyst II - SIEM/SecOps",
+        "provider": "lever",
+        "ref": "zeta",
+        "board_name": null,
+        "confirmed": false
+      }
+    ]
+  }
+}

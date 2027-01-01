@@ -1,0 +1,14 @@
+{
+  "india": {
+    "locations": ["India", "Bengaluru", "Bangalore", "Hyderabad", "Pune", "Mumbai", "Navi Mumbai", "Thane", "Delhi", "New Delhi", "Gurgaon", "Gurugram", "Noida", "Chennai", "Kolkata", "Ahmedabad", "Kochi", "Coimbatore", "Indore", "Jaipur", "Chandigarh", "Mohali", "Bhubaneswar", "Trivandrum", "Thiruvananthapuram", "Nagpur", "Nashik", "Lucknow", "Vadodara", "Mysuru", "Mysore", "Visakhapatnam", "Surat"]
+  },
+  "title_include": ["software engineer", "software developer", "sde", "swe", "backend", "back-end", "frontend", "front-end", "full-stack", "full stack", "fullstack", "member of technical staff", "mts", "smts", "machine learning", "ml engineer", "ai engineer", "data engineer", "developer", "software intern", "engineering intern"],
+  "title_exclude": ["manager", "director", "vp", "vice president", "head of", "recruiter", "sales", "marketing", "hardware", "mechanical", "electrical", "civil", "support engineer", "solutions engineer", "sales engineer", "technician", "qa engineer", "test engineer", "network engineer", "site reliability"],
+  "level_rules": {
+    "intern": ["intern", "internship", "trainee", "apprentice"],
+    "entry": ["new grad", "graduate", "associate", "junior", "sde 1", "sde i", "sde-1", "early career", "entry level"],
+    "senior": ["senior", "staff", "lead", "principal", "sde 3", "sde iii"]
+  },
+  "expiry": {"no_signal_days": 45, "email_days": 30, "archive_days": 30, "missing_runs_to_close": 2, "suspect_drop_ratio": 0.7, "new_badge_hours": 48},
+  "_note": "Phase 0: only 'india' is used so far (coverage numbers). The rest is read by Phase 1."
+}

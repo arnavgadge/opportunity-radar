@@ -1,0 +1,6 @@
+{
+  "_note": "Hand-added sources. Phase 0 contains only Amazon (its own search.json API, verified live; robots.txt does not disallow /en/search.json).",
+  "sources": [
+    {"company": "Amazon", "provider": "amazon", "ref": null, "confirmed": true}
+  ]
+}
