@@ -215,7 +215,7 @@
 
   function showTab(name) {
     state.tab = name; state.shown = PAGE;
-    Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (b) { b.setAttribute("aria-selected", b.dataset.tab === name ? "true" : "false"); });
+    Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (b) { b.setAttribute("aria-selected", b.dataset.tab === name ? "true" : "false"); b.tabIndex = b.dataset.tab === name ? 0 : -1; });
     var hasPrograms = state.listings.some(function (l) { return l.type === "program"; });
     var listing = name === "internships" || name === "jobs" || (name === "programs" && hasPrograms);
     $("filters").hidden = !listing; $("list").hidden = !listing; $("result-count").hidden = !listing;
@@ -239,7 +239,14 @@
   }
   function init() {
     readFilters();
-    Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (b) { b.addEventListener("click", function () { showTab(b.dataset.tab); }); });
+    Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (b) { b.addEventListener("click", function () { showTab(b.dataset.tab); });
+      b.addEventListener("keydown", function (e) {  // arrow keys move between tabs (WAI-ARIA tabs pattern)
+        var tabs = Array.prototype.slice.call(document.querySelectorAll(".tabs button")), i = tabs.indexOf(b), n = -1;
+        if (e.key === "ArrowRight") n = (i + 1) % tabs.length; else if (e.key === "ArrowLeft") n = (i + tabs.length - 1) % tabs.length;
+        else if (e.key === "Home") n = 0; else if (e.key === "End") n = tabs.length - 1;
+        if (n >= 0) { e.preventDefault(); tabs[n].focus(); showTab(tabs[n].dataset.tab); }
+      });
+    });
     F.forEach(function (k) {
       var n = $("f-" + k);
       n.addEventListener(n.type === "search" ? "input" : "change", function () {

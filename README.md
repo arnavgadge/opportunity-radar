@@ -5,7 +5,7 @@ Data is pulled once a day from the public job-board APIs of about 150 companies 
 Every listing has an Apply button that opens the original posting. Closed or expired listings disappear. Nothing is mocked: with no data the site says "No listings yet."
 
 Hosting is free: a GitHub Actions job refreshes the data every day and GitHub Pages serves the `web/` folder. No server, no database.
-The full brief is in `CLAUDE.md`. Current status: Phases 1-4 done (Jobs, Internships, Programs, Sources tabs; Unstop and four free feeds enabled; three keyed sources wait for keys).
+The full brief is in `CLAUDE.md`. Current status: Phases 1-5 built (Phase 5 waits for the first workflow run to be confirmed) (Jobs, Internships, Programs, Sources tabs; Unstop and four free feeds enabled; three keyed sources wait for keys).
 
 ## What you need
 - Windows with **Python 3.10+** (check with `python --version`; the scripts use only the standard library, nothing to `pip install`)
@@ -94,6 +94,12 @@ python scripts/programs.py --check-live # re-open every official page (robots.tx
 Rules of the game: a listing closes when its deadline passes or when it is missing from its source on 2 successful runs in a row.
 If a source fails, its old listings stay (marked stale) and the Sources tab shows the real error. Closed listings are kept in `archive.json` for 30 days.
 Saved/Applied marks live only in your browser (localStorage).
+
+## De-duplication, chips, failures (Phase 5)
+- **Cross-source duplicates** (same normalised company + title + city on different sites) keep the richest record visible; the others stay in `listings.json` with `duplicate_of` (so they never reappear as NEW) and appear as "Also listed on" under the visible card (`alt_sources`). Himalayas, Remote OK, We Work Remotely and Hacker News posts never merge, because their terms require their own Apply link and credit. Two openings for the same title and city on one site are treated as separate requisitions.
+- **Quick chips** for the priorities (AI/ML, Full-stack, Backend, Python, C++, Open source) are always shown first.
+- **Failures are noticeable:** each run writes a summary and `::warning::` annotations for failing or suspect sources on the Actions run page; the site header says "(N failing)" and the Sources tab shows each error. GitHub also emails you when a run fails outright.
+- Mobile layout was checked at 375 px in a real browser; tabs are keyboard operable (arrow keys).
 
 ## First run and the 20-hour guard
 Sources marked `min_interval_hours` in `custom.json` (Unstop and the four feeds) are skipped by `fetch.py` if they succeeded less than 20 hours ago, and a skipped or failed source keeps its previous listings (failed ones are marked stale). The **Run workflow** button passes `--force`, so the first deploy never skips a source; the daily schedule keeps the guard. Per-source failures (including Workday 429s) never fail the workflow: they show on the Sources tab and the run still deploys.
