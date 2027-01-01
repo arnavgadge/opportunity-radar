@@ -5,7 +5,7 @@ Data is pulled once a day from the public job-board APIs of about 150 companies 
 Every listing has an Apply button that opens the original posting. Closed or expired listings disappear. Nothing is mocked: with no data the site says "No listings yet."
 
 Hosting is free: a GitHub Actions job refreshes the data every day and GitHub Pages serves the `web/` folder. No server, no database.
-The full brief is in `CLAUDE.md`. Current status: Phases 1-5 built (Phase 5 waits for the first workflow run to be confirmed) (Jobs, Internships, Programs, Sources tabs; Unstop and four free feeds enabled; three keyed sources wait for keys).
+The full brief is in `CLAUDE.md`. Current status: Phases 1-5 built (Phase 5 waits for the first workflow run to be confirmed) (Jobs, Internships, Programs, Sources tabs; Unstop and four free feeds enabled; one keyed source, Jooble, is not configured).
 
 ## What you need
 - Windows with **Python 3.10+** (check with `python --version`; the scripts use only the standard library, nothing to `pip install`)
@@ -59,6 +59,9 @@ The `debug` artifact on each run has `rejected_titles.txt`: India job titles the
 - **Internshala**: its terms forbid "data mining, scraping, or similar data extraction methods", and robots.txt disallows `/api/`, every URL with a query string, and the search pages. Not permitted, so not built.
 - **Unstop** is **enabled** (you checked its terms). It uses only `/api/public/opportunity/search-result`, at most once every 20 hours (`min_interval_hours` in `custom.json`), at least 1 s between requests, and links out only. Work-from-home/online posts count as India and carry an `online` tag; college and college-fest programs are dropped (patterns in `config.json` -> `unstop`).
 
+## Which sources exist
+Company boards (Greenhouse, Lever, Ashby, Workable, Recruitee, Workday, Amazon), Unstop, the curated `programs.json`, Remote OK, We Work Remotely, Himalayas and Hacker News "Who is hiring". Everything else was dropped or skipped, with reasons below.
+
 ## More sources (Phase 4)
 Enabled, no key needed (each at most once every 20 hours):
 - **Remote OK** (`https://remoteok.com/api`): robots.txt allows it; its API terms ask for a visible link back, so Apply goes to the remoteOK.com posting and the card shows the `remoteok` badge. Only roles saying worldwide/India pass.
@@ -66,13 +69,9 @@ Enabled, no key needed (each at most once every 20 hours):
 - **Himalayas** (terms at https://himalayas.app/terms, section "Terms and Conditions for API Users"; the page footer and every card ("via Himalayas", Remote) credit it) (`https://himalayas.app/jobs/api/search?country=India`): robots.txt allows `/jobs/api`. Its API terms require: Apply uses the supplied `applicationLink` (kept unchanged, including `utm_source=api`), Himalayas is credited (`himalayas` badge), jobs are shown only on a site you operate, and expired jobs are removed (`expiryDate` becomes the deadline).
 - **Hacker News "Ask HN: Who is hiring?"** (Algolia HN API, latest thread): each top-level comment is a `post`; the title is its first line, nothing else is parsed. Posts show under Jobs with a `post` badge. Kept only if the first line names India or says remote plus worldwide/anywhere/India.
 
-Keyed sources (free keys; put them in GitHub -> Settings -> Secrets and variables -> Actions; never in files or chat). Until a key exists the Sources tab says **not configured** and no request is made:
-| Source | Secrets | State |
-|---|---|---|
-| Adzuna (India) | `ADZUNA_APP_ID`, `ADZUNA_APP_KEY` | built from Adzuna's docs, **not yet checked against a live response** |
-| Jooble | `JOOBLE_API_KEY` | stays "not configured": docs are behind a Cloudflare challenge, so there is no real response to build the parser from |
+Keyed source: **Jooble** stays "not configured" (env `JOOBLE_API_KEY`; put it in GitHub -> Settings -> Secrets and variables -> Actions, never in files or chat). Its API docs sit behind a Cloudflare challenge, so there is no real response to build a parser from; with a key present it fails with a clear message rather than guessing.
 
-Not used: **Remotive** (robots.txt disallows `/api/*`), **Reddit** (robots.txt disallows everything), **Y Combinator Work at a Startup** (terms forbid scraping and data mining), **GeeksforGeeks** (terms forbid automated use, scrapers and data mining), **Naukri Code360** (bot-check interstitial; not bypassed), **ai-jobs.net** (now a JavaScript app with no public feed or API found). Skipped on purpose: **Freshersworld** and **TechGig** (terms unclear for an aggregator; may return through email alerts in Phase 6), **Careerjet** (its API needs an end user's IP and user agent on every call, which a scheduled job does not have), **Apprenticeship India** (about 63,000 mostly trade roles, search returned nothing for software terms), and the **ISRO / DRDO / BARC / C-DAC / NIELIT** pages (free-form notices and PDFs). Their official pages are plain links in the "Check these manually" box instead.
+Not used: **Remotive** (robots.txt disallows `/api/*`), **Reddit** (robots.txt disallows everything), **Y Combinator Work at a Startup** (terms forbid scraping and data mining), **GeeksforGeeks** (terms forbid automated use, scrapers and data mining), **Naukri Code360** (bot-check interstitial; not bypassed), **ai-jobs.net** (now a JavaScript app with no public feed or API found). Dropped: **Adzuna** (paid) and **Careerjet** (its API needs an end user's IP and user agent on every call, which a scheduled job does not have). Skipped on purpose: **Freshersworld** and **TechGig** (terms unclear for an aggregator; may return through email alerts in Phase 6), **Apprenticeship India** (about 63,000 mostly trade roles, search returned nothing for software terms), and the **ISRO / DRDO / BARC / C-DAC / NIELIT** pages (free-form notices and PDFs). Their official pages are plain links in the "Check these manually" box instead.
 
 ## Programs (Phase 3)
 `programs.json` is the curated, human-maintained list (19 verified programs). Every entry records the official URL, what it leads to, eligibility and status, **only** when the page or an API showed it; otherwise it says "Check official page". Programs that could not be opened are listed under `unverified` (not shown on the site). Check the file and re-open the pages with:

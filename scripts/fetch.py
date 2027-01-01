@@ -18,11 +18,11 @@ import common  # noqa: E402
 import dedupe  # noqa: E402
 import lifecycle  # noqa: E402
 import rules  # noqa: E402
-from providers import (adzuna, amazon, ashby, greenhouse, himalayas, hackernews, jooble, lever, programs, recruitee,  # noqa: E402
+from providers import (amazon, ashby, greenhouse, himalayas, hackernews, jooble, lever, programs, recruitee,  # noqa: E402
                        remoteok, unstop, workable, workday, wwr)
 
 PROVIDERS = {m.NAME: m for m in (greenhouse, lever, ashby, workable, recruitee, workday, amazon, unstop, programs,
-                                 remoteok, wwr, himalayas, hackernews, adzuna, jooble)}
+                                 remoteok, wwr, himalayas, hackernews, jooble)}
 ATS_HOSTS = ("jobs.lever.co", "jobs.ashbyhq.com", "myworkdayjobs.com")
 CFG = rules.CFG
 ROOT = common.ROOT

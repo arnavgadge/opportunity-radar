@@ -13,7 +13,7 @@ import dedupe  # noqa: E402
 import fetch  # noqa: E402
 import lifecycle  # noqa: E402
 import rules  # noqa: E402
-from providers import adzuna, amazon, ashby, greenhouse, hackernews, himalayas, jooble, lever, programs, recruitee, remoteok, unstop, workable, workday, wwr  # noqa: E402
+from providers import amazon, ashby, greenhouse, hackernews, himalayas, jooble, lever, programs, recruitee, remoteok, unstop, workable, workday, wwr  # noqa: E402
 import programs as programs_script  # noqa: E402
 
 
@@ -480,61 +480,35 @@ class TestPhase4NoKeySources(unittest.TestCase):
 
 class TestKeyedSources(unittest.TestCase):
     def setUp(self):
-        self.env = {k: __import__("os").environ.pop(k, None) for k in ("ADZUNA_APP_ID", "ADZUNA_APP_KEY", "JOOBLE_API_KEY")}
+        self.env = __import__("os").environ.pop("JOOBLE_API_KEY", None)
         fetch.NOT_CONFIGURED.clear()
 
     def tearDown(self):
         import os
-        for k, v in self.env.items():
-            if v is not None:
-                os.environ[k] = v
+        if self.env is not None:
+            os.environ["JOOBLE_API_KEY"] = self.env
         fetch.NOT_CONFIGURED.clear()
 
-    def test_missing_keys_mean_not_configured_and_no_request(self):
+    def test_missing_key_means_not_configured_and_no_request(self):
         orig = common.http
         common.http = lambda *a, **k: self.fail("a request was made without a key")
         try:
             sources, _ = fetch.load_sources()
         finally:
             common.http = orig
-        self.assertEqual({d["provider"] for d in fetch.NOT_CONFIGURED}, {"adzuna", "jooble"})
-        self.assertEqual([d["missing"] for d in fetch.NOT_CONFIGURED if d["provider"] == "adzuna"][0], ["ADZUNA_APP_ID", "ADZUNA_APP_KEY"])
-        self.assertFalse([s for s in sources if s["provider"] in ("adzuna", "jooble")])
+        self.assertEqual([d["provider"] for d in fetch.NOT_CONFIGURED], ["jooble"])
+        self.assertEqual(fetch.NOT_CONFIGURED[0]["missing"], ["JOOBLE_API_KEY"])
+        self.assertFalse([s for s in sources if s["provider"] == "jooble"])
 
-    def test_keys_present_enable_the_source(self):
+    def test_key_present_enables_the_source(self):
         import os
-        os.environ["ADZUNA_APP_ID"], os.environ["ADZUNA_APP_KEY"] = "id-x", "key-x"
+        os.environ["JOOBLE_API_KEY"] = "x"
         sources, _ = fetch.load_sources()
-        self.assertIn("adzuna", {s["provider"] for s in sources})
-        self.assertNotIn("adzuna", {d["provider"] for d in fetch.NOT_CONFIGURED})
+        self.assertIn("jooble", {s["provider"] for s in sources})
 
-    def test_adzuna_never_leaks_the_key_in_errors(self):
-        import os
-        os.environ["ADZUNA_APP_ID"], os.environ["ADZUNA_APP_KEY"] = "id-SECRET1", "key-SECRET2"
-        orig = common.get_json
-        common.get_json = lambda url, body=None, retry_429=True: (401, None, "bad credentials for " + url)
-        try:
-            with self.assertRaises(RuntimeError) as cm:
-                adzuna.fetch(None, {})
-        finally:
-            common.get_json = orig
-        self.assertNotIn("SECRET", str(cm.exception))
-
-    def test_adzuna_unexpected_shape_fails_loudly(self):
-        import os
-        os.environ["ADZUNA_APP_ID"], os.environ["ADZUNA_APP_KEY"] = "a", "b"
-        orig = common.get_json
-        common.get_json = lambda url, body=None, retry_429=True: (200, {"hello": 1}, "")
-        try:
-            with self.assertRaises(RuntimeError):
-                adzuna.fetch(None, {})
-        finally:
-            common.get_json = orig
-
-    def test_unbuilt_sources_say_so_instead_of_guessing(self):
-        for mod in (jooble,):
-            with self.assertRaises(RuntimeError):
-                mod.fetch(None, {})
+    def test_unbuilt_source_says_so_instead_of_guessing(self):
+        with self.assertRaises(RuntimeError):
+            jooble.fetch(None, {})
 
 
 class TestSkippedSources(unittest.TestCase):

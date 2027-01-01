@@ -37,8 +37,6 @@ jobs:
 
       - name: Fetch listings
         env:  # optional keys: a missing secret just shows 'not configured' on the Sources tab
-          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
-          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
           JOOBLE_API_KEY: ${{ secrets.JOOBLE_API_KEY }}
         # --force on the manual button: the 20-hour politeness guard must never make a first run skip sources. The daily schedule keeps the guard.
         run: python scripts/fetch.py ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}

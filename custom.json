@@ -61,14 +61,6 @@
       "min_interval_hours": 20
     },
     {
-      "company": "Adzuna",
-      "provider": "adzuna",
-      "ref": null,
-      "confirmed": true,
-      "enabled": true,
-      "note": "Needs ADZUNA_APP_ID and ADZUNA_APP_KEY."
-    },
-    {
       "company": "Jooble",
       "provider": "jooble",
       "ref": null,
