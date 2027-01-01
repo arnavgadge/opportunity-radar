@@ -5,7 +5,7 @@ Data is pulled once a day from the public job-board APIs of about 150 companies 
 Every listing has an Apply button that opens the original posting. Closed or expired listings disappear. Nothing is mocked: with no data the site says "No listings yet."
 
 Hosting is free: a GitHub Actions job refreshes the data every day and GitHub Pages serves the `web/` folder. No server, no database.
-The full brief is in `CLAUDE.md`. Current status: **Phase 1 done** (Jobs and Internships tabs). Programs, Internshala/Unstop and more sources come in later phases.
+The full brief is in `CLAUDE.md`. Current status: Phases 1-3 done (Jobs, Internships, Programs, Sources tabs; Unstop enabled). More sources come in later phases.
 
 ## What you need
 - Windows with **Python 3.10+** (check with `python --version`; the scripts use only the standard library, nothing to `pip install`)
@@ -57,7 +57,14 @@ The `debug` artifact on each run has `rejected_titles.txt`: India job titles the
 - **SmartRecruiters**: robots.txt disallows all crawlers except LinkedInBot.
 - **The Muse**: its public API now returns 404 everywhere.
 - **Internshala**: its terms forbid "data mining, scraping, or similar data extraction methods", and robots.txt disallows `/api/`, every URL with a query string, and the search pages. Not permitted, so not built.
-- **Unstop**: built and tested but **switched off** in `custom.json` (`"enabled": false`). robots.txt explicitly allows `/api/public/*`, but the terms page is a JavaScript page that scripts cannot read. Read https://unstop.com/ "Legal" in your browser; if scraping public listings is not prohibited, set `"enabled": true`. The Sources tab shows it as `disabled` until then.
+- **Unstop** is **enabled** (you checked its terms). It uses only `/api/public/opportunity/search-result`, at most once every 20 hours (`min_interval_hours` in `custom.json`), at least 1 s between requests, and links out only. Work-from-home/online posts count as India and carry an `online` tag; college and college-fest programs are dropped (patterns in `config.json` -> `unstop`).
+
+## Programs (Phase 3)
+`programs.json` is the curated, human-maintained list (19 verified programs). Every entry records the official URL, what it leads to, eligibility and status, **only** when the page or an API showed it; otherwise it says "Check official page". Programs that could not be opened are listed under `unverified` (not shown on the site). Check the file and re-open the pages with:
+```powershell
+python scripts/programs.py              # schema check
+python scripts/programs.py --check-live # re-open every official page (robots.txt respected)
+```
 
 ## How it works (short)
 | Piece | Where |

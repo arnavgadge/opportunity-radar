@@ -103,6 +103,7 @@
     if (closingSoon(l)) b.appendChild(badge("Closing soon", "warn"));
     if (l.status === "stale") b.appendChild(badge("Source stale", "warn"));
     if (l.status === "closed") b.appendChild(badge("Closed", "bad"));
+    if (l.program_status) b.appendChild(badge(l.program_status === "unknown" ? "status: check site" : l.program_status, l.program_status === "open" ? "new" : l.program_status === "closed" ? "bad" : "warn"));
     if (l.level) b.appendChild(badge(l.level));
     b.appendChild(badge(l.source));
     if (l.stipend) b.appendChild(badge(l.stipend));

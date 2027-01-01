@@ -12,7 +12,8 @@ import common  # noqa: E402
 import fetch  # noqa: E402
 import lifecycle  # noqa: E402
 import rules  # noqa: E402
-from providers import amazon, ashby, greenhouse, lever, recruitee, unstop, workable, workday  # noqa: E402
+from providers import amazon, ashby, greenhouse, lever, programs, recruitee, unstop, workable, workday  # noqa: E402
+import programs as programs_script  # noqa: E402
 
 
 def fx(name):
@@ -343,6 +344,41 @@ class TestUnstop(unittest.TestCase):
         finally:
             common.load_json = orig
             fetch.DISABLED.clear()
+
+
+class TestPrograms(unittest.TestCase):
+    NOW = datetime.datetime(2027, 1, 1, tzinfo=datetime.timezone.utc)
+
+    def test_programs_file_is_valid_and_every_entry_was_verified(self):
+        data = common.load_json("programs.json")
+        self.assertEqual(programs_script.validate(data), [])
+        self.assertTrue(data["programs"])
+        for p in data["programs"]:
+            self.assertRegex(p["verified_on"], r"^\d{4}-\d\d-\d\d$")
+
+    def test_validator_rejects_guessed_dates_and_unknown_status(self):
+        bad = {"programs": [{"id": "x", "name": "X", "organizer": "o", "url": "https://x.org", "leads_to": "l", "eligibility": "e", "status": "maybe",
+                             "status_basis": "b", "dates_text": "d", "source": "s", "verified_on": "2027-01-01", "evidence": "e", "deadline": "next spring"}]}
+        errs = programs_script.validate(bad)
+        self.assertTrue(any("bad status" in e for e in errs))
+        self.assertTrue(any("never guessed" in e for e in errs))
+
+    def test_provider_records_become_program_listings_without_india_or_title_filter(self):
+        res = programs.fetch(None, {"today": datetime.date(2027, 1, 1)})
+        src = {"provider": "programs", "company": "Curated"}
+        listings = [fetch.normalise(r, src, self.NOW, []) for r in res["records"]]
+        self.assertTrue(all(l for l in listings))
+        self.assertTrue(all(l["type"] == "program" and l["level"] == "" for l in listings))
+        kde = next(l for l in listings if l["title"] == "Season of KDE")
+        self.assertEqual(kde["program_status"], "open")
+        self.assertTrue(kde["deadline"].startswith("2027-01-14"))
+        gsoc = next(l for l in listings if l["title"] == "Google Summer of Code")
+        self.assertEqual(gsoc["deadline"], "")  # no date on the page: stays empty
+
+    def test_passed_deadline_keeps_program_listed(self):
+        res = programs.fetch(None, {"today": datetime.date(2027, 2, 1)})  # after Season of KDE's 2027-01-14 deadline
+        kde = next(r for r in res["records"] if r["title"] == "Season of KDE")
+        self.assertEqual(kde["deadline"], "")
 
 
 class TestLocksAndAtomicWrite(unittest.TestCase):

@@ -16,9 +16,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common  # noqa: E402
 import lifecycle  # noqa: E402
 import rules  # noqa: E402
-from providers import amazon, ashby, greenhouse, lever, recruitee, unstop, workable, workday  # noqa: E402
+from providers import amazon, ashby, greenhouse, lever, programs, recruitee, unstop, workable, workday  # noqa: E402
 
-PROVIDERS = {m.NAME: m for m in (greenhouse, lever, ashby, workable, recruitee, workday, amazon, unstop)}
+PROVIDERS = {m.NAME: m for m in (greenhouse, lever, ashby, workable, recruitee, workday, amazon, unstop, programs)}
 ATS_HOSTS = ("jobs.lever.co", "jobs.ashbyhq.com", "myworkdayjobs.com")
 CFG = rules.CFG
 ROOT = common.ROOT
@@ -96,7 +96,7 @@ def normalise(raw, src, now, rejected):
     """raw record -> listing dict, or None (reason appended to `rejected` when the TITLE filter is what rejected it)."""
     locs = [x for x in raw.get("locations", []) if x]
     online_ok = src["provider"] == "unstop" and CFG.get("unstop", {}).get("online_counts_as_india") and raw.get("work_mode") in ("wfh", "online")
-    if not (rules.india_ok(locs, raw.get("remote", False), raw.get("country_codes", ())) or online_ok):
+    if not (raw.get("curated") or rules.india_ok(locs, raw.get("remote", False), raw.get("country_codes", ())) or online_ok):
         return None
     ok, why = (True, "") if raw.get("skip_title_filter") else rules.title_ok(raw["title"])
     if not ok:
@@ -117,6 +117,8 @@ def normalise(raw, src, now, rejected):
         "tags": rules.tags_of(raw["title"], desc) + (["online"] if raw.get("work_mode") in ("wfh", "online") else []), "requirements": req[:DESC_CAP], "description": desc[:DESC_CAP],
         "first_seen": "", "last_seen": "", "missing_runs": 0, "status": "open", "alt_sources": [],
     }
+    if raw.get("program_status"):
+        listing["program_status"] = raw["program_status"]  # open / upcoming / closed / unknown, from the official page
     if lifecycle.deadline_passed(listing, now.date()):
         return None
     return listing
@@ -218,6 +220,8 @@ def main():
     if only or skip or too_soon:  # partial run: untouched sources keep their previous state
         ran = {s["key"] for s in todo}
         statuses += [v for k, v in prev_status.items() if k not in ran and k in {s["key"] for s in sources}]
+        have = {d["key"] for d in dropped}
+        dropped += [d for d in prev_status_doc.get("dropped", []) if d["key"] not in ran and d["key"] not in have]  # keep earlier verdicts
     known = {s["key"] for s in sources} - {d["key"] for d in dropped}
     first_fetch = {k for k in results if k not in prev_status}
     listings, closed = lifecycle.merge(prev_listings, results, now, CFG, known, first_fetch)
