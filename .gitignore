@@ -4,3 +4,10 @@ __pycache__/
 .discover*.log
 .fetch*.log
 debug/
+.env
+.env.*
+*.key
+*.pem
+*.lock
+*.pid
+secrets*

@@ -63,17 +63,16 @@ The `debug` artifact on each run has `rejected_titles.txt`: India job titles the
 Enabled, no key needed (each at most once every 20 hours):
 - **Remote OK** (`https://remoteok.com/api`): robots.txt allows it; its API terms ask for a visible link back, so Apply goes to the remoteOK.com posting and the card shows the `remoteok` badge. Only roles saying worldwide/India pass.
 - **We Work Remotely** (public RSS, programming category): the site's RSS page allows use with attribution (Apply goes to weworkremotely.com). Only "Anywhere in the World" regions pass.
-- **Himalayas** (`https://himalayas.app/jobs/api/search?country=India`): robots.txt allows `/jobs/api`. Its API terms require: Apply uses the supplied `applicationLink` (kept unchanged, including `utm_source=api`), Himalayas is credited (`himalayas` badge), jobs are shown only on a site you operate, and expired jobs are removed (`expiryDate` becomes the deadline).
+- **Himalayas** (terms at https://himalayas.app/terms, section "Terms and Conditions for API Users"; the page footer and every card ("via Himalayas", Remote) credit it) (`https://himalayas.app/jobs/api/search?country=India`): robots.txt allows `/jobs/api`. Its API terms require: Apply uses the supplied `applicationLink` (kept unchanged, including `utm_source=api`), Himalayas is credited (`himalayas` badge), jobs are shown only on a site you operate, and expired jobs are removed (`expiryDate` becomes the deadline).
 - **Hacker News "Ask HN: Who is hiring?"** (Algolia HN API, latest thread): each top-level comment is a `post`; the title is its first line, nothing else is parsed. Posts show under Jobs with a `post` badge. Kept only if the first line names India or says remote plus worldwide/anywhere/India.
 
 Keyed sources (free keys; put them in GitHub -> Settings -> Secrets and variables -> Actions; never in files or chat). Until a key exists the Sources tab says **not configured** and no request is made:
 | Source | Secrets | State |
 |---|---|---|
 | Adzuna (India) | `ADZUNA_APP_ID`, `ADZUNA_APP_KEY` | built from Adzuna's docs, **not yet checked against a live response** |
-| Jooble | `JOOBLE_API_KEY` | key check only: docs are behind a Cloudflare challenge, so there was no real response to build the parser from |
-| Careerjet | `CAREERJET_API_KEY` | key check only: its API requires an end user's IP and user agent on every call, which a scheduled job does not have |
+| Jooble | `JOOBLE_API_KEY` | stays "not configured": docs are behind a Cloudflare challenge, so there is no real response to build the parser from |
 
-Not used: **Remotive** (robots.txt disallows `/api/*`), **Reddit** (robots.txt disallows everything), **Y Combinator Work at a Startup** (terms forbid scraping and data mining), **GeeksforGeeks** (terms forbid automated use, scrapers and data mining), **Naukri Code360** (bot-check interstitial; not bypassed), **ai-jobs.net** (now a JavaScript app with no public feed or API found). Not built: **Freshersworld** and **TechGig** (terms restrict copying content to personal use; waiting for the owner's decision), **Apprenticeship India** (public API works but its search returned nothing for software terms and it lists about 63,000 mostly trade roles), and the **ISRO / DRDO / BARC / C-DAC / NIELIT** pages (free-form notices and PDFs with no stable fields; DRDO's site was unreachable, NIELIT is a JavaScript app).
+Not used: **Remotive** (robots.txt disallows `/api/*`), **Reddit** (robots.txt disallows everything), **Y Combinator Work at a Startup** (terms forbid scraping and data mining), **GeeksforGeeks** (terms forbid automated use, scrapers and data mining), **Naukri Code360** (bot-check interstitial; not bypassed), **ai-jobs.net** (now a JavaScript app with no public feed or API found). Skipped on purpose: **Freshersworld** and **TechGig** (terms unclear for an aggregator; may return through email alerts in Phase 6), **Careerjet** (its API needs an end user's IP and user agent on every call, which a scheduled job does not have), **Apprenticeship India** (about 63,000 mostly trade roles, search returned nothing for software terms), and the **ISRO / DRDO / BARC / C-DAC / NIELIT** pages (free-form notices and PDFs). Their official pages are plain links in the "Check these manually" box instead.
 
 ## Programs (Phase 3)
 `programs.json` is the curated, human-maintained list (19 verified programs). Every entry records the official URL, what it leads to, eligibility and status, **only** when the page or an API showed it; otherwise it says "Check official page". Programs that could not be opened are listed under `unverified` (not shown on the site). Check the file and re-open the pages with:
@@ -95,6 +94,9 @@ python scripts/programs.py --check-live # re-open every official page (robots.tx
 Rules of the game: a listing closes when its deadline passes or when it is missing from its source on 2 successful runs in a row.
 If a source fails, its old listings stay (marked stale) and the Sources tab shows the real error. Closed listings are kept in `archive.json` for 30 days.
 Saved/Applied marks live only in your browser (localStorage).
+
+## First run and the 20-hour guard
+Sources marked `min_interval_hours` in `custom.json` (Unstop and the four feeds) are skipped by `fetch.py` if they succeeded less than 20 hours ago, and a skipped or failed source keeps its previous listings (failed ones are marked stale). The **Run workflow** button passes `--force`, so the first deploy never skips a source; the daily schedule keeps the guard. Per-source failures (including Workday 429s) never fail the workflow: they show on the Sources tab and the run still deploys.
 
 ## Troubleshooting
 - **Page says "No listings yet."** Run `python scripts/fetch.py` first, and serve with `python -m http.server`, not by double-click.

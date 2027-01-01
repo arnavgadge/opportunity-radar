@@ -106,7 +106,8 @@
     if (l.type === "post") b.appendChild(badge("post"));
     if (l.program_status) b.appendChild(badge(l.program_status === "unknown" ? "status: check site" : l.program_status === "closed" ? "closed, next edition not announced" : l.program_status, l.program_status === "open" || l.program_status === "upcoming" ? "new" : l.program_status === "closed" ? "bad" : "warn"));
     if (l.level) b.appendChild(badge(l.level));
-    b.appendChild(badge(l.source));
+    if (l.is_remote) b.appendChild(badge("Remote"));
+    b.appendChild(badge(l.source === "himalayas" ? "via Himalayas" : l.source));
     if (l.stipend) b.appendChild(badge(l.stipend));
     btn.appendChild(b);
     var mk = el("div", "marks");

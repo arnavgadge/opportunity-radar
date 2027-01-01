@@ -12,7 +12,7 @@ import common  # noqa: E402
 import fetch  # noqa: E402
 import lifecycle  # noqa: E402
 import rules  # noqa: E402
-from providers import adzuna, amazon, ashby, careerjet, greenhouse, hackernews, himalayas, jooble, lever, programs, recruitee, remoteok, unstop, workable, workday, wwr  # noqa: E402
+from providers import adzuna, amazon, ashby, greenhouse, hackernews, himalayas, jooble, lever, programs, recruitee, remoteok, unstop, workable, workday, wwr  # noqa: E402
 import programs as programs_script  # noqa: E402
 
 
@@ -479,7 +479,7 @@ class TestPhase4NoKeySources(unittest.TestCase):
 
 class TestKeyedSources(unittest.TestCase):
     def setUp(self):
-        self.env = {k: __import__("os").environ.pop(k, None) for k in ("ADZUNA_APP_ID", "ADZUNA_APP_KEY", "JOOBLE_API_KEY", "CAREERJET_API_KEY")}
+        self.env = {k: __import__("os").environ.pop(k, None) for k in ("ADZUNA_APP_ID", "ADZUNA_APP_KEY", "JOOBLE_API_KEY")}
         fetch.NOT_CONFIGURED.clear()
 
     def tearDown(self):
@@ -496,9 +496,9 @@ class TestKeyedSources(unittest.TestCase):
             sources, _ = fetch.load_sources()
         finally:
             common.http = orig
-        self.assertEqual({d["provider"] for d in fetch.NOT_CONFIGURED}, {"adzuna", "jooble", "careerjet"})
+        self.assertEqual({d["provider"] for d in fetch.NOT_CONFIGURED}, {"adzuna", "jooble"})
         self.assertEqual([d["missing"] for d in fetch.NOT_CONFIGURED if d["provider"] == "adzuna"][0], ["ADZUNA_APP_ID", "ADZUNA_APP_KEY"])
-        self.assertFalse([s for s in sources if s["provider"] in ("adzuna", "jooble", "careerjet")])
+        self.assertFalse([s for s in sources if s["provider"] in ("adzuna", "jooble")])
 
     def test_keys_present_enable_the_source(self):
         import os
@@ -531,9 +531,19 @@ class TestKeyedSources(unittest.TestCase):
             common.get_json = orig
 
     def test_unbuilt_sources_say_so_instead_of_guessing(self):
-        for mod in (jooble, careerjet):
+        for mod in (jooble,):
             with self.assertRaises(RuntimeError):
                 mod.fetch(None, {})
+
+
+class TestSkippedSources(unittest.TestCase):
+    def test_source_not_run_this_time_keeps_its_listings_untouched(self):
+        prev = [{"id": "unstop|Unstop|1", "status": "open", "first_seen": "2026-12-30T00:00:00+00:00", "last_seen": "2026-12-30T00:00:00+00:00", "missing_runs": 0, "deadline": "", "baseline": True}]
+        listings, closed = lifecycle.merge(prev, {}, NOW, fetch.CFG, {"unstop|Unstop"}, set())
+        self.assertEqual([l["id"] for l in listings], ["unstop|Unstop|1"])
+        self.assertEqual(listings[0]["status"], "open")
+        self.assertEqual(listings[0]["missing_runs"], 0)
+        self.assertFalse(closed)
 
 
 if __name__ == "__main__":

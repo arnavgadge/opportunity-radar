@@ -75,14 +75,6 @@
       "confirmed": true,
       "enabled": true,
       "note": "Needs JOOBLE_API_KEY."
-    },
-    {
-      "company": "Careerjet",
-      "provider": "careerjet",
-      "ref": null,
-      "confirmed": true,
-      "enabled": true,
-      "note": "Needs CAREERJET_API_KEY."
     }
   ]
 }

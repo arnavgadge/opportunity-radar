@@ -46,3 +46,4 @@ table{width:100%;border-collapse:collapse;font-size:.85rem}th,td{text-align:left
 @media (max-width:520px){.marks{flex-direction:row}.card-head{flex-wrap:wrap}.marks{order:2;width:100%}}
 
 .section-head{margin:20px 0 6px}
+.credit{margin:20px 0 8px;font-size:.85rem}

@@ -17,11 +17,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common  # noqa: E402
 import lifecycle  # noqa: E402
 import rules  # noqa: E402
-from providers import (adzuna, amazon, ashby, careerjet, greenhouse, himalayas, hackernews, jooble, lever, programs, recruitee,  # noqa: E402
+from providers import (adzuna, amazon, ashby, greenhouse, himalayas, hackernews, jooble, lever, programs, recruitee,  # noqa: E402
                        remoteok, unstop, workable, workday, wwr)
 
 PROVIDERS = {m.NAME: m for m in (greenhouse, lever, ashby, workable, recruitee, workday, amazon, unstop, programs,
-                                 remoteok, wwr, himalayas, hackernews, adzuna, jooble, careerjet)}
+                                 remoteok, wwr, himalayas, hackernews, adzuna, jooble)}
 ATS_HOSTS = ("jobs.lever.co", "jobs.ashbyhq.com", "myworkdayjobs.com")
 CFG = rules.CFG
 ROOT = common.ROOT
@@ -202,7 +202,7 @@ def main():
     todo = [s for s in sources if (not only or only in s["key"].lower()) and s["provider"] not in skip]
     gap_h = {f"{c['provider']}|{c['company']}": c["min_interval_hours"] for c in common.load_json("custom.json", {}).get("sources", []) if c.get("min_interval_hours")}
     too_soon = set()
-    for s in list(todo):  # politeness: e.g. Unstop at most once a day
+    for s in ([] if "--force" in sys.argv else list(todo)):  # politeness: e.g. Unstop at most once a day (--force: first deploy / manual run)
         last = prev_status.get(s["key"], {}).get("last_success")
         if s["key"] in gap_h and last and (now - datetime.datetime.fromisoformat(last)).total_seconds() < gap_h[s["key"]] * 3600:
             todo.remove(s)
