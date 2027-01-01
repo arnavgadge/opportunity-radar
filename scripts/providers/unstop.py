@@ -64,9 +64,16 @@ def to_record(x, kind):
             "skip_title_filter": kind == "program", "work_mode": mode}
 
 
+def _rx(patterns):
+    return re.compile(r"(?<![A-Za-z0-9])(" + "|".join(patterns) + r")(?![A-Za-z0-9])", re.I) if patterns else None
+
+
 def fetch(ref, ctx):
-    """Returns {"records", "raw_count"}. De-duplicates by id across the search terms."""
+    """Returns {"records", "raw_count"}. De-duplicates by id across the search terms.
+    ctx["unstop_cfg"]: program_exclude_org / program_exclude_title regex lists (college fests are dropped)."""
     import common
+    cfg = (ctx or {}).get("unstop_cfg", {})
+    bad_org, bad_title = _rx(cfg.get("program_exclude_org")), _rx(cfg.get("program_exclude_title"))
     seen, recs = {}, []
     plan = [("internships", "internship", t) for t in SEARCH_TERMS] + [("jobs", "job", t) for t in SEARCH_TERMS] + \
            [(k, "program", None) for k in PROGRAM_KINDS]
@@ -82,6 +89,8 @@ def fetch(ref, ctx):
                     continue
                 if x.get("status") != "LIVE" or not x.get("regn_open"):
                     continue
+                if kind == "program" and ((bad_org and bad_org.search((x.get("organisation") or {}).get("name", ""))) or (bad_title and bad_title.search(x["title"]))):
+                    continue  # college / college-fest programs are not wanted
                 if kind == "program" and not TECH.search(x["title"] + " " + " ".join(t.get("name", "") for t in x.get("tags") or [] if isinstance(t, dict))):
                     continue
                 seen[x["id"]] = 1

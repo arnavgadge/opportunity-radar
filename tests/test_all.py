@@ -277,18 +277,43 @@ class TestUnstop(unittest.TestCase):
         self.assertTrue(r["url"].startswith("https://unstop.com/internships/"))
         self.assertEqual(recs[1]["stipend"], "")  # source gave none: stays empty
 
-    def test_normalise_keeps_india_city_and_drops_unspecified_wfh_by_default(self):
-        out = []
-        for x in self.items("internships"):
-            r = unstop.to_record(x, "internship")
-            r["title"] = "Software Developer Intern"  # title filter is tested elsewhere
-            out.append(fetch.normalise(r, self.SRC, self.NOW, []))
-        kept = [l for l in out if l]
-        self.assertEqual(len(kept), 1)  # only the New Delhi one; the two with no location are WFH-without-country
+    def normalise_all(self, online_counts):
+        old = fetch.CFG["unstop"]["online_counts_as_india"]
+        fetch.CFG["unstop"]["online_counts_as_india"] = online_counts
+        try:
+            out = []
+            for x in self.items("internships"):
+                r = unstop.to_record(x, "internship")
+                r["title"] = "Software Developer Intern"  # title filter is tested elsewhere
+                out.append(fetch.normalise(r, self.SRC, self.NOW, []))
+            return [l for l in out if l]
+        finally:
+            fetch.CFG["unstop"]["online_counts_as_india"] = old
+
+    def test_online_posts_are_dropped_when_switch_is_off(self):
+        kept = self.normalise_all(False)
+        self.assertEqual(len(kept), 1)  # only the New Delhi one
         self.assertEqual(kept[0]["type"], "internship")
         self.assertEqual(kept[0]["level"], "intern")
         self.assertEqual(kept[0]["company"], "Next Art Creations")
         self.assertEqual(kept[0]["id"].split("|")[:2], ["unstop", "Unstop"])  # source key stays stable for the lifecycle
+
+    def test_online_posts_count_as_india_with_online_tag(self):
+        kept = self.normalise_all(True)
+        self.assertEqual(len(kept), 3)
+        online = [l for l in kept if l["location"] == "Online"]
+        self.assertEqual(len(online), 2)
+        self.assertTrue(all("online" in l["tags"] and l["is_remote"] for l in online))
+
+    def test_college_programs_are_excluded_by_pattern(self):
+        cfg = fetch.CFG["unstop"]
+        bad = unstop._rx(cfg["program_exclude_org"])
+        for org in ("IIT Dharwad", "KIET deemed to Univeristy", "NMIMS Bangalore", "Dnyanvilas College of Engineering",
+                    "Symbiosis Centre for Management and Human Resource Development (SCMHRD)"):
+            self.assertTrue(bad.search(org), org)
+        for org in ("Mockagent", "QuillAudits", "XEROX", "HDFC Bank", "Hackathon Raptors"):  # real hosts seen live
+            self.assertFalse(bad.search(org), org)
+        self.assertTrue(unstop._rx(cfg["program_exclude_title"]).search("Annual Tech Fest 2027"))
 
     def test_program_skips_title_filter_and_is_typed_program(self):
         recs = [unstop.to_record(x, "program") for x in self.items("hackathons")]
@@ -302,11 +327,22 @@ class TestUnstop(unittest.TestCase):
         r["deadline"] = "2026-12-31T00:00:00+05:30"
         self.assertIsNone(fetch.normalise(r, self.SRC, self.NOW, []))
 
-    def test_disabled_source_is_not_fetched_but_reported(self):
-        fetch.DISABLED.clear()
-        sources, _ = fetch.load_sources()
-        self.assertFalse([s for s in sources if s["provider"] == "unstop"])
-        self.assertTrue([d for d in fetch.DISABLED if d["provider"] == "unstop"])
+    def test_enabled_flag_controls_whether_source_is_fetched(self):
+        orig = common.load_json
+        try:
+            for enabled in (True, False):
+                def fake(name, default=None, enabled=enabled):
+                    if name == "custom.json":
+                        return {"sources": [{"company": "Unstop", "provider": "unstop", "ref": None, "confirmed": True, "enabled": enabled, "disabled_reason": "x"}]}
+                    return orig(name, default)
+                common.load_json = fake
+                fetch.DISABLED.clear()
+                sources, _ = fetch.load_sources()
+                self.assertEqual(bool([s for s in sources if s["provider"] == "unstop"]), enabled)
+                self.assertEqual(bool(fetch.DISABLED), not enabled)
+        finally:
+            common.load_json = orig
+            fetch.DISABLED.clear()
 
 
 class TestLocksAndAtomicWrite(unittest.TestCase):

@@ -114,7 +114,7 @@ def normalise(raw, src, now, rejected):
         "is_remote": bool(raw.get("remote")), "url": rules.clean_url(raw["url"]), "source": src["provider"],
         "posted": rules.iso(raw.get("posted")), "deadline": rules.iso(raw.get("deadline")),
         "stipend": raw.get("stipend", ""), "duration": "", "level": level,
-        "tags": rules.tags_of(raw["title"], desc), "requirements": req[:DESC_CAP], "description": desc[:DESC_CAP],
+        "tags": rules.tags_of(raw["title"], desc) + (["online"] if raw.get("work_mode") in ("wfh", "online") else []), "requirements": req[:DESC_CAP], "description": desc[:DESC_CAP],
         "first_seen": "", "last_seen": "", "missing_runs": 0, "status": "open", "alt_sources": [],
     }
     if lifecycle.deadline_passed(listing, now.date()):
@@ -185,10 +185,19 @@ def main():
     prev_status = {s["key"]: s for s in prev_status_doc["sources"]}
 
     import threading
-    shared = {"title_ok": rules.title_ok, "is_india_text": lambda t: bool(rules.INDIA.search(t)), "cache": detail_cache,
+    shared = {"unstop_cfg": CFG.get("unstop", {}), "title_ok": rules.title_ok, "is_india_text": lambda t: bool(rules.INDIA.search(t)), "cache": detail_cache,
               "budget": {"left": WORKDAY_DETAIL_BUDGET, "refused": 0, "lock": threading.Lock()}}
     sources, dropped = load_sources()
-    todo = [s for s in sources if not only or only in s["key"].lower()]
+    skip = sys.argv[sys.argv.index("--skip") + 1].lower().split(",") if "--skip" in sys.argv else []
+    todo = [s for s in sources if (not only or only in s["key"].lower()) and s["provider"] not in skip]
+    gap_h = {f"{c['provider']}|{c['company']}": c["min_interval_hours"] for c in common.load_json("custom.json", {}).get("sources", []) if c.get("min_interval_hours")}
+    too_soon = set()
+    for s in list(todo):  # politeness: e.g. Unstop at most once a day
+        last = prev_status.get(s["key"], {}).get("last_success")
+        if s["key"] in gap_h and last and (now - datetime.datetime.fromisoformat(last)).total_seconds() < gap_h[s["key"]] * 3600:
+            todo.remove(s)
+            too_soon.add(s["key"])
+            print(f"  skipped  {s['key']} (fetched less than {gap_h[s['key']]} h ago)", flush=True)
     print(f"{len(todo)} sources to fetch ({len(dropped)} dropped as low confidence)", flush=True)
     results, statuses, rejected, results_all = {}, [], [], {}
 
@@ -206,7 +215,7 @@ def main():
             elif r["status"]["status"] not in ("dropped", "pending"):
                 results[s["key"]] = {"ok": r["ok"], "suspect": r.get("suspect", False), "partial": r.get("partial", False), "listings": r["listings"]}
 
-    if only:  # partial run: untouched sources keep their previous state
+    if only or skip or too_soon:  # partial run: untouched sources keep their previous state
         ran = {s["key"] for s in todo}
         statuses += [v for k, v in prev_status.items() if k not in ran and k in {s["key"] for s in sources}]
     known = {s["key"] for s in sources} - {d["key"] for d in dropped}
@@ -234,7 +243,7 @@ def main():
                                                          "stale": sum(1 for l in listings if l["status"] == "stale"),
                                                          "internships": sum(1 for l in listings if l["type"] == "internship"),
                                                          "jobs": sum(1 for l in listings if l["type"] == "job")}})
-    if not only:  # a partial run must not overwrite the full review file
+    if not (only or skip or too_soon):  # a partial run must not overwrite the full review file
         (ROOT / "debug").mkdir(exist_ok=True)
         common.write_atomic(ROOT / "debug" / "rejected_titles.txt", "\n".join(sorted(set(rejected))) + "\n")
     # keep cached details for every posting the tenants still list (shown or not), and for tenants we could not list this run

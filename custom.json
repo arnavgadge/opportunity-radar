@@ -12,8 +12,9 @@
       "provider": "unstop",
       "ref": null,
       "confirmed": true,
-      "enabled": false,
-      "disabled_reason": "Built and tested, switched off: unstop.com robots.txt allows /api/public/*, but its terms page could not be read by script. Waiting for the owner to confirm the terms (set enabled to true)."
+      "enabled": true,
+      "min_interval_hours": 20,
+      "note": "Owner checked unstop.com terms (no mention of scraping/crawling/automation). Only /api/public/opportunity/search-result, at most once a day, >=1 s between requests."
     }
   ]
 }
