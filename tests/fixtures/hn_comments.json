@@ -1,0 +1,124 @@
+{
+ "url": "https://hn.algolia.com/api/v1/search_by_date?tags=comment,story_50716606&hitsPerPage=1000&page=0",
+ "method": "GET",
+ "captured": "2027-01-01",
+ "truncated": "a few real records kept",
+ "response": {
+  "exhaustive": {
+   "nbHits": true,
+   "typo": true
+  },
+  "exhaustiveNbHits": true,
+  "exhaustiveTypo": true,
+  "hitsPerPage": 1000,
+  "nbHits": 397,
+  "nbPages": 1,
+  "page": 0,
+  "params": "tags=comment%2Cstory_50716606&hitsPerPage=1000&page=0&advancedSyntax=true&analyticsTags=backend",
+  "processingTimeMS": 4,
+  "processingTimingsMS": {
+   "_request": {
+    "roundTrip": 20
+   },
+   "afterFetch": {
+    "format": {
+     "highlighting": 29,
+     "total": 38
+    },
+    "merge": {
+     "entries": {
+      "total": 1
+     },
+     "mergeLoop": {
+      "prepareNextHit": 2,
+      "total": 2
+     },
+     "total": 2
+    },
+    "total": 2
+   },
+   "total": 4
+  },
+  "query": "",
+  "serverTimeMS": 43,
+  "hits": [
+   {
+    "_highlightResult": {
+     "author": {
+      "matchLevel": "none",
+      "matchedWords": [],
+      "value": "ananthakumaran"
+     },
+     "comment_text": {
+      "matchLevel": "none",
+      "matchedWords": [],
+      "value": "Scripbox | Software Engineer (Backend) | Bangalore, India | ONSITE | Full-time<p>Scripbox (<a href=\"https://scripbox.com\" rel=\"nofollow\">https://scripbox.com</a>) is a digital wealth management company based in India.<p>We are a small engineering team looking for a backend developer with 3–6 years of experience. We primarily use Elixir, with some of our older systems written in Ruby. Experience with either language is good to have, but not a requirement. We value strong engineering fundamentals over experience with a specific language or framework.<p>Being a small team, we expect engineers to take end-to-end ownership of what they build. We are looking for someone with strong backend engineering skills and a breadth of knowledge beyond application development, including an understanding of CI/CD, monitoring and running systems in production.<p>Job details and application:<p><a href=\"https://scripbox.darwinbox.in/ms/candidatev2/main/careers/jobDetails/a6b001248e13fd?from=all&amp;utm_source=hackernews&amp;utm_medium=job_board\" rel=\"nofollow\">https://scripbox.darwinbox.in/ms/candidatev2/main/careers/jo...</a>"
+     },
+     "story_title": {
+      "matchLevel": "none",
+      "matchedWords": [],
+      "value": "Ask HN: Who is hiring? (December 2026)"
+     }
+    },
+    "_tags": [
+     "comment",
+     "author_ananthakumaran",
+     "story_50716606"
+    ],
+    "author": "ananthakumaran",
+    "children": [
+     50770656
+    ],
+    "comment_text": "Scripbox | Software Engineer (Backend) | Bangalore, India | ONSITE | Full-time<p>Scripbox (<a href=\"https:&#x2F;&#x2F;scripbox.com\" rel=\"nofollow\">https:&#x2F;&#x2F;scripbox.com</a>) is a digital wealth management company based in India.<p>We are a small engineering team looking for a backend developer with 3–6 years of experience. We primarily use Elixir, with some of our older systems written in Ruby. Experience with either language is good to have, but not a requirement. We value strong engineering fundamentals over experience with a specific language or framework.<p>Being a small team, we expect engineers to take end-to-end ownership of what they build. We are looking for someone with strong backend engineering skills and a breadth of knowledge beyond application development, including an understanding of CI&#x2F;CD, monitoring and running systems in production.<p>Job details and application:<p><a href=\"https:&#x2F;&#x2F;scripbox.darwinbox.in&#x2F;ms&#x2F;candidatev2&#x2F;main&#x2F;careers&#x2F;jobDetails&#x2F;a6b001248e13fd?from=all&amp;utm_source=hackernews&amp;utm_medium=job_board\" rel=\"nofollow\">https:&#x2F;&#x2F;scripbox.darwinbox.in&#x2F;ms&#x2F;candidatev2&#x2F;main&#x2F;careers&#x2F;jo...</a>",
+    "created_at": "2026-12-03T00:57:12Z",
+    "created_at_i": 1796259432,
+    "objectID": "50739101",
+    "parent_id": 50716606,
+    "story_id": 50716606,
+    "story_title": "Ask HN: Who is hiring? (December 2026)",
+    "updated_at": "2026-12-05T05:39:35Z"
+   },
+   {
+    "_highlightResult": {
+     "author": {
+      "matchLevel": "none",
+      "matchedWords": [],
+      "value": "kingcrab"
+     },
+     "comment_text": {
+      "matchLevel": "none",
+      "matchedWords": [],
+      "value": "Osean Labs K.K. | Software Engineer – AI Projects | REMOTE (US) | Contract<p>Osean Labs K.K. is an AI training and evaluation company based in Osaka, Japan. We work with companies developing AI language models and intelligent systems, helping improve their coding and technical problem-solving capabilities.<p>We're looking for experienced software developers to contribute to programming-focused AI projects. Work includes writing code examples, reviewing AI-generated code, creating programming challenges and test cases, and evaluating model responses.<p>We're open to full-stack, backend, frontend, and other software engineering backgrounds. Strong proficiency in Python, JavaScript, TypeScript, Go, Rust, Java, C++, or other programming languages is welcome. 3+ years of professional software development experience required. No prior AI or machine learning experience is necessary.<p>Remote, flexible schedule, approximately 10–30 hours/week depending on project availability. Independent contractor engagement.<p>Apply: Send your resume or LinkedIn profile and GitHub/portfolio (if available) to contact@oseanlabs.com.<p><a href=\"https://oseanlabs.com\" rel=\"nofollow\">https://oseanlabs.com</a>"
+     },
+     "story_title": {
+      "matchLevel": "none",
+      "matchedWords": [],
+      "value": "Ask HN: Who is hiring? (December 2026)"
+     }
+    },
+    "_tags": [
+     "comment",
+     "author_kingcrab",
+     "story_50716606"
+    ],
+    "author": "kingcrab",
+    "children": [
+     51017662,
+     50957009,
+     51017301,
+     51008819,
+     50931866,
+     50974144
+    ],
+    "comment_text": "Osean Labs K.K. | Software Engineer – AI Projects | REMOTE (US) | Contract<p>Osean Labs K.K. is an AI training and evaluation company based in Osaka, Japan. We work with companies developing AI language models and intelligent systems, helping improve their coding and technical problem-solving capabilities.<p>We&#x27;re looking for experienced software developers to contribute to programming-focused AI projects. Work includes writing code examples, reviewing AI-generated code, creating programming challenges and test cases, and evaluating model responses.<p>We&#x27;re open to full-stack, backend, frontend, and other software engineering backgrounds. Strong proficiency in Python, JavaScript, TypeScript, Go, Rust, Java, C++, or other programming languages is welcome. 3+ years of professional software development experience required. No prior AI or machine learning experience is necessary.<p>Remote, flexible schedule, approximately 10–30 hours&#x2F;week depending on project availability. Independent contractor engagement.<p>Apply: Send your resume or LinkedIn profile and GitHub&#x2F;portfolio (if available) to contact@oseanlabs.com.<p><a href=\"https:&#x2F;&#x2F;oseanlabs.com\" rel=\"nofollow\">https:&#x2F;&#x2F;oseanlabs.com</a>",
+    "created_at": "2026-12-16T08:54:22Z",
+    "created_at_i": 1797411262,
+    "objectID": "50916734",
+    "parent_id": 50716606,
+    "story_id": 50716606,
+    "story_title": "Ask HN: Who is hiring? (December 2026)",
+    "updated_at": "2026-12-24T00:58:41Z"
+   }
+  ]
+ }
+}

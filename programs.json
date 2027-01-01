@@ -333,16 +333,6 @@
       "reason": "Access Denied (bot protection) when the page was opened; a web search found only a Hong Kong/Singapore 2026 edition and no India edition. Not shown until the owner checks it."
     },
     {
-      "name": "Barclays Hack-o-Hire",
-      "tried": "Unstop search (barclays, hack o hire)",
-      "reason": "No Barclays-hosted listing found on Unstop and no official page located."
-    },
-    {
-      "name": "Walmart Sparkathon",
-      "tried": "Unstop search (sparkathon, walmart)",
-      "reason": "Only college-hosted 'Sparkathon' events found. Walmart Global Tech India's own Unstop listings are Sparkplug (internship, registration 2025-10-29 to 2025-11-16) and CodeHers."
-    },
-    {
       "name": "Infosys HackWithInfy",
       "tried": "https://www.infosys.com/careers/hackwithinfy.html",
       "reason": "Access Denied (bot protection). An earlier plain request returned the page, but it could not be re-read for status, so it is not shown."
@@ -350,7 +340,7 @@
     {
       "name": "Google Solution Challenge",
       "tried": "https://developers.google.com/community/gdsc-solution-challenge",
-      "reason": "The official URL now shows the general Community and Events page, not the challenge, so existence of a current edition is unconfirmed."
+      "reason": "Checked 2027-01-01: developers.google.com/community/gdg/solution-challenge (and the old gdsc-solution-challenge URLs) redirect to the generic Community and Events page with no Solution Challenge content, even after rendering in a browser. Only a 2024 timeline and third-party pages were found. Not shown until an official current page is confirmed."
     },
     {
       "name": "Meta Hacker Cup",
@@ -366,12 +356,25 @@
       "name": "HackerRank contests",
       "tried": "https://www.hackerrank.com/contests",
       "reason": "Access Denied (bot protection) when opened."
+    },
+    {
+      "name": "Microsoft Explore",
+      "tried": "https://apply.careers.microsoft.com/careers?query=explore%20intern&location=India",
+      "reason": "Checked 2027-01-01: the official Microsoft careers search for India (rendered in a browser) lists other intern roles (e.g. Applied Sciences, Product Management) but no Explore posting, and no official Explore page was found; only third-party pages claim it exists for first and second year students in India. Not shown."
     }
   ],
   "dropped": [
     {
       "name": "Microsoft Engage",
       "reason": "The official page (microsoft.com/en-in/campus-connect) returns 404; third-party sources say it was replaced by Microsoft Explore. Dropped."
+    },
+    {
+      "name": "Barclays Hack-o-Hire",
+      "reason": "No real official page found live (owner decision: dropped unless one is found). No Barclays-hosted listing found on Unstop and no official page located."
+    },
+    {
+      "name": "Walmart Sparkathon",
+      "reason": "No real official page found live (owner decision: dropped unless one is found). Only college-hosted 'Sparkathon' events found. Walmart Global Tech India's own Unstop listings are Sparkplug (internship, registration 2025-10-29 to 2025-11-16) and CodeHers."
     }
   ]
 }

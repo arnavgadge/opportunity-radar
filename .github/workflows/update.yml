@@ -36,6 +36,11 @@ jobs:
         run: python -m unittest discover -s tests
 
       - name: Fetch listings
+        env:  # optional keys: a missing secret just shows 'not configured' on the Sources tab
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+          JOOBLE_API_KEY: ${{ secrets.JOOBLE_API_KEY }}
+          CAREERJET_API_KEY: ${{ secrets.CAREERJET_API_KEY }}
         run: python scripts/fetch.py
 
       - name: Keep the rejected-titles review file

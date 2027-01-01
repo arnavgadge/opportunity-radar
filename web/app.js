@@ -43,7 +43,7 @@
   function pool() {
     var want = state.tab === "internships" ? "internship" : state.tab === "programs" ? "program" : "job";
     var all = state.listings.concat(filters.closed && state.archive ? state.archive : []);
-    return all.filter(function (l) { return l.type === want; });
+    return all.filter(function (l) { return l.type === want || (want === "job" && l.type === "post"); });
   }
   function matches(l) {
     var f = filters;
@@ -103,7 +103,8 @@
     if (closingSoon(l)) b.appendChild(badge("Closing soon", "warn"));
     if (l.status === "stale") b.appendChild(badge("Source stale", "warn"));
     if (l.status === "closed") b.appendChild(badge("Closed", "bad"));
-    if (l.program_status) b.appendChild(badge(l.program_status === "unknown" ? "status: check site" : l.program_status, l.program_status === "open" ? "new" : l.program_status === "closed" ? "bad" : "warn"));
+    if (l.type === "post") b.appendChild(badge("post"));
+    if (l.program_status) b.appendChild(badge(l.program_status === "unknown" ? "status: check site" : l.program_status === "closed" ? "closed, next edition not announced" : l.program_status, l.program_status === "open" || l.program_status === "upcoming" ? "new" : l.program_status === "closed" ? "bad" : "warn"));
     if (l.level) b.appendChild(badge(l.level));
     b.appendChild(badge(l.source));
     if (l.stipend) b.appendChild(badge(l.stipend));
@@ -144,13 +145,28 @@
     if (state.tab === "sources") return;
     var list = $("list"); list.textContent = "";
     var rows = pool().filter(matches);
-    rows.sort(function (a, b) { return (b.posted || b.first_seen || "").localeCompare(a.posted || a.first_seen || ""); });
+    var byDate = function (a, b) { return (b.posted || b.first_seen || "").localeCompare(a.posted || a.first_seen || ""); };
+    var rank = { open: 0, upcoming: 0, unknown: 1, closed: 2 };
+    var isCurated = function (l) { return l.source !== "unstop"; };
+    if (state.tab === "programs") {
+      rows.sort(function (a, b) {
+        var ca = isCurated(a) ? 0 : 1, cb = isCurated(b) ? 0 : 1;
+        if (ca !== cb) return ca - cb;
+        var ra = a.program_status in rank ? rank[a.program_status] : 0, rb = b.program_status in rank ? rank[b.program_status] : 0;
+        return ra !== rb ? ra - rb : byDate(a, b);
+      });
+    } else rows.sort(byDate);
     $("result-count").textContent = rows.length ? rows.length + " listing" + (rows.length === 1 ? "" : "s") : "";
     if (!rows.length) {
       list.appendChild(el("p", "muted", state.listings.length || state.generated ? "No listings match these filters." : "No listings yet."));
     }
     var frag = document.createDocumentFragment();
-    rows.slice(0, state.shown).forEach(function (l) { frag.appendChild(card(l)); });
+    var heads = state.tab === "programs";
+    var firstUnstop = heads ? rows.findIndex(function (l) { return !isCurated(l); }) : -1;
+    rows.slice(0, state.shown).forEach(function (l, i) {
+      if (heads && i === firstUnstop) frag.appendChild(el("h2", "section-head", "More from Unstop"));
+      frag.appendChild(card(l));
+    });
     list.appendChild(frag);
     $("more").hidden = rows.length <= state.shown;
   }
@@ -167,7 +183,7 @@
     var tb = el("tbody");
     st.sources.forEach(function (s) {
       var tr = el("tr"); tr.appendChild(el("td", "", s.key));
-      tr.appendChild(el("td", "st-" + s.status, s.status));
+      tr.appendChild(el("td", "st-" + s.status, s.status.replace("_", " ")));
       tr.appendChild(el("td", "", ago(s.last_success)));
       tr.appendChild(el("td", "", s.raw_count === undefined ? "-" : String(s.raw_count)));
       tr.appendChild(el("td", "", String(s.kept || 0)));
@@ -197,7 +213,7 @@
 
   function summary() {
     var n = { internship: 0, job: 0, program: 0 };
-    state.listings.forEach(function (l) { if (n[l.type] !== undefined) n[l.type]++; });
+    state.listings.forEach(function (l) { var t = l.type === "post" ? "job" : l.type; if (n[t] !== undefined) n[t]++; });
     $("n-internships").textContent = n.internship; $("n-jobs").textContent = n.job;
     var st = state.status, bad = st ? st.sources.filter(function (s) { return s.status === "failed" || s.status === "suspect"; }).length : 0;
     $("summary").textContent = "Updated " + ago(state.generated) + " · " + n.internship + " internships · " + n.job + " jobs" + (n.program ? " · " + n.program + " programs" : "") +

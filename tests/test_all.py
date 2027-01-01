@@ -12,7 +12,7 @@ import common  # noqa: E402
 import fetch  # noqa: E402
 import lifecycle  # noqa: E402
 import rules  # noqa: E402
-from providers import amazon, ashby, greenhouse, lever, programs, recruitee, unstop, workable, workday  # noqa: E402
+from providers import adzuna, amazon, ashby, careerjet, greenhouse, hackernews, himalayas, jooble, lever, programs, recruitee, remoteok, unstop, workable, workday, wwr  # noqa: E402
 import programs as programs_script  # noqa: E402
 
 
@@ -411,6 +411,129 @@ class TestLocksAndAtomicWrite(unittest.TestCase):
         [t.join() for t in ts]
         self.assertIn(json.loads(target.read_text(encoding="utf-8"))["writer"], range(4))  # always a complete, valid file
         self.assertEqual([p.name for p in d.iterdir()], ["out.json"])
+
+
+NOW = datetime.datetime(2027, 1, 1, tzinfo=datetime.timezone.utc)
+
+
+def keep(mod, recs, name, company):
+    src = {"provider": name, "company": company}
+    rej = []
+    return [l for l in (fetch.normalise(r, src, NOW, rej) for r in recs) if l], rej
+
+
+class TestPhase4NoKeySources(unittest.TestCase):
+    """Real captured responses (tests/fixtures/remoteok|wwr|himalayas|hn_*.json); only the network call is stubbed."""
+
+    def stub_json(self, data_for):
+        orig = common.get_json
+        common.get_json = lambda url, body=None, retry_429=True: (200, data_for(url), "")
+        self.addCleanup(setattr, common, "get_json", orig)
+
+    def test_remoteok_worldwide_kept_us_only_dropped_and_text_repaired(self):
+        self.stub_json(lambda url: fx("remoteok")["response"])
+        recs = remoteok.fetch(None, {})["records"]
+        self.assertEqual(len(recs), 2)  # the legal notice (element 0) is not a job
+        self.assertNotIn("\u00e2\u0080", recs[0]["description"])  # UTF-8 mis-decoded as Latin-1 by the API is repaired
+        ls, _ = keep(remoteok, recs, "remoteok", "Remote OK")
+        self.assertEqual([l["location"] for l in ls], ["Worldwide"])
+        self.assertTrue(ls[0]["url"].lower().startswith("https://remoteok.com/"))
+
+    def test_wwr_splits_company_and_keeps_only_worldwide_regions(self):
+        orig = common.http
+        common.http = lambda url, *a, **k: (200, fx("wwr")["response"]["xml"])
+        self.addCleanup(setattr, common, "http", orig)
+        recs = wwr.fetch(None, {})["records"]
+        self.assertEqual(recs[0]["company"], "Carrot")
+        self.assertEqual(recs[0]["title"], "Software Engineer")
+        ls, _ = keep(wwr, recs, "wwr", "We Work Remotely")
+        self.assertEqual([l["title"] for l in ls], ["Software Engineer"])  # the 'USA Only' role is dropped
+        self.assertNotIn("utm_", ls[0]["url"])
+        self.assertRegex(ls[0]["posted"], r"^\d{4}-\d\d-\d\dT")
+
+    def test_himalayas_india_and_worldwide_kept_keeps_application_link_and_expiry(self):
+        self.stub_json(lambda url: fx("himalayas")["response"])
+        recs = himalayas.fetch(None, {})["records"]
+        self.assertEqual(len(recs), 3)  # same 3 jobs returned for every query: de-duplicated by guid
+        titles = {r["title"] for r in recs}
+        fixed = [dict(r, title="Software Engineer") for r in recs]
+        ls, _ = keep(himalayas, fixed, "himalayas", "Himalayas")
+        self.assertEqual(len(ls), 2, titles)  # India + worldwide pass, the other-countries-only one does not
+        self.assertTrue(all("utm_source=api" in l["url"] for l in ls))  # applicationLink kept exactly (API terms)
+        self.assertTrue(all(l["deadline"] for l in ls))  # from expiryDate
+
+    def test_hackernews_latest_thread_india_post_kept_non_india_dropped(self):
+        def data(url):
+            return fx("hn_thread")["response"] if "author_whoishiring" in url else fx("hn_comments")["response"]
+        self.stub_json(data)
+        res = hackernews.fetch(None, {})
+        self.assertEqual(len(res["records"]), 2)
+        self.assertIn("Who is hiring", res["note"])
+        recs = [dict(r, title=r["title"]) for r in res["records"]]
+        ls, _ = keep(hackernews, recs, "hackernews", "Hacker News")
+        self.assertEqual(len(ls), 1)
+        self.assertEqual(ls[0]["type"], "post")
+        self.assertTrue(ls[0]["url"].startswith("https://news.ycombinator.com/item?id="))
+        self.assertLess(len(ls[0]["location"]), 40)  # a place, not the whole first line
+
+
+class TestKeyedSources(unittest.TestCase):
+    def setUp(self):
+        self.env = {k: __import__("os").environ.pop(k, None) for k in ("ADZUNA_APP_ID", "ADZUNA_APP_KEY", "JOOBLE_API_KEY", "CAREERJET_API_KEY")}
+        fetch.NOT_CONFIGURED.clear()
+
+    def tearDown(self):
+        import os
+        for k, v in self.env.items():
+            if v is not None:
+                os.environ[k] = v
+        fetch.NOT_CONFIGURED.clear()
+
+    def test_missing_keys_mean_not_configured_and_no_request(self):
+        orig = common.http
+        common.http = lambda *a, **k: self.fail("a request was made without a key")
+        try:
+            sources, _ = fetch.load_sources()
+        finally:
+            common.http = orig
+        self.assertEqual({d["provider"] for d in fetch.NOT_CONFIGURED}, {"adzuna", "jooble", "careerjet"})
+        self.assertEqual([d["missing"] for d in fetch.NOT_CONFIGURED if d["provider"] == "adzuna"][0], ["ADZUNA_APP_ID", "ADZUNA_APP_KEY"])
+        self.assertFalse([s for s in sources if s["provider"] in ("adzuna", "jooble", "careerjet")])
+
+    def test_keys_present_enable_the_source(self):
+        import os
+        os.environ["ADZUNA_APP_ID"], os.environ["ADZUNA_APP_KEY"] = "id-x", "key-x"
+        sources, _ = fetch.load_sources()
+        self.assertIn("adzuna", {s["provider"] for s in sources})
+        self.assertNotIn("adzuna", {d["provider"] for d in fetch.NOT_CONFIGURED})
+
+    def test_adzuna_never_leaks_the_key_in_errors(self):
+        import os
+        os.environ["ADZUNA_APP_ID"], os.environ["ADZUNA_APP_KEY"] = "id-SECRET1", "key-SECRET2"
+        orig = common.get_json
+        common.get_json = lambda url, body=None, retry_429=True: (401, None, "bad credentials for " + url)
+        try:
+            with self.assertRaises(RuntimeError) as cm:
+                adzuna.fetch(None, {})
+        finally:
+            common.get_json = orig
+        self.assertNotIn("SECRET", str(cm.exception))
+
+    def test_adzuna_unexpected_shape_fails_loudly(self):
+        import os
+        os.environ["ADZUNA_APP_ID"], os.environ["ADZUNA_APP_KEY"] = "a", "b"
+        orig = common.get_json
+        common.get_json = lambda url, body=None, retry_429=True: (200, {"hello": 1}, "")
+        try:
+            with self.assertRaises(RuntimeError):
+                adzuna.fetch(None, {})
+        finally:
+            common.get_json = orig
+
+    def test_unbuilt_sources_say_so_instead_of_guessing(self):
+        for mod in (jooble, careerjet):
+            with self.assertRaises(RuntimeError):
+                mod.fetch(None, {})
 
 
 if __name__ == "__main__":

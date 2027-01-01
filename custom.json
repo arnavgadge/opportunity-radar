@@ -23,6 +23,66 @@
       "confirmed": true,
       "enabled": true,
       "note": "programs.json (Phase 3)"
+    },
+    {
+      "company": "Remote OK",
+      "provider": "remoteok",
+      "ref": null,
+      "confirmed": true,
+      "enabled": true,
+      "note": "Public API https://remoteok.com/api; robots.txt allows it; API terms ask for a link back (Apply goes to remoteOK.com).",
+      "min_interval_hours": 20
+    },
+    {
+      "company": "We Work Remotely",
+      "provider": "wwr",
+      "ref": null,
+      "confirmed": true,
+      "enabled": true,
+      "note": "Public RSS; its RSS page allows use with attribution (Apply goes to weworkremotely.com).",
+      "min_interval_hours": 20
+    },
+    {
+      "company": "Himalayas",
+      "provider": "himalayas",
+      "ref": null,
+      "confirmed": true,
+      "enabled": true,
+      "note": "Public API; robots.txt allows /jobs/api; API terms: use applicationLink, credit Himalayas, remove expired jobs.",
+      "min_interval_hours": 20
+    },
+    {
+      "company": "Hacker News",
+      "provider": "hackernews",
+      "ref": null,
+      "confirmed": true,
+      "enabled": true,
+      "note": "Algolia HN API, latest 'Who is hiring' thread, type=post.",
+      "min_interval_hours": 20
+    },
+    {
+      "company": "Adzuna",
+      "provider": "adzuna",
+      "ref": null,
+      "confirmed": true,
+      "enabled": true,
+      "note": "Needs ADZUNA_APP_ID and ADZUNA_APP_KEY."
+    },
+    {
+      "company": "Jooble",
+      "provider": "jooble",
+      "ref": null,
+      "confirmed": true,
+      "enabled": true,
+      "note": "Needs JOOBLE_API_KEY."
+    },
+    {
+      "company": "Careerjet",
+      "provider": "careerjet",
+      "ref": null,
+      "confirmed": true,
+      "enabled": true,
+      "note": "Needs CAREERJET_API_KEY."
     }
   ]
 }

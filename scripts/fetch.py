@@ -6,6 +6,7 @@ It never writes sources.json or .cache/discover.json, so it is safe to run while
 """
 import datetime
 import json
+import os
 import re
 import sys
 import time
@@ -16,15 +17,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common  # noqa: E402
 import lifecycle  # noqa: E402
 import rules  # noqa: E402
-from providers import amazon, ashby, greenhouse, lever, programs, recruitee, unstop, workable, workday  # noqa: E402
+from providers import (adzuna, amazon, ashby, careerjet, greenhouse, himalayas, hackernews, jooble, lever, programs, recruitee,  # noqa: E402
+                       remoteok, unstop, workable, workday, wwr)
 
-PROVIDERS = {m.NAME: m for m in (greenhouse, lever, ashby, workable, recruitee, workday, amazon, unstop, programs)}
+PROVIDERS = {m.NAME: m for m in (greenhouse, lever, ashby, workable, recruitee, workday, amazon, unstop, programs,
+                                 remoteok, wwr, himalayas, hackernews, adzuna, jooble, careerjet)}
 ATS_HOSTS = ("jobs.lever.co", "jobs.ashbyhq.com", "myworkdayjobs.com")
 CFG = rules.CFG
 ROOT = common.ROOT
 FETCH_CACHE = ROOT / ".cache" / "fetch"
 DESC_CAP = 9000
 WORKDAY_DETAIL_BUDGET = 40  # new Workday detail calls per run, across all tenants
+NOT_CONFIGURED = []  # keyed sources whose environment variables are missing: no request is made; shown as 'not configured'
 DISABLED = []  # custom.json sources switched off on purpose; shown on the Sources tab
 VERIFY_MIN_SHARE = 0.3  # share of postings that must mention the company name
 
@@ -57,6 +61,10 @@ def load_sources():
         key = f"{c['provider']}|{c['company']}"
         if c.get("enabled", True) is False:
             DISABLED.append({"key": key, "company": c["company"], "provider": c["provider"], "reason": c.get("disabled_reason", "disabled in custom.json")})
+            continue
+        missing = [v for v in getattr(PROVIDERS.get(c["provider"]), "ENV", []) if not os.environ.get(v)]
+        if missing:
+            NOT_CONFIGURED.append({"key": key, "company": c["company"], "provider": c["provider"], "missing": missing})
             continue
         if key not in seen:
             sources.append({"key": key, "company": c["company"], "provider": c["provider"], "ref": c.get("ref"), "confirmed": True})
@@ -106,12 +114,12 @@ def normalise(raw, src, now, rejected):
     req = rules.html_to_text(raw.get("requirements", "")) or rules.extract_requirements(desc)
     kind = raw.get("type")  # aggregator sources say what each item is; ATS sources do not
     level = "" if kind == "program" else rules.level_of(raw["title"], raw.get("is_intern", False) or kind == "internship")
-    india_loc = next((l for l in locs if rules.INDIA.search(l)), locs[0] if locs else ("Online" if online_ok else ""))
+    india_loc = raw.get("location_display") or next((l for l in locs if rules.INDIA.search(l)), locs[0] if locs else ("Online" if online_ok else ""))
     listing = {
         "id": f"{src['provider']}|{src['company']}|{raw['source_id']}",
         "type": kind or ("internship" if level == "intern" else "job"),
         "title": raw["title"].strip(), "company": raw.get("company") or src["company"], "location": india_loc,
-        "is_remote": bool(raw.get("remote")), "url": rules.clean_url(raw["url"]), "source": src["provider"],
+        "is_remote": bool(raw.get("remote")), "url": raw["url"].strip() if raw.get("keep_url") else rules.clean_url(raw["url"]), "source": src["provider"],
         "posted": rules.iso(raw.get("posted")), "deadline": rules.iso(raw.get("deadline")),
         "stipend": raw.get("stipend", ""), "duration": "", "level": level,
         "tags": rules.tags_of(raw["title"], desc) + (["online"] if raw.get("work_mode") in ("wfh", "online") else []), "requirements": req[:DESC_CAP], "description": desc[:DESC_CAP],
@@ -236,6 +244,9 @@ def main():
         st["kept"] = kept_by_key.get(st["key"], 0)
     for d in dropped:
         d.setdefault("company", "")
+    for d in NOT_CONFIGURED:
+        statuses.append({"key": d["key"], "company": d["company"], "provider": d["provider"], "status": "not_configured",
+                         "error": "not configured: set " + " and ".join(d["missing"]) + " (GitHub Secret / environment variable); no request was made", "kept": 0})
     for d in DISABLED:
         statuses.append({"key": d["key"], "company": d["company"], "provider": d["provider"], "status": "disabled", "error": d["reason"], "kept": 0})
     statuses.sort(key=lambda s: (s["status"] in ("ok", "dropped", "disabled"), s["status"] != "failed", s["key"].lower()))

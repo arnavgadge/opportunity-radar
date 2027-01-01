@@ -40,7 +40,9 @@ button.link{background:none;border:0;color:var(--accent);cursor:pointer;font:inh
 #more{font:inherit;padding:8px 20px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
 table{width:100%;border-collapse:collapse;font-size:.85rem}th,td{text-align:left;padding:6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
 .tablewrap{overflow-x:auto}
-.st-ok{color:var(--new)}.st-failed{color:var(--bad)}.st-suspect,.st-stale,.st-partial,.st-pending{color:var(--warn)}
+.st-ok{color:var(--new)}.st-failed{color:var(--bad)}.st-suspect,.st-stale,.st-partial,.st-pending,.st-not_configured{color:var(--warn)}
 .manual{margin:32px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 .manual h2{margin-top:0}
 @media (max-width:520px){.marks{flex-direction:row}.card-head{flex-wrap:wrap}.marks{order:2;width:100%}}
+
+.section-head{margin:20px 0 6px}
