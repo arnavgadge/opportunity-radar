@@ -39,7 +39,7 @@ def cached(key, fn):
 
 def save_cache():
     CACHE.parent.mkdir(exist_ok=True)
-    CACHE.write_text(json.dumps(cache), encoding="utf-8")
+    common.write_atomic(CACHE, json.dumps(cache))
 
 
 def summarize(mod, data):
@@ -189,9 +189,13 @@ def write_report(companies, results, rejected):
             L.append(f"  {c:<32} {x['provider']:<10} slug={x['slug']} board says {x['board_name']!r}")
     L.append("\n== NOT FOUND ==")
     L.append("  " + "; ".join(c for c in companies if not results[c]))
-    (common.ROOT / "discover_report.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
+    common.write_atomic("discover_report.txt", "\n".join(L) + "\n")
     print("\n".join(L[:12]))
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        with common.run_lock("discover"):
+            main()
+    except common.LockBusy as e:
+        sys.exit(f"discover.py is already running: {e}")

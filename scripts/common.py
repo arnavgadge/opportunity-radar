@@ -94,12 +94,74 @@ def load_json(name, default=None):
     return default
 
 
-def save_json(name, obj):
-    p = ROOT / name
+class LockBusy(RuntimeError):
+    pass
+
+
+class FileLock:
+    """Lock file created with O_EXCL (atomic on Windows and Linux). Not released = stale after `stale` seconds.
+    No PID probing on purpose: os.kill(pid, 0) would terminate the process on Windows."""
+
+    def __init__(self, name, wait=30, stale=6 * 3600):
+        self.path = ROOT / ".cache" / "locks" / (name + ".lock")
+        self.wait, self.stale, self.fd = wait, stale, None
+
+    def __enter__(self):
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        deadline = time.monotonic() + self.wait
+        while True:
+            try:
+                self.fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                os.write(self.fd, f"pid={os.getpid()} started={time.strftime('%Y-%m-%dT%H:%M:%S')}\n".encode())
+                return self
+            except FileExistsError:
+                try:
+                    if time.time() - self.path.stat().st_mtime > self.stale:
+                        self.path.unlink()  # left behind by a crashed run
+                        continue
+                except (FileNotFoundError, PermissionError):
+                    continue
+                if time.monotonic() >= deadline:
+                    raise LockBusy(f"{self.path} is held by another running process "
+                                   f"({self.path.read_text(errors='replace').strip()}). If none is running, delete that file.")
+                time.sleep(0.2)
+
+    def __exit__(self, *exc):
+        if self.fd is not None:
+            os.close(self.fd)
+            self.fd = None
+        try:
+            self.path.unlink()
+        except FileNotFoundError:
+            pass
+
+
+def run_lock(name):
+    """Whole-run lock: a second copy of the same script refuses to start instead of clobbering the first."""
+    return FileLock("run-" + name, wait=0)
+
+
+def write_atomic(path, text):
+    """Write to a temp file in the same folder, then rename over the target, under a per-file lock.
+    A reader sees the old or the new file, never half of one; two writers take turns."""
+    p = Path(path)
+    if not p.is_absolute():
+        p = ROOT / p
     p.parent.mkdir(parents=True, exist_ok=True)
-    tmp = p.with_name(p.name + ".tmp")  # write-then-rename so a reader never sees half a file
-    tmp.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    os.replace(tmp, p)
+    with FileLock("file-" + norm(str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else p.name), wait=60, stale=120):
+        tmp = p.with_name(f"{p.name}.{os.getpid()}.tmp")
+        tmp.write_text(text, encoding="utf-8")
+        for attempt in range(10):  # Windows refuses to replace a file a reader has open at this instant
+            try:
+                os.replace(tmp, p)
+                return
+            except PermissionError:
+                time.sleep(0.2)
+        os.replace(tmp, p)
+
+
+def save_json(name, obj, compact=False):
+    write_atomic(name, json.dumps(obj, ensure_ascii=False) if compact else json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
 
 
 def norm(s):

@@ -30,6 +30,7 @@ python scripts/check.py                       # one live request per provider: O
 python scripts/fetch.py --only "greenhouse|Stripe"    # fetch a single source (partial run)
 python scripts/discover.py                    # re-discover which platform each company uses (slow, resumable)
 ```
+Every data file is written atomically (temp file, then rename) under a lock file in `.cache/locks/`, and each script refuses to start twice ("already running"; if a crash left a lock behind, delete the file it names).
 `scripts/discover.py` writes `sources.json`. `scripts/fetch.py` only reads it, so you may run both at the same time. New Workday tenants found by a later discovery run are picked up by the next `fetch.py` run automatically.
 
 ## 2. Put it on GitHub (first time)

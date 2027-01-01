@@ -187,5 +187,37 @@ class TestVerify(unittest.TestCase):
         self.assertFalse(fetch.verify("Circle", ["our circles of trust"] * 5)[0])  # word boundary
 
 
+class TestLocksAndAtomicWrite(unittest.TestCase):
+    def test_run_lock_refuses_second_holder(self):
+        with common.run_lock("unittest-x"):
+            with self.assertRaises(common.LockBusy):
+                with common.run_lock("unittest-x"):
+                    pass
+        with common.run_lock("unittest-x"):  # released afterwards
+            pass
+
+    def test_stale_lock_is_reclaimed(self):
+        lk = common.FileLock("unittest-stale", wait=0, stale=0)
+        lk.path.parent.mkdir(parents=True, exist_ok=True)
+        lk.path.write_text("old")
+        with lk:
+            pass
+
+    def test_atomic_write_leaves_no_temp_and_threads_take_turns(self):
+        import tempfile
+        import threading
+        d = Path(tempfile.mkdtemp())
+        target = d / "out.json"
+
+        def w(i):
+            for _ in range(20):
+                common.save_json(target, {"writer": i, "pad": "x" * 5000})
+        ts = [threading.Thread(target=w, args=(i,)) for i in range(4)]
+        [t.start() for t in ts]
+        [t.join() for t in ts]
+        self.assertIn(json.loads(target.read_text(encoding="utf-8"))["writer"], range(4))  # always a complete, valid file
+        self.assertEqual([p.name for p in d.iterdir()], ["out.json"])
+
+
 if __name__ == "__main__":
     unittest.main()

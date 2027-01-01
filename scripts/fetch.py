@@ -217,11 +217,11 @@ def main():
                                                          "jobs": sum(1 for l in listings if l["type"] == "job")}})
     if not only:  # a partial run must not overwrite the full review file
         (ROOT / "debug").mkdir(exist_ok=True)
-        (ROOT / "debug" / "rejected_titles.txt").write_text("\n".join(sorted(set(rejected))) + "\n", encoding="utf-8")
+        common.write_atomic(ROOT / "debug" / "rejected_titles.txt", "\n".join(sorted(set(rejected))) + "\n")
     live_urls = {l["url"] for l in listings}
     pruned = {k: v for k, v in detail_cache.items() if rules.clean_url(v.get("externalUrl") or "") in live_urls}
-    (FETCH_CACHE / "workday_detail.json").write_text(json.dumps(pruned), encoding="utf-8")
-    (FETCH_CACHE / "verdicts.json").write_text(json.dumps(verdicts), encoding="utf-8")
+    common.write_atomic(FETCH_CACHE / "workday_detail.json", json.dumps(pruned))
+    common.write_atomic(FETCH_CACHE / "verdicts.json", json.dumps(verdicts))
     bad = [s for s in statuses if s["status"] in ("failed", "suspect", "partial")]
     print(f"\nlistings={len(listings)} (internships={sum(1 for l in listings if l['type']=='internship')}) closed_now={len(closed)} "
           f"archive={len(archive)} sources_ok={sum(1 for s in statuses if s['status']=='ok')} failing={len(bad)} dropped={len(dropped)} rejected_titles={len(set(rejected))}")
@@ -229,4 +229,8 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        with common.run_lock("fetch"):
+            sys.exit(main())
+    except common.LockBusy as e:
+        sys.exit(f"fetch.py is already running: {e}")
