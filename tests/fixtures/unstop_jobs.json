@@ -1,0 +1,774 @@
+{
+  "url": "https://unstop.com/api/public/opportunity/search-result?opportunity=jobs&per_page=3&page=1",
+  "method": "GET",
+  "captured": "2027-01-01",
+  "truncated_to_first_3_records": true,
+  "response": {
+    "data": {
+      "current_page": 1,
+      "data": [
+        {
+          "id": 1907634,
+          "public_url": "jobs/call-center-executive-soham-talent-blueprint-1907634",
+          "title": "Call Center Executive",
+          "organization_id": 2164665,
+          "type": "jobs",
+          "subtype": "jobs",
+          "regn_open": 1,
+          "updated_at": "2026-12-31T16:03:12+05:30",
+          "region": "online",
+          "visibility": "public",
+          "details": "<p><strong>Soham Talent Blueprint is hiring for Call Center Executive!</strong></p>\n<p><strong>About the Company:</strong></p>\n<p>Soham Talent Blueprint is seeking a customer-focused Call Center Executive for a Business Process Outsourcing (BPO) call center role in Mumbai. The team aims to provide clear, timely assistance and a positive experience to every customer through professional communication and dependable service.</p>\n<p><strong>Responsibilities:</strong></p>\n<ul>\n<li>Handle inbound and outbound customer calls, understand requests, and provide accurate information or route cases to the appropriate team.</li>\n<li>Record customer interactions, update account details, and maintain clear notes in the relevant systems.</li>\n<li>Follow call handling procedures, service standards, and quality guidelines while protecting customer information.</li>\n<li>Work toward team service and productivity goals, and escalate complex or unresolved concerns appropriately.</li>\n<li>Communicate courteously and contribute to a helpful, consistent customer experience.</li>\n</ul>\n<p><strong>Requirements:</strong></p>\n<ul>\n<li>Open to freshers and candidates with up to 3 years of relevant experience.</li>\n<li>Strong spoken communication, listening, and customer service skills.</li>\n<li>Comfort using basic computer applications and entering information accurately during calls.</li>\n<li>Reliable, patient, and able to work collaboratively in a call center environment.</li>\n<li>Based in or able to work from Mumbai, with a full-time, in-office arrangement.</li>\n<li>Annual compensation is in the range of ₹3,00,000 to ₹4,80,000, based on relevant experience and role fit.</li>\n</ul>",
+          "short_id": "2iGCstA",
+          "source": "ai_listing",
+          "logoUrl2": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/6b362f1b911b5_organisation_image-SicQvOpQOL1278498758fcOWygjP1G.png",
+          "organisation": {
+            "id": 2164665,
+            "name": "Soham Talent Blueprint",
+            "public_url": "c/soham-talent-blueprint-2164665",
+            "logoUrl": "https://d8it4huxumps7.cloudfront.net/images/partners/new_organisation_image-SicQvOpQOL1278498758fcOWygjP1G.png",
+            "logoUrl2": "https://d8it4huxumps7.cloudfront.net/images/partners/new_organisation_image-SicQvOpQOL1278498758fcOWygjP1G.png",
+            "show_evaluator_login_link": false,
+            "official_email_domains": null,
+            "tier": null
+          },
+          "seo_url": "https://unstop.com/jobs/call-center-executive-soham-talent-blueprint-1907634",
+          "status": "LIVE",
+          "tags": [],
+          "thumb": null,
+          "isPaid": false,
+          "festival": null,
+          "prizes": [],
+          "address_with_country_logo": {
+            "address": "",
+            "city": "",
+            "state": "",
+            "country": ""
+          },
+          "short_url": "https://unstop.com/o/2iGCstA",
+          "workfunction": [
+            {
+              "id": 2209,
+              "name": "Telecalling",
+              "description": "",
+              "created_at": "2026-02-06T23:31:46+05:30",
+              "updated_at": "2026-02-06T23:31:46+05:30",
+              "work_function_name": null,
+              "batch_id": 11,
+              "pivot": {
+                "entity_id": 1907634,
+                "subject_id": 2209,
+                "id": 7433380,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 1969,
+              "name": "Customer Support",
+              "description": "",
+              "created_at": "2026-02-06T23:31:46+05:30",
+              "updated_at": "2026-02-06T23:31:46+05:30",
+              "work_function_name": null,
+              "batch_id": 11,
+              "pivot": {
+                "entity_id": 1907634,
+                "subject_id": 1969,
+                "id": 7433381,
+                "ai_generated": true
+              }
+            }
+          ],
+          "assignedTag": {
+            "tag": null
+          },
+          "opportunity_config": {
+            "id": 1614766,
+            "opportunity_id": 1907634,
+            "banner_config": "{\"color\":\"color-bg2\",\"text\":\"Call Center Executive\",\"type\":6,\"banner_data\":[3]}",
+            "show_registrations_count": 0,
+            "show_impressions": 1,
+            "show_team_size": 1,
+            "show_region": 1
+          },
+          "payment_services": [],
+          "filters": [
+            {
+              "id": 421,
+              "name": "Experienced Professionals",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": "corporate",
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/corporate.svg"
+            },
+            {
+              "id": 679,
+              "name": "Fresher",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": "fresher",
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/fresher.svg"
+            }
+          ],
+          "required_skills": [
+            {
+              "id": 645802,
+              "skill": "Communication Skills",
+              "skill_name": "Communication Skills",
+              "pivot": {
+                "entity_id": 1907634,
+                "subject_id": 645802,
+                "id": 7433375,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 645906,
+              "skill": "Customer Service",
+              "skill_name": "Customer Service",
+              "pivot": {
+                "entity_id": 1907634,
+                "subject_id": 645906,
+                "id": 7433376,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 645898,
+              "skill": "Customer Handling",
+              "skill_name": "Customer Handling",
+              "pivot": {
+                "entity_id": 1907634,
+                "subject_id": 645898,
+                "id": 7433377,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 643144,
+              "skill": "Active Listening",
+              "skill_name": "Active Listening",
+              "pivot": {
+                "entity_id": 1907634,
+                "subject_id": 643144,
+                "id": 7433378,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 645923,
+              "skill": "Data Entry",
+              "skill_name": "Data Entry",
+              "pivot": {
+                "entity_id": 1907634,
+                "subject_id": 645923,
+                "id": 7433379,
+                "ai_generated": true
+              }
+            }
+          ],
+          "locations": [
+            {
+              "id": 2000059,
+              "city": "Mumbai",
+              "state": "Maharashtra",
+              "country": "India",
+              "addressable_id": 1907634,
+              "addressable_type": "App\\Model\\Opportunity"
+            }
+          ],
+          "jobDetail": {
+            "entity_id": 1907634,
+            "max_salary": 480000,
+            "currency": "fa-rupee",
+            "locations": [
+              "Mumbai"
+            ],
+            "type": "in_office",
+            "min_salary": 300000,
+            "show_salary": 1,
+            "min_experience": null,
+            "max_experience": null,
+            "timing": "full_time",
+            "paid_unpaid": "paid",
+            "pay_in": "annually",
+            "not_disclosed": false
+          },
+          "end_date": "2027-01-14T00:00:00+05:30",
+          "approved_date": "2026-12-31 16:03:10 GMT+0530",
+          "viewsCount": 6249,
+          "registerCount": 0,
+          "regnRequirements": {
+            "opportunity_id": 1907634,
+            "start_regn_dt": "2026-12-31T00:00:00+05:30",
+            "end_regn_dt": "2027-01-14T00:00:00+05:30",
+            "show_deadline": 1,
+            "min_team_size": 1,
+            "max_team_size": 1,
+            "work_location_type": "city",
+            "eligibility": "{\"sector\":[\"fresher\",\"corporates\"],\"experience\":[\"1 year\",\"2 years\",\"3 years\"],\"fresherPassoutYearsSelected\":[\"all\"],\"studentPassoutYearsSelected\":[\"all\"],\"fresherEligibility\":null,\"professionalEligibility\":null,\"engineering\":[],\"bSchools\":[],\"arts\":[],\"medicine\":[],\"law\":[],\"others\":[\"all\"],\"schoolFilteredClasses\":[\"all\"],\"minMarks\":{\"high_school_perc\":0,\"high_school_cgpa\":0},\"locations\":[],\"location_type\":\"all\"}",
+            "reg_status": "STARTED",
+            "remainingDaysArray": {
+              "durations": 12,
+              "text": " days left"
+            },
+            "remain_days": "12 days left",
+            "remaining_time": 1071823
+          }
+        },
+        {
+          "id": 1909119,
+          "public_url": "jobs/human-resources-executive-abhyudaya-consultancy-services-1909119",
+          "title": "Human Resources Executive",
+          "organization_id": 2029554,
+          "type": "jobs",
+          "subtype": "jobs",
+          "regn_open": 1,
+          "updated_at": "2027-01-01T13:31:58+05:30",
+          "region": "online",
+          "visibility": "public",
+          "details": "<p>Abhyudaya Consultancy Services is hiring for Human Resources Executive</p>\n<p><strong>About the Company</strong></p>\n<p>Abhyudaya Consultancy Services is seeking a proactive HR Executive to strengthen recruitment delivery and campus hiring coordination. This role supports talent acquisition across entry-level and experienced hiring needs, while building productive relationships with colleges and candidates across India.</p>\n<p><strong>Responsibilities</strong></p>\n<ul>\n<li>Coordinate with Training and Placement Officers at colleges and universities to arrange on-campus, off-campus, and virtual placement drives.</li>\n<li>Manage the recruitment lifecycle, including job postings, resume screening, candidate communication, interview coordination, assessments, and offer rollouts.</li>\n<li>Source candidates through job portals, professional networks, referrals, social media, and college databases for bulk and lateral hiring.</li>\n<li>Plan schedules, logistics, and communications for job fairs, walk-in drives, and campus events, including occasional travel for campus drives.</li>\n<li>Partner with hiring managers and client teams to understand staffing needs and progress roles to closure within agreed timelines.</li>\n<li>Maintain candidate trackers, campus databases, and accurate daily and weekly recruitment reports.</li>\n</ul>\n<p><strong>Requirements</strong></p>\n<ul>\n<li>Suitable for a fresher; candidates with a fresher profile are welcome.</li>\n<li>MBA in Human Resources or an equivalent qualification is required; applicants from the 2027 batch only.</li>\n<li>Female candidates only, as specified for this opportunity.</li>\n<li>Strong written and verbal communication in English and Hindi, with confidence coordinating with college representatives and candidates nationwide.</li>\n<li>Comfort using MS Excel or Google Sheets, job portals, and video conferencing tools.</li>\n<li>Self-motivated and organized, with the ability to work remotely or from the NCR office and travel occasionally as required.</li>\n</ul>",
+          "short_id": "3HkxGJs",
+          "source": "ai_listing",
+          "logoUrl2": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6b371bf163d93_acs-logo-transparent.png",
+          "organisation": {
+            "id": 2029554,
+            "name": "Abhyudaya Consultancy Services",
+            "public_url": "c/acs-consultancy-2029554",
+            "logoUrl": "",
+            "logoUrl2": "",
+            "show_evaluator_login_link": false,
+            "official_email_domains": null,
+            "tier": null
+          },
+          "seo_url": "https://unstop.com/jobs/human-resources-executive-abhyudaya-consultancy-services-1909119",
+          "status": "LIVE",
+          "tags": [],
+          "thumb": null,
+          "isPaid": false,
+          "festival": null,
+          "prizes": [],
+          "address_with_country_logo": {
+            "address": "",
+            "city": "",
+            "state": "",
+            "country": ""
+          },
+          "short_url": "https://unstop.com/o/3HkxGJs",
+          "workfunction": [
+            {
+              "id": 1939,
+              "name": "Talent Acquisition",
+              "description": "",
+              "created_at": "2026-02-06T23:31:46+05:30",
+              "updated_at": "2026-02-06T23:31:46+05:30",
+              "work_function_name": null,
+              "batch_id": 11,
+              "pivot": {
+                "entity_id": 1909119,
+                "subject_id": 1939,
+                "id": 7440389,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 1938,
+              "name": "Human Resources (HR)",
+              "description": "",
+              "created_at": "2026-02-06T23:31:46+05:30",
+              "updated_at": "2026-02-06T23:31:46+05:30",
+              "work_function_name": null,
+              "batch_id": 11,
+              "pivot": {
+                "entity_id": 1909119,
+                "subject_id": 1938,
+                "id": 7440390,
+                "ai_generated": true
+              }
+            }
+          ],
+          "assignedTag": {
+            "tag": null
+          },
+          "opportunity_config": {
+            "id": 1615892,
+            "opportunity_id": 1909119,
+            "banner_config": "{\"color\":\"color-bg8\",\"text\":\"HR Executive \\u2013 Talent Acquisition & Campus Drives\",\"type\":3,\"banner_data\":[4]}",
+            "show_registrations_count": 0,
+            "show_impressions": 1,
+            "show_team_size": 1,
+            "show_region": 1
+          },
+          "payment_services": [],
+          "filters": [
+            {
+              "id": 424,
+              "name": "Postgraduate",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": "postgraduate",
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/postgraduate.svg"
+            },
+            {
+              "id": 679,
+              "name": "Fresher",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": "fresher",
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/fresher.svg"
+            },
+            {
+              "id": 4022,
+              "name": "Management",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": null,
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/.svg"
+            }
+          ],
+          "required_skills": [
+            {
+              "id": 647483,
+              "skill": "Talent Acquisition Strategy",
+              "skill_name": "Talent Acquisition Strategy",
+              "pivot": {
+                "entity_id": 1909119,
+                "subject_id": 647483,
+                "id": 7440384,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 647117,
+              "skill": "Recruitment Strategy",
+              "skill_name": "Recruitment Strategy",
+              "pivot": {
+                "entity_id": 1909119,
+                "subject_id": 647117,
+                "id": 7440385,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 645802,
+              "skill": "Communication Skills",
+              "skill_name": "Communication Skills",
+              "pivot": {
+                "entity_id": 1909119,
+                "subject_id": 645802,
+                "id": 7440386,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 646448,
+              "skill": "Interview Scheduling",
+              "skill_name": "Interview Scheduling",
+              "pivot": {
+                "entity_id": 1909119,
+                "subject_id": 646448,
+                "id": 7440387,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 644387,
+              "skill": "Microsoft Excel",
+              "skill_name": "Microsoft Excel",
+              "pivot": {
+                "entity_id": 1909119,
+                "subject_id": 644387,
+                "id": 7440388,
+                "ai_generated": true
+              }
+            }
+          ],
+          "locations": [
+            {
+              "id": 2001444,
+              "city": "Noida",
+              "state": "Uttar Pradesh",
+              "country": "India",
+              "addressable_id": 1909119,
+              "addressable_type": "App\\Model\\Opportunity"
+            }
+          ],
+          "jobDetail": {
+            "entity_id": 1909119,
+            "max_salary": 300000,
+            "currency": "fa-rupee",
+            "locations": [
+              "Noida"
+            ],
+            "type": "in_office",
+            "min_salary": 300000,
+            "show_salary": 1,
+            "min_experience": null,
+            "max_experience": null,
+            "timing": "full_time",
+            "paid_unpaid": "paid",
+            "pay_in": "annually",
+            "not_disclosed": false
+          },
+          "end_date": "2027-01-15T00:00:00+05:30",
+          "approved_date": "2027-01-01 13:31:55 GMT+0530",
+          "viewsCount": 3,
+          "registerCount": 0,
+          "regnRequirements": {
+            "opportunity_id": 1909119,
+            "start_regn_dt": "2027-01-01T00:00:00+05:30",
+            "end_regn_dt": "2027-01-15T00:00:00+05:30",
+            "show_deadline": 1,
+            "min_team_size": 1,
+            "max_team_size": 1,
+            "work_location_type": "city",
+            "eligibility": "{\"sector\":[\"fresher\",\"students\"],\"experience\":[\"all\"],\"fresherEligibility\":null,\"fresherPassoutYearsSelected\":[2027,2026],\"studentPassoutYearsSelected\":[\"all\"],\"bSchools\":[{\"course\":\"mba2\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2}],\"engineering\":[],\"arts\":[],\"medicine\":[],\"law\":[],\"others\":[\"all\"],\"schoolFilteredClasses\":[\"all\"],\"minMarks\":{\"high_school_perc\":0,\"high_school_cgpa\":0},\"locations\":[],\"location_type\":\"all\",\"professionalEligibility\":null}",
+            "reg_status": "STARTED",
+            "remainingDaysArray": {
+              "durations": 13,
+              "text": " days left"
+            },
+            "remain_days": "13 days left",
+            "remaining_time": 1158437
+          }
+        },
+        {
+          "id": 1871948,
+          "public_url": "jobs/mookerjee-fellowship-2027-28-policy-politics-governance-foundation-1871948",
+          "title": "Mookerjee Fellowship 2027-28",
+          "organization_id": 975303,
+          "type": "jobs",
+          "subtype": "jobs",
+          "regn_open": 1,
+          "updated_at": "2026-12-31T17:11:30+05:30",
+          "region": "online",
+          "visibility": "public",
+          "details": "<p><strong>I. About PPGF&nbsp;</strong><br />The Policy, Politics and Governance Foundation (PPGF) works at the intersection of politics, public policy and governance. Through its initiatives, PPGF seeks to strengthen the institutional capacity of political leadership and develop young professionals equipped to contribute meaningfully to India's political and governance ecosystem.</p>\n<p><strong>II. About the Mookerjee Fellowship&nbsp;</strong><br />The Mookerjee Fellowship is a structured, 12-month professional programme designed to identify, train and develop young talent in political consultancy, public policy and governance. The programme combines intensive training, practical research and field exposure with an opportunity to work closely with elected representatives and political leadership. Fellows undergo three months of intensive training, including a Ground Intelligence Exercise, followed by nine months of Leadership Deputation, during which they apply their learning in real-world political and governance environments.</p>\n<p><strong>III. Role Overview&nbsp;</strong><br />As a Mookerjee Fellow, you will work closely with political leadership, contributing to research, analysis, strategic inputs and institutional support. The role requires an understanding of India's political and governance landscape, strong analytical capabilities and the ability to translate information into actionable insights. Fellows will undertake diverse assignments involving political research, legislative affairs, public policy, constituency-level issues and governance-related matters.</p>\n<p><strong>IV. Key Responsibilities</strong></p>\n<ol>\n<li>Political Research and Analysis: Conduct research on political developments, electoral trends, political stakeholders and emerging issues to generate actionable insights.</li>\n<li>Legislative and Parliamentary Research: Assist in legislative research, parliamentary interventions, policy briefs, questions, speeches and other legislative assignments.</li>\n<li>Policy and Governance Research: Analyse government policies, programmes, schemes and governance initiatives, assessing their implementation, impact and implications.</li>\n<li>Constituency Research and Ground Intelligence: Undertake constituency-level research, identify local issues and assess public concerns, developmental priorities and political dynamics.</li>\n<li>Strategic Advisory Support: Provide research-backed inputs to support political leadership in decision-making, public engagement and strategic planning.</li>\n<li>Knowledge Products and Documentation: Prepare research reports, analytical briefs, presentations, background notes and other knowledge products as required.</li>\n<li>Stakeholder Engagement: Support interactions and engagements with government officials, institutional stakeholders, civil society organisations and other relevant actors.</li>\n<li>Field Engagement and Assignments: Undertake field visits, data collection, consultations and other assignments as required during the course of the Fellowship.</li>\n</ol>\n<p><strong>V. Skills and Competencies&nbsp;</strong></p>\n<ol>\n<li>Strong analytical, critical thinking and problem-solving abilities.</li>\n<li>Excellent written and verbal communication skills.</li>\n<li>Demonstrable interest in Indian politics, public policy and governance.</li>\n<li>Strong research, information synthesis and report-writing capabilities.</li>\n<li>Ability to interpret data and derive meaningful insights.&nbsp;</li>\n<li>Proficiency in MS Office, particularly Word, Excel and PowerPoint.&nbsp;</li>\n<li>Adaptability and ability to work in dynamic, demanding environments.&nbsp;</li>\n<li>Professional integrity, discretion and attention to detail.&nbsp;</li>\n<li>Ability to work independently as well as collaboratively.</li>\n</ol>\n<p><strong>VI. Eligibility Criteria&nbsp;</strong></p>\n<ol>\n<li><strong>Age: 25 years or below (candidates born on or after 1 January 2002). </strong></li>\n<li>Nationality: Indian citizens only.</li>\n<li>Educational Qualification: Graduation in any stream or discipline from a recognised university or institution.</li>\n</ol>\n<p><strong>VII. Programme Structure&nbsp;</strong></p>\n<table style=\"width: 65.4078%; height: 237px;\">\n<tbody>\n<tr>\n<td style=\"width: 81.5246%;\">\n<p style=\"text-align: center;\"><strong>Component&nbsp;</strong></p>\n</td>\n<td style=\"width: 16.8399%;\">\n<p style=\"text-align: center;\"><strong>Duration</strong></p>\n</td>\n</tr>\n<tr>\n<td style=\"width: 81.5246%;\">\n<p><span style=\"font-weight: 400;\">Intensive Training and Ground Intelligence Exercise&nbsp;</span></p>\n</td>\n<td style=\"width: 16.8399%;\">\n<p><span style=\"font-weight: 400;\">3 Months</span></p>\n</td>\n</tr>\n<tr>\n<td style=\"width: 81.5246%;\">\n<p><span style=\"font-weight: 400;\">Leadership Deputation&nbsp;</span></p>\n</td>\n<td style=\"width: 16.8399%;\">\n<p><span style=\"font-weight: 400;\">9 Months</span></p>\n</td>\n</tr>\n<tr>\n<td style=\"width: 81.5246%;\">\n<p><strong>Total Programme Duration&nbsp;</strong></p>\n</td>\n<td style=\"width: 16.8399%;\">\n<p><strong>12 Months</strong></p>\n</td>\n</tr>\n</tbody>\n</table>\n<p><span style=\"font-weight: 400;\">The programme is scheduled to commence on 1 August 2027 and conclude on 31 July 2028. </span></p>\n<p><strong>VIII. Remuneration</strong>&nbsp;</p>\n<ul>\n<li>Selected candidates will receive a monthly stipend of ₹50,000 for the duration of the Fellowship, subject to applicable programme terms and conditions.</li>\n<li>Additional expenses towards transportation and accommodation for official purposes will be reimbursed or provided, as applicable.</li>\n</ul>\n<p><strong>IX. What the Fellowship Offers&nbsp;</strong></p>\n<ol>\n<li>Structured training in political consultancy, public policy and governance.</li>\n<li>First-hand exposure to India's political and legislative processes.</li>\n<li>Opportunity to work closely with elected representatives and political leadership.</li>\n<li>Practical experience in research, analysis, strategic advisory and governance-related assignments.</li>\n<li>Exposure to diverse political, institutional and developmental contexts across India. 6. An opportunity to contribute to meaningful political and governance initiatives.</li>\n</ol>\n<p><strong>Note</strong>: Please visit the <strong><a href=\"https://www.ppgf.in/mookerjee-fellowship/apply\">Apply Now</a></strong> page on the <a href=\"https://www.ppgf.in/mookerjee-fellowship\"><strong>Mookerjee Fellowship</strong></a> website to read <a href=\"https://www.ppgf.in/pdf/mookerjee-fellowship-2027-28-detailed-instructions.pdf\"><strong>Detailed Instructions</strong></a> and <a href=\"https://www.ppgf.in/pdf/mookerjee-fellowship-2027-28-faqs.pdf\"><strong>FAQs</strong></a> before applying.</p>",
+          "short_id": "BYewkup",
+          "source": null,
+          "logoUrl2": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6b33856c261a9_company_logo.jpg",
+          "organisation": {
+            "id": 975303,
+            "name": "Policy, Politics & Governance Foundation",
+            "public_url": "c/policy-politics-governance-foundation-975303",
+            "logoUrl": "",
+            "logoUrl2": "",
+            "show_evaluator_login_link": false,
+            "official_email_domains": null,
+            "tier": null
+          },
+          "seo_url": "https://unstop.com/jobs/mookerjee-fellowship-2027-28-policy-politics-governance-foundation-1871948",
+          "status": "LIVE",
+          "tags": [],
+          "thumb": null,
+          "isPaid": false,
+          "festival": null,
+          "prizes": [],
+          "address_with_country_logo": {
+            "address": "",
+            "city": "",
+            "state": "",
+            "country": ""
+          },
+          "short_url": "https://unstop.com/o/BYewkup",
+          "workfunction": [
+            {
+              "id": 1978,
+              "name": "Policy & Research Support",
+              "description": "",
+              "created_at": "2026-02-06T23:31:46+05:30",
+              "updated_at": "2026-02-06T23:31:46+05:30",
+              "work_function_name": null,
+              "batch_id": 11,
+              "pivot": {
+                "entity_id": 1871948,
+                "subject_id": 1978,
+                "id": 7435493,
+                "ai_generated": true
+              }
+            }
+          ],
+          "assignedTag": {
+            "tag": "d2c-trusted"
+          },
+          "opportunity_config": {
+            "id": 1578317,
+            "opportunity_id": 1871948,
+            "banner_config": "{\"color\":\"color-bg8\",\"text\":\"Mookerjee Fellowship 2027-28\",\"type\":2,\"banner_data\":[3]}",
+            "show_registrations_count": 0,
+            "show_impressions": 0,
+            "show_team_size": 1,
+            "show_region": 1
+          },
+          "payment_services": [],
+          "filters": [
+            {
+              "id": 421,
+              "name": "Experienced Professionals",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": "corporate",
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/corporate.svg"
+            },
+            {
+              "id": 422,
+              "name": "Engineering Students",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": "engineering",
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/engineering.svg"
+            },
+            {
+              "id": 424,
+              "name": "Postgraduate",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": "postgraduate",
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/postgraduate.svg"
+            },
+            {
+              "id": 426,
+              "name": "Undergraduate",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": "undergraduate",
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/undergraduate.svg"
+            },
+            {
+              "id": 679,
+              "name": "Fresher",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": "fresher",
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/fresher.svg"
+            },
+            {
+              "id": 4022,
+              "name": "Management",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": null,
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/.svg"
+            },
+            {
+              "id": 4023,
+              "name": "Medical",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": null,
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/.svg"
+            },
+            {
+              "id": 4024,
+              "name": "Law",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": null,
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/.svg"
+            },
+            {
+              "id": 4025,
+              "name": "Arts, Commerce, Sciences & Others",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": null,
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/.svg"
+            }
+          ],
+          "required_skills": [
+            {
+              "id": 644821,
+              "skill": "Research Skills",
+              "skill_name": "Research Skills",
+              "pivot": {
+                "entity_id": 1871948,
+                "subject_id": 644821,
+                "id": 7435488,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 643203,
+              "skill": "Analytical Skills",
+              "skill_name": "Analytical Skills",
+              "pivot": {
+                "entity_id": 1871948,
+                "subject_id": 643203,
+                "id": 7435489,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 646402,
+              "skill": "Information Synthesis",
+              "skill_name": "Information Synthesis",
+              "pivot": {
+                "entity_id": 1871948,
+                "subject_id": 646402,
+                "id": 7435490,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 647141,
+              "skill": "Report Writing",
+              "skill_name": "Report Writing",
+              "pivot": {
+                "entity_id": 1871948,
+                "subject_id": 647141,
+                "id": 7435491,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 1301,
+              "skill": "Critical Thinking",
+              "skill_name": "Critical Thinking",
+              "pivot": {
+                "entity_id": 1871948,
+                "subject_id": 1301,
+                "id": 7435492,
+                "ai_generated": true
+              }
+            }
+          ],
+          "locations": [],
+          "jobDetail": {
+            "entity_id": 1871948,
+            "currency": "fa-rupee",
+            "locations": [],
+            "type": "in_office",
+            "show_salary": 0,
+            "min_experience": null,
+            "max_experience": null,
+            "timing": "contractual",
+            "paid_unpaid": "paid",
+            "pay_in": "annually",
+            "not_disclosed": false
+          },
+          "end_date": "2027-03-24T15:00:00+05:30",
+          "approved_date": "2026-12-31 17:11:27 GMT+0530",
+          "viewsCount": 1224,
+          "registerCount": 21,
+          "regnRequirements": {
+            "opportunity_id": 1871948,
+            "start_regn_dt": "2027-01-01T12:00:00+05:30",
+            "end_regn_dt": "2027-02-15T23:59:00+05:30",
+            "show_deadline": 1,
+            "min_team_size": 1,
+            "max_team_size": 1,
+            "work_location_type": "pan_india",
+            "eligibility": "{\"sector\":[\"students\",\"corporates\",\"fresher\"],\"engineering\":[\"allCourses\",{\"course\":\"btech\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":4},{\"course\":\"mtech\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"integrated\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":5},{\"course\":\"engOthers\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"bca\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"mca\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"mca1\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"mcm\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"phdEng\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":5},{\"course\":\"diploma\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":0}],\"bSchools\":[\"allCourses\",{\"course\":\"mba1\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":1},{\"course\":\"mba2\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"bba\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"bSchoolOthers\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"bcom\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"mcom\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"bhm\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"ca\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"cs\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"pgdm\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"execMba\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":1},{\"course\":\"ipm\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":5},{\"course\":\"phdManagement\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3}],\"arts\":[\"allCourses\",{\"course\":\"bsc\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"msc\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"ba\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"ma\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"artsOthers\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"mdes\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"march\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"bdes\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"barch\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":5},{\"course\":\"bftech\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":4},{\"course\":\"bplan\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":4},{\"course\":\"mplan\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"phdArts\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":5},{\"course\":\"mftech\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"bfa\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":4},{\"course\":\"mfa\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"bs\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"ms\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"bed\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"med\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"beled\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":4},{\"course\":\"bped\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2}],\"medicine\":[\"allCourses\",{\"course\":\"bPharma\",\"type\":\"medicine\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":4},{\"course\":\"mPharma\",\"type\":\"medicine\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"bums\",\"type\":\"medicine\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":5.5},{\"course\":\"bams\",\"type\":\"medicine\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":5.5},{\"course\":\"bds\",\"type\":\"medicine\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":5},{\"course\":\"bhms\",\"type\":\"medicine\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":5.5},{\"course\":\"mbbs\",\"type\":\"medicine\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":5.5},{\"course\":\"bvsc\",\"type\":\"medicine\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":5.5},{\"course\":\"mvsc\",\"type\":\"medicine\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":5.5},{\"course\":\"msmd\",\"type\":\"medicine\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"mds\",\"type\":\"medicine\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"dm\",\"type\":\"medicine\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"pharmaD\",\"type\":\"medicine\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":6},{\"course\":\"medicineOthers\",\"type\":\"medicine\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3}],\"law\":[\"allCourses\",{\"course\":\"llb\",\"type\":\"law\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":5},{\"course\":\"llm\",\"type\":\"law\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"lawOthers\",\"type\":\"law\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":5}],\"others\":[\"all\"],\"experience\":[\"1 year\",\"2 years\"],\"studentPassoutYearsSelected\":[2027],\"fresherPassoutYearsSelected\":[\"all\"],\"schoolFilteredClasses\":[\"all\"],\"minMarks\":{\"high_school_perc\":0,\"high_school_cgpa\":0},\"locations\":[],\"location_type\":\"all\",\"professionalEligibility\":null,\"fresherEligibility\":null,\"eligibilitySummery\":\"Young working professionals below 25 years of age (born on or after 1 January 2002) and graduates, including August 2027 pass-outs, are eligible, provided they complete their graduation before joining.\"}",
+            "reg_status": "STARTED",
+            "remainingDaysArray": {
+              "durations": "1",
+              "text": "month left"
+            },
+            "remain_days": "1 month left",
+            "remaining_time": 3922963
+          }
+        }
+      ],
+      "first_page_url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=jobs&per_page=3&page=1",
+      "from": 1,
+      "last_page": 3333,
+      "last_page_url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=jobs&per_page=3&page=3333",
+      "links": [
+        {
+          "url": null,
+          "label": "&laquo; Previous",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=jobs&per_page=3&page=1",
+          "label": "1",
+          "active": true
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=jobs&per_page=3&page=2",
+          "label": "2",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=jobs&per_page=3&page=3",
+          "label": "3",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=jobs&per_page=3&page=4",
+          "label": "4",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=jobs&per_page=3&page=5",
+          "label": "5",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=jobs&per_page=3&page=6",
+          "label": "6",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=jobs&per_page=3&page=7",
+          "label": "7",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=jobs&per_page=3&page=8",
+          "label": "8",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=jobs&per_page=3&page=9",
+          "label": "9",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=jobs&per_page=3&page=10",
+          "label": "10",
+          "active": false
+        },
+        {
+          "url": null,
+          "label": "...",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=jobs&per_page=3&page=3332",
+          "label": "3332",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=jobs&per_page=3&page=3333",
+          "label": "3333",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=jobs&per_page=3&page=2",
+          "label": "Next &raquo;",
+          "active": false
+        }
+      ],
+      "next_page_url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=jobs&per_page=3&page=2",
+      "path": "https://unstop.com/api/public/opportunity/search-result?",
+      "per_page": 3,
+      "prev_page_url": null,
+      "to": 3,
+      "total": 9999
+    }
+  }
+}

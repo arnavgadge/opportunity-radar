@@ -1,7 +1,6 @@
 import re
 
 NAME = "workday"
-MAX_NEW_DETAILS = 40  # uncached detail calls per tenant per run
 
 
 def request(ref):
@@ -50,23 +49,52 @@ def _india_facets(facets):
     return out
 
 
-def fetch(ref, ctx):
-    """ctx: {"title_ok": fn(title)->(bool,reason), "cache": dict, "need_verify": bool}.
-    Lists only jobs that have an India location (tenant's own location facet), then fetches the detail
-    call for the ones whose title passes the filter (description, all locations, start date, apply URL)."""
+_N_LOCATIONS = re.compile(r"^\d+\s+Locations?$", re.I)
+
+
+def _detail(base, host, path, ctx):
+    """One detail call, or None. Never raises: a refused detail call (429) only leaves the posting 'pending'.
+    Shared per-run budget; stops for the whole run after 2 refusals in a row (Workday is telling us to slow down)."""
     import common
-    base = f"https://{ref['host']}/wday/cxs/{ref['tenant']}/{ref['site']}"
+    key = host + path
+    cache, b = ctx["cache"], ctx["budget"]
+    if key in cache:
+        return cache[key]
+    with b["lock"]:
+        if b["left"] <= 0 or b["refused"] >= 2:
+            return None
+        b["left"] -= 1
+    st, d, e = common.get_json(base + path, retry_429=False)  # no retry loop: try again on the next run
+    with b["lock"]:
+        b["refused"] = 0 if d is not None else b["refused"] + 1
+    if d is None:
+        return None
+    ji = d["jobPostingInfo"]
+    cache[key] = {k: ji.get(k) for k in ("jobReqId", "title", "jobDescription", "location", "additionalLocations", "startDate", "externalUrl", "country")}
+    return cache[key]
+
+
+def fetch(ref, ctx):
+    """ctx: {"title_ok": fn, "is_india_text": fn(str)->bool, "cache": dict, "budget": {"left","refused","lock"}, "need_verify": bool}.
+    Only a refused LIST call raises (the source then fails and keeps its old listings, marked stale).
+    Lists postings that have an India location (the tenant's own location facet). For postings whose title passes:
+      - cached/fresh detail -> full record (description, all locations, start date, apply URL)
+      - no detail yet and a single explicit India location -> record from the list data (no description)
+      - no detail yet and 'N Locations' -> held back and counted in details_pending. Never guessed."""
+    import common
+    host = ref["host"]
+    base = f"https://{host}/wday/cxs/{ref['tenant']}/{ref['site']}"
     lst = base + "/jobs"
 
     def post(body):
-        st, d, e = common.get_json(lst, body)
+        st, d, e = common.get_json(lst, body, retry_429=False)
         if d is None:
-            raise RuntimeError(f"HTTP {st} {e}")
+            raise RuntimeError(f"list call refused: HTTP {st} {e}")
         return d
     first = post({"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": ""})
     facets = _india_facets(first.get("facets"))
     if not facets:
-        return {"records": [], "raw_count": 0, "verify_texts": [], "note": "tenant has no India location facet"}
+        return {"records": [], "raw_count": 0, "verify_texts": [], "note": "tenant has no India location facet", "cache_keys": []}
     postings, off, total = [], 0, None
     while True:
         d = post({"appliedFacets": facets, "limit": 20, "offset": off, "searchText": ""})
@@ -77,42 +105,27 @@ def fetch(ref, ctx):
         off += 20
         if not page or off >= total or off >= 600:
             break
-
-    def detail(p):
-        key = ref["host"] + p["externalPath"]
-        cache = ctx["cache"]
-        if key not in cache:
-            st, d, e = common.get_json(base + p["externalPath"])
-            if d is None:
-                raise RuntimeError(f"detail HTTP {st} {e}")
-            ji = d["jobPostingInfo"]
-            cache[key] = {k: ji.get(k) for k in ("jobReqId", "title", "jobDescription", "location", "additionalLocations", "startDate", "externalUrl", "country")}
-        return cache[key]
-    recs, texts, failed, fresh_calls = [], [], [], 0
+    recs, texts, pending = [], [], 0
     for p in postings:
         if not ctx["title_ok"](p["title"])[0]:
             continue
-        if ref["host"] + p["externalPath"] not in ctx["cache"]:
-            if len(failed) >= 2:  # Workday is refusing detail calls (429): stop, do not keep hammering it
-                failed.append("skipped after repeated refusals")
-                continue
-            if fresh_calls >= MAX_NEW_DETAILS:  # spread the first-time load over several daily runs
-                failed.append("per-run detail budget reached")
-                continue
-            fresh_calls += 1
-        try:
-            ji = detail(p)
-        except RuntimeError as e:  # one bad detail call must not lose the whole tenant; it is retried next run
-            failed.append(str(e))
-            continue
-        locs = [ji.get("location") or ""] + list(ji.get("additionalLocations") or [])
-        recs.append({"source_id": ji["jobReqId"], "title": ji["title"], "locations": locs,
-                     "url": ji["externalUrl"], "posted": ji.get("startDate") or "", "description": ji.get("jobDescription") or ""})
-        if len(texts) < 5:
-            texts.append(ji.get("jobDescription") or "")
-    if not texts and ctx.get("need_verify"):
-        texts = [detail(p).get("jobDescription") or "" for p in postings[:3]]
-    out = {"records": recs, "raw_count": total or 0, "verify_texts": texts}
-    if failed:
-        out["partial"] = f"{len(failed)} detail calls failed (last: {failed[-1]}); they are retried on the next run"
-    return out
+        sid = (p.get("bulletFields") or [""])[0] or p["externalPath"].rsplit("_", 1)[-1]
+        ji = _detail(base, host, p["externalPath"], ctx)
+        if ji:
+            recs.append({"source_id": ji.get("jobReqId") or sid, "title": ji["title"],
+                         "locations": [ji.get("location") or ""] + list(ji.get("additionalLocations") or []),
+                         "url": ji["externalUrl"], "posted": ji.get("startDate") or "", "description": ji.get("jobDescription") or ""})
+            if len(texts) < 5:
+                texts.append(ji.get("jobDescription") or "")
+        elif not _N_LOCATIONS.match(p.get("locationsText", "")) and ctx["is_india_text"](p.get("locationsText", "")):
+            recs.append({"source_id": sid, "title": p["title"], "locations": [p["locationsText"]],
+                         "url": f"https://{host}/{ref['site']}{p['externalPath']}", "posted": "", "description": ""})
+        else:
+            pending += 1
+    if not texts and ctx.get("need_verify"):  # company verification needs some real posting text
+        for p in postings[:3]:
+            ji = _detail(base, host, p["externalPath"], ctx)
+            if ji:
+                texts.append(ji.get("jobDescription") or "")
+    return {"records": recs, "raw_count": total or 0, "verify_texts": texts, "details_pending": pending,
+            "cache_keys": [host + p["externalPath"] for p in postings]}

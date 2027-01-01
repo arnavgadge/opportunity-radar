@@ -16,14 +16,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common  # noqa: E402
 import lifecycle  # noqa: E402
 import rules  # noqa: E402
-from providers import amazon, ashby, greenhouse, lever, recruitee, workable, workday  # noqa: E402
+from providers import amazon, ashby, greenhouse, lever, recruitee, unstop, workable, workday  # noqa: E402
 
-PROVIDERS = {m.NAME: m for m in (greenhouse, lever, ashby, workable, recruitee, workday, amazon)}
+PROVIDERS = {m.NAME: m for m in (greenhouse, lever, ashby, workable, recruitee, workday, amazon, unstop)}
 ATS_HOSTS = ("jobs.lever.co", "jobs.ashbyhq.com", "myworkdayjobs.com")
 CFG = rules.CFG
 ROOT = common.ROOT
 FETCH_CACHE = ROOT / ".cache" / "fetch"
 DESC_CAP = 9000
+WORKDAY_DETAIL_BUDGET = 40  # new Workday detail calls per run, across all tenants
+DISABLED = []  # custom.json sources switched off on purpose; shown on the Sources tab
 VERIFY_MIN_SHARE = 0.3  # share of postings that must mention the company name
 
 
@@ -53,6 +55,9 @@ def load_sources():
     seen = {s["key"] for s in sources}
     for c in common.load_json("custom.json", {}).get("sources", []):
         key = f"{c['provider']}|{c['company']}"
+        if c.get("enabled", True) is False:
+            DISABLED.append({"key": key, "company": c["company"], "provider": c["provider"], "reason": c.get("disabled_reason", "disabled in custom.json")})
+            continue
         if key not in seen:
             sources.append({"key": key, "company": c["company"], "provider": c["provider"], "ref": c.get("ref"), "confirmed": True})
     return sources, dropped
@@ -90,20 +95,22 @@ def raw_texts(raw_records):
 def normalise(raw, src, now, rejected):
     """raw record -> listing dict, or None (reason appended to `rejected` when the TITLE filter is what rejected it)."""
     locs = [x for x in raw.get("locations", []) if x]
-    if not rules.india_ok(locs, raw.get("remote", False), raw.get("country_codes", ())):
+    online_ok = src["provider"] == "unstop" and CFG.get("unstop", {}).get("online_counts_as_india") and raw.get("work_mode") in ("wfh", "online")
+    if not (rules.india_ok(locs, raw.get("remote", False), raw.get("country_codes", ())) or online_ok):
         return None
-    ok, why = rules.title_ok(raw["title"])
+    ok, why = (True, "") if raw.get("skip_title_filter") else rules.title_ok(raw["title"])
     if not ok:
         rejected.append(f"{src['company']} | {raw['title']} | {'; '.join(locs)[:80]} | {why}")
         return None
     desc = rules.html_to_text(raw.get("description", ""))
     req = rules.html_to_text(raw.get("requirements", "")) or rules.extract_requirements(desc)
-    level = rules.level_of(raw["title"], raw.get("is_intern", False))
-    india_loc = next((l for l in locs if rules.INDIA.search(l)), locs[0] if locs else "")
+    kind = raw.get("type")  # aggregator sources say what each item is; ATS sources do not
+    level = "" if kind == "program" else rules.level_of(raw["title"], raw.get("is_intern", False) or kind == "internship")
+    india_loc = next((l for l in locs if rules.INDIA.search(l)), locs[0] if locs else ("Online" if online_ok else ""))
     listing = {
         "id": f"{src['provider']}|{src['company']}|{raw['source_id']}",
-        "type": "internship" if level == "intern" else "job",
-        "title": raw["title"].strip(), "company": src["company"], "location": india_loc,
+        "type": kind or ("internship" if level == "intern" else "job"),
+        "title": raw["title"].strip(), "company": raw.get("company") or src["company"], "location": india_loc,
         "is_remote": bool(raw.get("remote")), "url": rules.clean_url(raw["url"]), "source": src["provider"],
         "posted": rules.iso(raw.get("posted")), "deadline": rules.iso(raw.get("deadline")),
         "stipend": raw.get("stipend", ""), "duration": "", "level": level,
@@ -116,19 +123,24 @@ def normalise(raw, src, now, rejected):
 
 
 # ---------------------------------------------------------------- one source
-def run_source(src, prev_status, detail_cache, verdicts, now):
+def run_source(src, prev_status, shared, verdicts, now):
     mod = PROVIDERS[src["provider"]]
     st = {"key": src["key"], "company": src["company"], "provider": src["provider"], "confirmed": src["confirmed"],
           "last_attempt": now.isoformat(timespec="seconds")}
     out = {"status": st, "ok": False, "listings": [], "rejected": [], "dropped": None}
     prev = prev_status.get(src["key"], {})
     try:
-        ctx = {"title_ok": rules.title_ok, "cache": detail_cache, "need_verify": not src["confirmed"] and src["key"] not in verdicts}
+        ctx = dict(shared, need_verify=not src["confirmed"] and src["key"] not in verdicts)
         res = mod.fetch(src["ref"], ctx)
         if res.get("note") and not res["records"]:
             st["note"] = res["note"]  # nothing to show, so nothing to verify
         elif not src["confirmed"] and not verdicts.get(src["key"]):
             texts = res.get("verify_texts") if src["provider"] == "workday" else raw_texts(res["records"])
+            if src["provider"] == "workday" and not texts:  # no posting text yet (detail calls pending): show nothing, retry next run
+                st.update(status="pending", error="waiting for detail calls to verify the company; nothing shown yet",
+                          details_pending=res.get("details_pending", 0))
+                out["cache_keys"] = res.get("cache_keys", [])
+                return out
             good, detail = verify(src["company"], texts or [])
             if not good:
                 out["dropped"] = {"key": src["key"], "company": src["company"], "provider": src["provider"], "reason": f"not verified: {detail}"}
@@ -144,7 +156,8 @@ def run_source(src, prev_status, detail_cache, verdicts, now):
         out["ok"] = True
         if res.get("partial"):
             out["partial"] = True
-        st.update(status="partial" if res.get("partial") else "ok", error=res.get("partial", ""), last_success=st["last_attempt"], raw_count=res["raw_count"], kept=len(out["listings"]))
+        out["cache_keys"] = res.get("cache_keys", [])
+        st.update(status="partial" if res.get("partial") else "ok", error=res.get("partial", ""), details_pending=res.get("details_pending", 0), last_success=st["last_attempt"], raw_count=res["raw_count"], kept=len(out["listings"]))
         if lifecycle.is_suspect(prev.get("raw_count"), res["raw_count"], CFG["expiry"]["suspect_drop_ratio"]):
             out["suspect"] = True
             st.update(status="suspect", raw_count=prev["raw_count"], error=f"listing count fell from {prev['raw_count']} to {res['raw_count']} (>70% drop); previous listings kept")
@@ -171,22 +184,26 @@ def main():
     prev_status_doc = common.load_json("web/data/status.json", {"sources": []})
     prev_status = {s["key"]: s for s in prev_status_doc["sources"]}
 
+    import threading
+    shared = {"title_ok": rules.title_ok, "is_india_text": lambda t: bool(rules.INDIA.search(t)), "cache": detail_cache,
+              "budget": {"left": WORKDAY_DETAIL_BUDGET, "refused": 0, "lock": threading.Lock()}}
     sources, dropped = load_sources()
     todo = [s for s in sources if not only or only in s["key"].lower()]
     print(f"{len(todo)} sources to fetch ({len(dropped)} dropped as low confidence)", flush=True)
-    results, statuses, rejected = {}, [], []
+    results, statuses, rejected, results_all = {}, [], [], {}
 
     def job(s):
-        r = run_source(s, prev_status, detail_cache, verdicts, now)
-        print(f"  {r['status']['status']:<8} {s['key']:<45} raw={r['status'].get('raw_count', '-')} kept={len(r['listings'])} {r['status'].get('error', '')[:90]}", flush=True)
+        r = run_source(s, prev_status, shared, verdicts, now)
+        print(f"  {r['status']['status']:<8} {s['key']:<45} raw={r['status'].get('raw_count', '-')} kept={len(r['listings'])} pending={r['status'].get('details_pending', 0)} {r['status'].get('error', '')[:90]}", flush=True)
         return s, r
     with ThreadPoolExecutor(max_workers=8) as ex:
         for s, r in ex.map(job, todo):
             statuses.append(r["status"])
+            results_all[s["key"]] = r
             rejected += r["rejected"]
             if r["dropped"]:
                 dropped.append(r["dropped"])
-            elif r["status"]["status"] != "dropped":
+            elif r["status"]["status"] not in ("dropped", "pending"):
                 results[s["key"]] = {"ok": r["ok"], "suspect": r.get("suspect", False), "partial": r.get("partial", False), "listings": r["listings"]}
 
     if only:  # partial run: untouched sources keep their previous state
@@ -206,7 +223,9 @@ def main():
         st["kept"] = kept_by_key.get(st["key"], 0)
     for d in dropped:
         d.setdefault("company", "")
-    statuses.sort(key=lambda s: (s["status"] in ("ok", "dropped"), s["status"] != "failed", s["key"].lower()))
+    for d in DISABLED:
+        statuses.append({"key": d["key"], "company": d["company"], "provider": d["provider"], "status": "disabled", "error": d["reason"], "kept": 0})
+    statuses.sort(key=lambda s: (s["status"] in ("ok", "dropped", "disabled"), s["status"] != "failed", s["key"].lower()))
     gen = now.isoformat(timespec="seconds")
     common.save_json("web/data/listings.json", {"generated": gen, "listings": listings})
     common.save_json("web/data/archive.json", {"generated": gen, "listings": archive})
@@ -218,8 +237,14 @@ def main():
     if not only:  # a partial run must not overwrite the full review file
         (ROOT / "debug").mkdir(exist_ok=True)
         common.write_atomic(ROOT / "debug" / "rejected_titles.txt", "\n".join(sorted(set(rejected))) + "\n")
-    live_urls = {l["url"] for l in listings}
-    pruned = {k: v for k, v in detail_cache.items() if rules.clean_url(v.get("externalUrl") or "") in live_urls}
+    # keep cached details for every posting the tenants still list (shown or not), and for tenants we could not list this run
+    seen_keys = set()
+    ok_hosts = set()
+    for key, r in results_all.items():
+        if r.get("cache_keys") is not None and r["ok"]:
+            seen_keys.update(r["cache_keys"])
+            ok_hosts.update(k.split("/", 1)[0] for k in r["cache_keys"])
+    pruned = {k: v for k, v in detail_cache.items() if k in seen_keys or k.split("/", 1)[0] not in ok_hosts}
     common.write_atomic(FETCH_CACHE / "workday_detail.json", json.dumps(pruned))
     common.write_atomic(FETCH_CACHE / "verdicts.json", json.dumps(verdicts))
     bad = [s for s in statuses if s["status"] in ("failed", "suspect", "partial")]

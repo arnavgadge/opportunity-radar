@@ -28,7 +28,7 @@ _next_ok = {}  # host -> earliest time of next request
 def _wait(host):
     if host.endswith(".myworkdayjobs.com"):
         host = "myworkdayjobs.com"  # all tenants share one rate limit (429 seen when hitting them in parallel)
-    gap = 4.0 if host == "myworkdayjobs.com" else MIN_GAP  # Workday returns 429 when hit faster
+    gap = 2.5 if host == "myworkdayjobs.com" else MIN_GAP  # Workday returns 429 when hit faster
     with _lock:
         now = time.monotonic()
         at = max(now, _next_ok.get(host, 0.0))
@@ -37,7 +37,7 @@ def _wait(host):
         time.sleep(at - now)
 
 
-def http(url, body=None, timeout=30):
+def http(url, body=None, timeout=30, retry_429=True):
     """One polite request (1 retry on network error / 5xx).
     Returns (status, text). status 0 = network failure (text = error message)."""
     host = urlparse(url).netloc
@@ -47,7 +47,7 @@ def http(url, body=None, timeout=30):
         data = json.dumps(body).encode()
         headers["Content-Type"] = "application/json"
     last = (0, "")
-    retries_429, retries_other = 2, 1  # 429: back off twice; 5xx / network error: retry once
+    retries_429, retries_other = (2 if retry_429 else 0), 1  # 429: back off twice; 5xx / network error: retry once
     while True:
         _wait(host)
         req = urllib.request.Request(url, data=data, headers=headers)
@@ -74,9 +74,9 @@ def http(url, body=None, timeout=30):
 
 
 
-def get_json(url, body=None):
+def get_json(url, body=None, retry_429=True):
     """Returns (status, parsed_json_or_None, error_text)."""
-    status, text = http(url, body)
+    status, text = http(url, body, retry_429=retry_429)
     if status != 200:
         if text.lstrip().startswith("<"):
             text = "HTML error page (rate limited or blocked)" if status in (403, 429) else "HTML error page"

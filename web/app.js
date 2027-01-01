@@ -41,7 +41,7 @@
   function activeTags() { return filters.tags || []; }
 
   function pool() {
-    var want = state.tab === "internships" ? "internship" : "job";
+    var want = state.tab === "internships" ? "internship" : state.tab === "programs" ? "program" : "job";
     var all = state.listings.concat(filters.closed && state.archive ? state.archive : []);
     return all.filter(function (l) { return l.type === want; });
   }
@@ -140,7 +140,7 @@
   }
 
   function render() {
-    if (state.tab === "programs" || state.tab === "sources") return;
+    if (state.tab === "sources") return;
     var list = $("list"); list.textContent = "";
     var rows = pool().filter(matches);
     rows.sort(function (a, b) { return (b.posted || b.first_seen || "").localeCompare(a.posted || a.first_seen || ""); });
@@ -161,7 +161,7 @@
     box.appendChild(el("h2", "", "Sources (" + st.sources.length + ")"));
     box.appendChild(el("p", "muted small", "A failing source keeps its previous listings, marked stale. Sources that did not verify are listed at the bottom."));
     var wrap = el("div", "tablewrap"), t = el("table"), hr = el("tr");
-    ["Source", "Status", "Last success", "Fetched", "Kept", "Error"].forEach(function (h) { hr.appendChild(el("th", "", h)); });
+    ["Source", "Status", "Last success", "Fetched", "Kept", "Notes / error"].forEach(function (h) { hr.appendChild(el("th", "", h)); });
     var th = el("thead"); th.appendChild(hr); t.appendChild(th);
     var tb = el("tbody");
     st.sources.forEach(function (s) {
@@ -170,7 +170,7 @@
       tr.appendChild(el("td", "", ago(s.last_success)));
       tr.appendChild(el("td", "", s.raw_count === undefined ? "-" : String(s.raw_count)));
       tr.appendChild(el("td", "", String(s.kept || 0)));
-      tr.appendChild(el("td", "", s.error || ""));
+      tr.appendChild(el("td", "", [s.error || "", s.details_pending ? "details pending: " + s.details_pending : "", s.note || ""].filter(Boolean).join(" · ")));
       tb.appendChild(tr);
     });
     t.appendChild(tb); wrap.appendChild(t); box.appendChild(wrap);
@@ -185,20 +185,21 @@
   function showTab(name) {
     state.tab = name; state.shown = PAGE;
     Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (b) { b.setAttribute("aria-selected", b.dataset.tab === name ? "true" : "false"); });
-    var listing = name === "internships" || name === "jobs";
+    var hasPrograms = state.listings.some(function (l) { return l.type === "program"; });
+    var listing = name === "internships" || name === "jobs" || (name === "programs" && hasPrograms);
     $("filters").hidden = !listing; $("list").hidden = !listing; $("result-count").hidden = !listing;
-    $("more").hidden = true; $("programs").hidden = name !== "programs"; $("sources").hidden = name !== "sources";
+    $("more").hidden = true; $("programs").hidden = name !== "programs" || hasPrograms; $("sources").hidden = name !== "sources";
     if (name === "sources") renderSources();
     if (listing) { refreshOptions(); render(); }
     store.set("or.tab", name);
   }
 
   function summary() {
-    var n = { internship: 0, job: 0 };
+    var n = { internship: 0, job: 0, program: 0 };
     state.listings.forEach(function (l) { if (n[l.type] !== undefined) n[l.type]++; });
     $("n-internships").textContent = n.internship; $("n-jobs").textContent = n.job;
     var st = state.status, bad = st ? st.sources.filter(function (s) { return s.status === "failed" || s.status === "suspect"; }).length : 0;
-    $("summary").textContent = "Updated " + ago(state.generated) + " · " + n.internship + " internships · " + n.job + " jobs" +
+    $("summary").textContent = "Updated " + ago(state.generated) + " · " + n.internship + " internships · " + n.job + " jobs" + (n.program ? " · " + n.program + " programs" : "") +
       (st ? " · " + st.sources.length + " sources" + (bad ? " (" + bad + " failing)" : "") : "");
   }
 

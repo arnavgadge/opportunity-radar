@@ -12,7 +12,7 @@ import common  # noqa: E402
 import fetch  # noqa: E402
 import lifecycle  # noqa: E402
 import rules  # noqa: E402
-from providers import amazon, ashby, greenhouse, lever, recruitee, workable, workday  # noqa: E402
+from providers import amazon, ashby, greenhouse, lever, recruitee, unstop, workable, workday  # noqa: E402
 
 
 def fx(name):
@@ -87,6 +87,12 @@ class TestRules(unittest.TestCase):
         self.assertTrue(rules.india_ok(["Remote - Anywhere"], remote=True))
         self.assertFalse(rules.india_ok(["Remote, United States"], remote=True))
         self.assertTrue(rules.india_ok(["Somewhere"], country_codes=["IN"]))
+
+    def test_title_filter_priority_roles(self):
+        for t in ("Data Scientist II", "Applied Scientist", "Research Engineer, Vision"):
+            self.assertTrue(rules.title_ok(t)[0], t)
+        self.assertFalse(rules.title_ok("Staff Engineer, Core Infrastructure")[0])  # owner decision: not added
+        self.assertFalse(rules.title_ok("Research Scientist Manager")[0])
 
     def test_title_filter(self):
         for t in ("Software Engineer II", "SDE Intern", "Backend Developer", "Machine Learning Engineer", "Member of Technical Staff"):
@@ -185,6 +191,122 @@ class TestVerify(unittest.TestCase):
         self.assertTrue(fetch.verify("Palantir Technologies", ["Palantir builds software", "About Palantir"])[0])
         self.assertFalse(fetch.verify("Hive", ["Join us at Acme Corp"] * 10)[0])
         self.assertFalse(fetch.verify("Circle", ["our circles of trust"] * 5)[0])  # word boundary
+
+
+class TestWorkdayDetailHandling(unittest.TestCase):
+    """Transport is stubbed. Facets and posting shape come from the real captured fixture (tests/fixtures/workday.json);
+    titles/locationsText/paths are edited to exercise the logic. The detail-response shape was observed live on 2027-01-01
+    (NVIDIA job JR2031416: jobPostingInfo.{jobReqId,title,jobDescription,location,additionalLocations,startDate,externalUrl})."""
+    REF = {"host": "t.wd5.myworkdayjobs.com", "tenant": "t", "site": "Site"}
+
+    def setUp(self):
+        import threading
+        real = fx("workday")["response"]
+        base = real["jobPostings"][0]
+        mk = lambda n, loc: dict(base, title=f"Software Engineer {n}", locationsText=loc, externalPath=f"/job/x/Software-Engineer-{n}_JR{n}", bulletFields=[f"JR{n}"])
+        self.list = dict(real, total=3, jobPostings=[mk(1, "India, Pune"), mk(2, "2 Locations"), mk(3, "3 Locations")])
+        self.calls = []
+        self.ctx = {"title_ok": lambda t: (True, ""), "is_india_text": lambda t: bool(rules.INDIA.search(t)), "cache": {},
+                    "budget": {"left": 40, "refused": 0, "lock": threading.Lock()}, "need_verify": False}
+        self.detail_status = 200
+        self._orig = common.get_json
+        common.get_json = self.stub
+
+    def tearDown(self):
+        common.get_json = self._orig
+
+    def stub(self, url, body=None, retry_429=True):
+        self.calls.append((url, retry_429))
+        if body is not None:  # list call
+            return (self.list_status, None, "HTML error page") if getattr(self, "list_status", 200) != 200 else (200, self.list, "")
+        if self.detail_status != 200:
+            return self.detail_status, None, "HTML error page (rate limited or blocked)"
+        n = url.rsplit("_JR", 1)[-1]
+        return 200, {"jobPostingInfo": {"jobReqId": f"JR{n}", "title": f"Software Engineer {n}", "jobDescription": "<p>Acme builds</p>",
+                     "location": "India, Pune", "additionalLocations": ["US, CA"], "startDate": "2027-01-01",
+                     "externalUrl": f"https://t.wd5.myworkdayjobs.com/Site/job/x/Software-Engineer-{n}_JR{n}", "country": {}}}, ""
+
+    def test_refused_list_call_fails_the_source_without_retry_loop(self):
+        self.list_status = 429
+        with self.assertRaisesRegex(RuntimeError, "list call refused: HTTP 429"):
+            workday.fetch(self.REF, self.ctx)
+        self.assertTrue(all(r is False for _, r in self.calls))  # retry_429 switched off
+        self.assertEqual(len(self.calls), 1)
+
+    def test_refused_detail_calls_do_not_fail_source_and_unresolved_multi_location_is_held_back(self):
+        self.detail_status = 429
+        res = workday.fetch(self.REF, self.ctx)
+        self.assertEqual([r["source_id"] for r in res["records"]], ["JR1"])  # single explicit India location: shown from list data
+        self.assertEqual(res["records"][0]["description"], "")
+        self.assertEqual(res["details_pending"], 2)  # "2 Locations" and "3 Locations" are held back, India never guessed
+        detail_calls = [c for c in self.calls if "/jobs" not in c[0]]
+        self.assertEqual(len(detail_calls), 2)  # stops after 2 refusals in a row: no hammering (3rd posting not tried)
+
+    def test_successful_details_are_cached_and_resolve_locations(self):
+        res = workday.fetch(self.REF, self.ctx)
+        self.assertEqual(len(res["records"]), 3)
+        self.assertEqual(res["details_pending"], 0)
+        self.assertEqual(res["records"][1]["locations"], ["India, Pune", "US, CA"])
+        self.assertEqual(len(self.ctx["cache"]), 3)
+        self.calls.clear()
+        workday.fetch(self.REF, self.ctx)  # second run: nothing new to fetch
+        self.assertEqual([c for c in self.calls if "/jobs" not in c[0]], [])
+
+    def test_new_detail_budget_is_respected(self):
+        self.ctx["budget"]["left"] = 1
+        res = workday.fetch(self.REF, self.ctx)
+        self.assertEqual(len([c for c in self.calls if "/jobs" not in c[0]]), 1)
+        self.assertEqual(res["details_pending"], 2)  # JR1 got the only call; JR2, JR3 ("N Locations") wait for a later run
+        self.assertEqual(len(self.ctx["cache"]), 1)
+
+
+class TestUnstop(unittest.TestCase):
+    NOW = datetime.datetime(2027, 1, 1, tzinfo=datetime.timezone.utc)
+    SRC = {"provider": "unstop", "company": "Unstop"}
+
+    def items(self, name):
+        return fx(f"unstop_{name}")["response"]["data"]["data"]
+
+    def test_internship_record_fields_come_from_the_source(self):
+        recs = [unstop.to_record(x, "internship") for x in self.items("internships")]
+        r = next(r for r in recs if r["title"].startswith("Sales & Business"))
+        self.assertEqual(r["company"], "Next Art Creations")
+        self.assertIn("New Delhi", r["locations"][0])
+        self.assertEqual(r["stipend"], "8000-10000 INR monthly")
+        self.assertTrue(r["deadline"].startswith("2027-01-14"))
+        self.assertTrue(r["url"].startswith("https://unstop.com/internships/"))
+        self.assertEqual(recs[1]["stipend"], "")  # source gave none: stays empty
+
+    def test_normalise_keeps_india_city_and_drops_unspecified_wfh_by_default(self):
+        out = []
+        for x in self.items("internships"):
+            r = unstop.to_record(x, "internship")
+            r["title"] = "Software Developer Intern"  # title filter is tested elsewhere
+            out.append(fetch.normalise(r, self.SRC, self.NOW, []))
+        kept = [l for l in out if l]
+        self.assertEqual(len(kept), 1)  # only the New Delhi one; the two with no location are WFH-without-country
+        self.assertEqual(kept[0]["type"], "internship")
+        self.assertEqual(kept[0]["level"], "intern")
+        self.assertEqual(kept[0]["company"], "Next Art Creations")
+        self.assertEqual(kept[0]["id"].split("|")[:2], ["unstop", "Unstop"])  # source key stays stable for the lifecycle
+
+    def test_program_skips_title_filter_and_is_typed_program(self):
+        recs = [unstop.to_record(x, "program") for x in self.items("hackathons")]
+        l = fetch.normalise(recs[0], self.SRC, self.NOW, [])  # Tesseract-2027, IIT Dharwad, Dharwad India
+        self.assertEqual(l["type"], "program")
+        self.assertEqual(l["level"], "")
+        self.assertEqual(l["stipend"], "")
+
+    def test_expired_deadline_is_not_listed(self):
+        r = unstop.to_record(self.items("hackathons")[0], "program")
+        r["deadline"] = "2026-12-31T00:00:00+05:30"
+        self.assertIsNone(fetch.normalise(r, self.SRC, self.NOW, []))
+
+    def test_disabled_source_is_not_fetched_but_reported(self):
+        fetch.DISABLED.clear()
+        sources, _ = fetch.load_sources()
+        self.assertFalse([s for s in sources if s["provider"] == "unstop"])
+        self.assertTrue([d for d in fetch.DISABLED if d["provider"] == "unstop"])
 
 
 class TestLocksAndAtomicWrite(unittest.TestCase):

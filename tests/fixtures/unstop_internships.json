@@ -1,0 +1,745 @@
+{
+  "url": "https://unstop.com/api/public/opportunity/search-result?opportunity=internships&per_page=3&page=1",
+  "method": "GET",
+  "captured": "2027-01-01",
+  "truncated_to_first_3_records": true,
+  "response": {
+    "data": {
+      "current_page": 1,
+      "data": [
+        {
+          "id": 1908679,
+          "public_url": "internships/campus-ambassador-internship-jobsscope-1908679",
+          "title": "Campus Ambassador Internship",
+          "organization_id": 2265247,
+          "type": "jobs",
+          "subtype": "internships",
+          "regn_open": 1,
+          "updated_at": "2027-01-01T13:48:43+05:30",
+          "region": "online",
+          "visibility": "public",
+          "details": "<p><strong>JobsScope is hiring for Campus Ambassador Intern</strong></p>\n<p><strong>About the Company</strong></p>\n<p>JobsScope is looking for enthusiastic campus ambassadors to help strengthen its connection with student communities across India. This remote opportunity is designed for students who enjoy communicating, building relationships, and sharing useful opportunities with peers. Ambassadors will represent JobsScope on campus and contribute to a more informed and engaged student network.</p>\n<p><strong>Responsibilities</strong></p>\n<ul>\n<li>Introduce JobsScope opportunities and resources to students through relevant campus channels.</li>\n<li>Build and maintain an active network of peers, student groups, and campus contacts.</li>\n<li>Share approved updates and encourage interested students to explore opportunities on the platform.</li>\n<li>Track outreach activity and engagement using the ambassador dashboard.</li>\n<li>Participate in ambassador activities and contribute to a positive, trustworthy representation of JobsScope.</li>\n</ul>\n<p><strong>Requirements</strong></p>\n<ul>\n<li>Currently enrolled as a college student and interested in student communities, outreach, and networking.</li>\n<li>Clear communication skills and the ability to engage peers respectfully across digital channels.</li>\n<li>Self-motivated, dependable, and comfortable taking initiative while working remotely.</li>\n<li>No prior professional experience is required.</li>\n<li>This is an unpaid internship with a six-month duration. Benefits include an ambassador certificate, a LinkedIn recommendation for active ambassadors, flexible hours, pre-placement opportunity, and a monthly top-performer reward.</li>\n</ul>",
+          "short_id": "nPoMdwT",
+          "source": "ai_listing",
+          "logoUrl2": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/6b374ef00cf38_organisation_image-NMaLw1Fvy7123547146517WImFe9ju.png",
+          "organisation": {
+            "id": 2265247,
+            "name": "JobsScope",
+            "public_url": "c/jobsscope-2265247",
+            "logoUrl": "https://d8it4huxumps7.cloudfront.net/images/partners/new_organisation_image-NMaLw1Fvy7123547146517WImFe9ju.png",
+            "logoUrl2": "https://d8it4huxumps7.cloudfront.net/images/partners/new_organisation_image-NMaLw1Fvy7123547146517WImFe9ju.png",
+            "show_evaluator_login_link": false,
+            "official_email_domains": null,
+            "tier": null
+          },
+          "seo_url": "https://unstop.com/internships/campus-ambassador-internship-jobsscope-1908679",
+          "status": "LIVE",
+          "tags": [],
+          "thumb": null,
+          "isPaid": false,
+          "festival": null,
+          "prizes": [],
+          "address_with_country_logo": {
+            "address": "",
+            "city": "",
+            "state": "",
+            "country": ""
+          },
+          "short_url": "https://unstop.com/o/nPoMdwT",
+          "workfunction": [
+            {
+              "id": 1976,
+              "name": "Campus Ambassador",
+              "description": "",
+              "created_at": "2026-02-06T23:31:46+05:30",
+              "updated_at": "2026-02-06T23:31:46+05:30",
+              "work_function_name": null,
+              "batch_id": 11,
+              "pivot": {
+                "entity_id": 1908679,
+                "subject_id": 1976,
+                "id": 7439874,
+                "ai_generated": true
+              }
+            }
+          ],
+          "assignedTag": {
+            "tag": null
+          },
+          "opportunity_config": {
+            "id": 1615618,
+            "opportunity_id": 1908679,
+            "banner_config": "{\"color\":\"color-bg3\",\"text\":\"Campus Ambassador\",\"type\":8,\"banner_data\":[3]}",
+            "show_registrations_count": 0,
+            "show_impressions": 1,
+            "show_team_size": 1,
+            "show_region": 1
+          },
+          "payment_services": [],
+          "filters": [
+            {
+              "id": 424,
+              "name": "Postgraduate",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": "postgraduate",
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/postgraduate.svg"
+            },
+            {
+              "id": 426,
+              "name": "Undergraduate",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": "undergraduate",
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/undergraduate.svg"
+            },
+            {
+              "id": 4022,
+              "name": "Management",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": null,
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/.svg"
+            },
+            {
+              "id": 4025,
+              "name": "Arts, Commerce, Sciences & Others",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": null,
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/.svg"
+            }
+          ],
+          "required_skills": [
+            {
+              "id": 645804,
+              "skill": "Community Outreach",
+              "skill_name": "Community Outreach",
+              "pivot": {
+                "entity_id": 1908679,
+                "subject_id": 645804,
+                "id": 7439869,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 645802,
+              "skill": "Communication Skills",
+              "skill_name": "Communication Skills",
+              "pivot": {
+                "entity_id": 1908679,
+                "subject_id": 645802,
+                "id": 7439870,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 645803,
+              "skill": "Community Engagement",
+              "skill_name": "Community Engagement",
+              "pivot": {
+                "entity_id": 1908679,
+                "subject_id": 645803,
+                "id": 7439871,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 644800,
+              "skill": "Relationship Management",
+              "skill_name": "Relationship Management",
+              "pivot": {
+                "entity_id": 1908679,
+                "subject_id": 644800,
+                "id": 7439872,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 646408,
+              "skill": "Initiative",
+              "skill_name": "Initiative",
+              "pivot": {
+                "entity_id": 1908679,
+                "subject_id": 646408,
+                "id": 7439873,
+                "ai_generated": true
+              }
+            }
+          ],
+          "locations": [],
+          "jobDetail": {
+            "entity_id": 1908679,
+            "max_salary": null,
+            "currency": "fa-rupee",
+            "locations": [],
+            "type": "wfh",
+            "min_salary": null,
+            "show_salary": 1,
+            "min_experience": null,
+            "max_experience": null,
+            "timing": "part_time",
+            "paid_unpaid": "unpaid",
+            "pay_in": "monthly",
+            "not_disclosed": false
+          },
+          "end_date": "2027-01-14T00:00:00+05:30",
+          "approved_date": "2027-01-01 12:31:06 GMT+0530",
+          "viewsCount": 4,
+          "registerCount": 5,
+          "regnRequirements": {
+            "opportunity_id": 1908679,
+            "start_regn_dt": "2026-12-31T00:00:00+05:30",
+            "end_regn_dt": "2027-01-14T00:00:00+05:30",
+            "show_deadline": 1,
+            "min_team_size": 1,
+            "max_team_size": 1,
+            "work_location_type": "city",
+            "eligibility": "{\"sector\":[\"students\"],\"bSchools\":[\"allCourses\"],\"engineering\":[],\"arts\":[\"allCourses\"],\"medicine\":[],\"law\":[],\"studentPassoutYearsSelected\":[\"all\"],\"others\":[\"all\"],\"experience\":[\"all\"],\"fresherPassoutYearsSelected\":[\"all\"],\"schoolFilteredClasses\":[\"all\"],\"minMarks\":{\"high_school_perc\":0,\"high_school_cgpa\":0},\"locations\":[],\"location_type\":\"all\",\"professionalEligibility\":null,\"fresherEligibility\":null}",
+            "reg_status": "STARTED",
+            "remainingDaysArray": {
+              "durations": 12,
+              "text": " days left"
+            },
+            "remain_days": "12 days left",
+            "remaining_time": 1071966
+          }
+        },
+        {
+          "id": 1908131,
+          "public_url": "internships/content-creation-internship-pricium-1908131",
+          "title": "Content Creation Internship",
+          "organization_id": 2174110,
+          "type": "jobs",
+          "subtype": "internships",
+          "regn_open": 1,
+          "updated_at": "2027-01-01T10:55:16+05:30",
+          "region": "online",
+          "visibility": "public",
+          "details": "<p><strong>Pricium is actively hiring for the role of Content Creation Intern</strong></p>\n<p><strong>About the Organization:</strong></p>\n<p>Pricium is offering this Content Creation Internship. Further information about the organization&rsquo;s background, industry focus, mission, and culture was not provided. Through this opportunity, interns can contribute to content-related work and gain experience in the role.</p>\n<p><strong>Roles and Responsibilities:</strong></p>\n<ul>\n<li>Create written content based on assigned topics and project briefs.</li>\n<li>Develop scripts for content projects in line with the intended purpose and audience.</li>\n<li>Work with relevant team members to understand content needs and assignments.</li>\n<li>Review and refine drafts to improve clarity, accuracy, and readability.</li>\n<li>Address feedback and make revisions to content as required.</li>\n<li>Research assigned topics to support the development of relevant content.</li>\n<li>Organize and maintain drafts and completed content for assigned projects.</li>\n<li>Share progress updates and communicate about content assignments.</li>\n<li>Contribute to additional content writing and scriptwriting tasks as assigned.</li>\n</ul>\n<p><strong>Skills and Qualifications:</strong></p>\n<ul>\n<li>Apply Content Creation to produce clear, engaging written content for assigned projects.</li>\n<li>Use Scriptwriting to develop scripts that support the needs and goals of content assignments.</li>\n</ul>\n<p><strong>Job Summary:</strong></p>\n<p>This is a 3-month Content creation internship with Pricium, offering an opportunity to contribute to writing and scriptwriting projects while gaining practical experience. Interns who complete the opportunity will receive a Certificate of Completion and a Letter of Recommendation&mdash;recognition of their contribution and a meaningful addition to their professional journey. The location was not specified.</p>",
+          "short_id": "D2wafjn",
+          "source": null,
+          "logoUrl2": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/6b373897af1ec_organisation_image-xAMSd4yEKL17525392107CCsna5L6v.png",
+          "organisation": {
+            "id": 2174110,
+            "name": "Pricium",
+            "public_url": "c/pricium-2174110",
+            "logoUrl": "https://d8it4huxumps7.cloudfront.net/images/partners/new_organisation_image-xAMSd4yEKL17525392107CCsna5L6v.png",
+            "logoUrl2": "https://d8it4huxumps7.cloudfront.net/images/partners/new_organisation_image-xAMSd4yEKL17525392107CCsna5L6v.png",
+            "show_evaluator_login_link": false,
+            "official_email_domains": null,
+            "tier": null
+          },
+          "seo_url": "https://unstop.com/internships/content-creation-internship-pricium-1908131",
+          "status": "LIVE",
+          "tags": [],
+          "thumb": null,
+          "isPaid": false,
+          "festival": null,
+          "prizes": [],
+          "address_with_country_logo": {
+            "address": "",
+            "city": "",
+            "state": "",
+            "country": ""
+          },
+          "short_url": "https://unstop.com/o/D2wafjn",
+          "workfunction": [
+            {
+              "id": 1869,
+              "name": "Content Writing",
+              "description": "",
+              "created_at": "2026-02-06T23:31:46+05:30",
+              "updated_at": "2026-02-06T23:31:46+05:30",
+              "work_function_name": null,
+              "batch_id": 11,
+              "pivot": {
+                "entity_id": 1908131,
+                "subject_id": 1869,
+                "id": 7439155,
+                "ai_generated": true
+              }
+            }
+          ],
+          "assignedTag": {
+            "tag": null
+          },
+          "opportunity_config": {
+            "id": 1615093,
+            "opportunity_id": 1908131,
+            "banner_config": "{\"color\":\"color-bg6\",\"text\":\"Content writing \",\"type\":2,\"banner_data\":[3]}",
+            "show_registrations_count": 0,
+            "show_impressions": 1,
+            "show_team_size": 1,
+            "show_region": 1
+          },
+          "payment_services": [],
+          "filters": [
+            {
+              "id": 424,
+              "name": "Postgraduate",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": "postgraduate",
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/postgraduate.svg"
+            },
+            {
+              "id": 426,
+              "name": "Undergraduate",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": "undergraduate",
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/undergraduate.svg"
+            },
+            {
+              "id": 4022,
+              "name": "Management",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": null,
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/.svg"
+            }
+          ],
+          "required_skills": [
+            {
+              "id": 643521,
+              "skill": "Content Writing",
+              "skill_name": "Content Writing",
+              "pivot": {
+                "entity_id": 1908131,
+                "subject_id": 643521,
+                "id": 7439150,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 647248,
+              "skill": "Scriptwriting",
+              "skill_name": "Scriptwriting",
+              "pivot": {
+                "entity_id": 1908131,
+                "subject_id": 647248,
+                "id": 7439151,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 647759,
+              "skill": "Written Communication",
+              "skill_name": "Written Communication",
+              "pivot": {
+                "entity_id": 1908131,
+                "subject_id": 647759,
+                "id": 7439152,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 644725,
+              "skill": "Proofreading and Editing",
+              "skill_name": "Proofreading and Editing",
+              "pivot": {
+                "entity_id": 1908131,
+                "subject_id": 644725,
+                "id": 7439153,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 644821,
+              "skill": "Research Skills",
+              "skill_name": "Research Skills",
+              "pivot": {
+                "entity_id": 1908131,
+                "subject_id": 644821,
+                "id": 7439154,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 643521,
+              "skill": "Content Writing",
+              "skill_name": "Content Writing",
+              "pivot": {
+                "entity_id": 1908131,
+                "subject_id": 643521,
+                "id": 7439147,
+                "ai_generated": false
+              }
+            },
+            {
+              "id": 647248,
+              "skill": "Scriptwriting",
+              "skill_name": "Scriptwriting",
+              "pivot": {
+                "entity_id": 1908131,
+                "subject_id": 647248,
+                "id": 7439148,
+                "ai_generated": false
+              }
+            }
+          ],
+          "locations": [],
+          "jobDetail": {
+            "entity_id": 1908131,
+            "max_salary": null,
+            "currency": "fa-rupee",
+            "locations": [],
+            "type": "wfh",
+            "min_salary": null,
+            "show_salary": 1,
+            "min_experience": null,
+            "max_experience": null,
+            "timing": "full_time",
+            "paid_unpaid": "unpaid",
+            "pay_in": "monthly",
+            "not_disclosed": false
+          },
+          "end_date": "2027-01-14T00:00:00+05:30",
+          "approved_date": "2027-01-01 10:55:13 GMT+0530",
+          "viewsCount": 3034,
+          "registerCount": 0,
+          "regnRequirements": {
+            "opportunity_id": 1908131,
+            "start_regn_dt": "2026-12-31T00:00:00+05:30",
+            "end_regn_dt": "2027-01-14T00:00:00+05:30",
+            "show_deadline": 1,
+            "min_team_size": 1,
+            "max_team_size": 1,
+            "work_location_type": "pan_india",
+            "eligibility": "{\"sector\":[\"students\"],\"engineering\":[],\"bSchools\":[{\"course\":\"mba1\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":1},{\"course\":\"mba2\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"bba\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"bcom\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"mcom\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"pgdm\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2}],\"arts\":[],\"medicine\":[],\"law\":[],\"others\":[\"all\"],\"experience\":[\"all\"],\"studentPassoutYearsSelected\":[2027,2028,2029],\"fresherPassoutYearsSelected\":[\"all\"],\"schoolFilteredClasses\":[\"all\"],\"minMarks\":{\"high_school_perc\":0,\"high_school_cgpa\":0},\"locations\":[],\"location_type\":\"all\",\"professionalEligibility\":null,\"fresherEligibility\":null}",
+            "reg_status": "STARTED",
+            "remainingDaysArray": {
+              "durations": 12,
+              "text": " days left"
+            },
+            "remain_days": "12 days left",
+            "remaining_time": 1071865
+          }
+        },
+        {
+          "id": 1907595,
+          "public_url": "internships/sales-business-development-internship-next-art-creations-1907595",
+          "title": "Sales & Business Development Internship",
+          "organization_id": 1265563,
+          "type": "jobs",
+          "subtype": "internships",
+          "regn_open": 1,
+          "updated_at": "2026-12-31T15:44:26+05:30",
+          "region": "online",
+          "visibility": "public",
+          "details": "<p><strong>Sales &amp; Business Development Intern!</strong></p>\n<p><strong>About the Internship:</strong></p>\n<p>We are looking for enthusiastic, proactive and ambitious individuals to join our Sales &amp; Business Development team. This internship offers hands-on exposure to client acquisition, market research, lead generation, consultative selling and business development within the marketing, advertising and events industry.</p>\n<p><strong>Roles &amp; Responsibilities:</strong></p>\n<ul>\n<li>Research potential clients, brands, companies and key decision-makers across industries such as FMCG, Real Estate, Automotive, Pharma, Retail and Technology.</li>\n<li>Identify business opportunities in events, BTL activations, experiential marketing, conferences, exhibitions and integrated marketing solutions.</li>\n<li>Generate qualified leads and maintain an organised prospect database.</li>\n<li>Conduct professional outreach through emails, LinkedIn and other relevant communication channels.</li>\n<li>Develop personalised communication strategies to engage potential clients.</li>\n<li>Assist in preparing pitch decks, capability presentations, business proposals and meeting briefs.</li>\n<li>Coordinate introductory meetings with prospective clients.</li>\n<li>Maintain records of client interactions, follow-ups and business opportunities.</li>\n<li>Monitor industry trends, competitor activities, brand launches and emerging marketing opportunities.</li>\n<li>Collaborate with the internal team to achieve business development objectives.</li>\n</ul>\n<p><strong>Requirements:</strong></p>\n<ul>\n<li>Strong verbal and written communication skills.</li>\n<li>Good research and analytical abilities.</li>\n<li>Basic knowledge of Microsoft PowerPoint, Excel and Google Sheets.</li>\n<li>Confidence in professional conversations and client interactions.</li>\n<li>Strong organisational and time management skills.</li>\n<li>Target-oriented mindset with a proactive approach.</li>\n<li>Willingness to learn sales strategies and consultative selling.</li>\n<li>Interest in marketing, advertising, events and brand building.</li>\n</ul>\n<p><strong>Who Can Apply?</strong></p>\n<ul>\n<li>Students, recent graduates and freshers.</li>\n<li>Candidates pursuing or holding a degree in Management, Marketing, Business Administration, Commerce or related disciplines.</li>\n<li>Individuals interested in building a career in Sales, Marketing or Business Development.</li>\n</ul>\n<p><strong>What You Will Learn?</strong></p>\n<ul>\n<li>B2B Sales and Business Development</li>\n<li>Lead Generation and Client Acquisition</li>\n<li>Market Research and Competitor Analysis</li>\n<li>Professional Networking and Client Communication</li>\n<li>Business Proposal and Pitch Deck Preparation</li>\n<li>Experiential Marketing and Brand Activations</li>\n<li>Prospect Pipeline Management</li>\n</ul>\n<p><strong>Skills Required:</strong></p>\n<p>Business Development | B2B Sales | Lead Generation | Market Research | Communication | Microsoft Excel | PowerPoint | Client Relationship Management | LinkedIn Outreach</p>\n<p>We are looking for individuals who are curious, driven and eager to gain practical industry experience while contributing to real business growth.</p>",
+          "short_id": "3WiD15h",
+          "source": null,
+          "logoUrl2": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6b36267b101d2_nac_logo_gradient.png",
+          "organisation": {
+            "id": 1265563,
+            "name": "Next Art Creations",
+            "public_url": "c/next-art-creations-1265563",
+            "logoUrl": "",
+            "logoUrl2": "",
+            "show_evaluator_login_link": false,
+            "official_email_domains": null,
+            "tier": 3
+          },
+          "seo_url": "https://unstop.com/internships/sales-business-development-internship-next-art-creations-1907595",
+          "status": "LIVE",
+          "tags": [],
+          "thumb": null,
+          "isPaid": false,
+          "festival": null,
+          "prizes": [],
+          "address_with_country_logo": {
+            "address": "",
+            "city": "",
+            "state": "",
+            "country": ""
+          },
+          "short_url": "https://unstop.com/o/3WiD15h",
+          "workfunction": [
+            {
+              "id": 1998,
+              "name": "B2B Sales",
+              "description": "",
+              "created_at": "2026-02-06T23:31:46+05:30",
+              "updated_at": "2026-02-06T23:31:46+05:30",
+              "work_function_name": null,
+              "batch_id": 11,
+              "pivot": {
+                "entity_id": 1907595,
+                "subject_id": 1998,
+                "id": 7433194,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 2002,
+              "name": "Business Development",
+              "description": "",
+              "created_at": "2026-02-06T23:31:46+05:30",
+              "updated_at": "2026-02-06T23:31:46+05:30",
+              "work_function_name": null,
+              "batch_id": 11,
+              "pivot": {
+                "entity_id": 1907595,
+                "subject_id": 2002,
+                "id": 7433195,
+                "ai_generated": true
+              }
+            }
+          ],
+          "assignedTag": {
+            "tag": null
+          },
+          "opportunity_config": {
+            "id": 1614699,
+            "opportunity_id": 1907595,
+            "banner_config": "{\"color\":\"color-bg4\",\"text\":\"Sales & Business Development Intern\",\"type\":2,\"banner_data\":[3]}",
+            "show_registrations_count": 0,
+            "show_impressions": 1,
+            "show_team_size": 1,
+            "show_region": 1
+          },
+          "payment_services": [],
+          "filters": [
+            {
+              "id": 424,
+              "name": "Postgraduate",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": "postgraduate",
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/postgraduate.svg"
+            },
+            {
+              "id": 426,
+              "name": "Undergraduate",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": "undergraduate",
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/undergraduate.svg"
+            },
+            {
+              "id": 679,
+              "name": "Fresher",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": "fresher",
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/fresher.svg"
+            },
+            {
+              "id": 4022,
+              "name": "Management",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": null,
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/.svg"
+            }
+          ],
+          "required_skills": [
+            {
+              "id": 643372,
+              "skill": "Business development",
+              "skill_name": "Business development",
+              "pivot": {
+                "entity_id": 1907595,
+                "subject_id": 643372,
+                "id": 7433189,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 643319,
+              "skill": "B2B Sales",
+              "skill_name": "B2B Sales",
+              "pivot": {
+                "entity_id": 1907595,
+                "subject_id": 643319,
+                "id": 7433190,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 644883,
+              "skill": "Sales Prospecting",
+              "skill_name": "Sales Prospecting",
+              "pivot": {
+                "entity_id": 1907595,
+                "subject_id": 644883,
+                "id": 7433191,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 644315,
+              "skill": "Market Research Methods",
+              "skill_name": "Market Research Methods",
+              "pivot": {
+                "entity_id": 1907595,
+                "subject_id": 644315,
+                "id": 7433192,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 645802,
+              "skill": "Communication Skills",
+              "skill_name": "Communication Skills",
+              "pivot": {
+                "entity_id": 1907595,
+                "subject_id": 645802,
+                "id": 7433193,
+                "ai_generated": true
+              }
+            }
+          ],
+          "locations": [
+            {
+              "id": 2000018,
+              "city": "New Delhi",
+              "state": "Delhi",
+              "country": "India",
+              "addressable_id": 1907595,
+              "addressable_type": "App\\Model\\Opportunity"
+            }
+          ],
+          "jobDetail": {
+            "entity_id": 1907595,
+            "max_salary": 10000,
+            "currency": "fa-rupee",
+            "locations": [
+              "New Delhi"
+            ],
+            "type": "in_office",
+            "min_salary": 8000,
+            "show_salary": 1,
+            "min_experience": null,
+            "max_experience": null,
+            "timing": "full_time",
+            "paid_unpaid": "paid",
+            "pay_in": "monthly",
+            "not_disclosed": false
+          },
+          "end_date": "2027-01-14T00:00:00+05:30",
+          "approved_date": "2026-12-31 15:44:23 GMT+0530",
+          "viewsCount": 8309,
+          "registerCount": 1,
+          "regnRequirements": {
+            "opportunity_id": 1907595,
+            "start_regn_dt": "2026-12-31T00:00:00+05:30",
+            "end_regn_dt": "2027-01-14T00:00:00+05:30",
+            "show_deadline": 1,
+            "min_team_size": 1,
+            "max_team_size": 1,
+            "work_location_type": "city",
+            "eligibility": "{\"sector\":[\"students\",\"fresher\"],\"engineering\":[],\"bSchools\":[\"allCourses\",{\"course\":\"mba1\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":1},{\"course\":\"mba2\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"bba\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"bSchoolOthers\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"bcom\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"mcom\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"bhm\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"ca\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"cs\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"pgdm\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"execMba\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":1},{\"course\":\"ipm\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":5},{\"course\":\"phdManagement\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3}],\"arts\":[],\"medicine\":[],\"law\":[],\"others\":[\"all\"],\"experience\":[\"all\"],\"studentPassoutYearsSelected\":[\"all\"],\"fresherPassoutYearsSelected\":[\"all\"],\"schoolFilteredClasses\":[\"all\"],\"minMarks\":{\"high_school_perc\":0,\"high_school_cgpa\":0},\"locations\":[],\"location_type\":\"all\",\"professionalEligibility\":null,\"fresherEligibility\":null}",
+            "reg_status": "STARTED",
+            "remainingDaysArray": {
+              "durations": 12,
+              "text": " days left"
+            },
+            "remain_days": "12 days left",
+            "remaining_time": 1071893
+          }
+        }
+      ],
+      "first_page_url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=internships&per_page=3&page=1",
+      "from": 1,
+      "last_page": 3333,
+      "last_page_url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=internships&per_page=3&page=3333",
+      "links": [
+        {
+          "url": null,
+          "label": "&laquo; Previous",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=internships&per_page=3&page=1",
+          "label": "1",
+          "active": true
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=internships&per_page=3&page=2",
+          "label": "2",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=internships&per_page=3&page=3",
+          "label": "3",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=internships&per_page=3&page=4",
+          "label": "4",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=internships&per_page=3&page=5",
+          "label": "5",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=internships&per_page=3&page=6",
+          "label": "6",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=internships&per_page=3&page=7",
+          "label": "7",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=internships&per_page=3&page=8",
+          "label": "8",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=internships&per_page=3&page=9",
+          "label": "9",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=internships&per_page=3&page=10",
+          "label": "10",
+          "active": false
+        },
+        {
+          "url": null,
+          "label": "...",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=internships&per_page=3&page=3332",
+          "label": "3332",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=internships&per_page=3&page=3333",
+          "label": "3333",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=internships&per_page=3&page=2",
+          "label": "Next &raquo;",
+          "active": false
+        }
+      ],
+      "next_page_url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=internships&per_page=3&page=2",
+      "path": "https://unstop.com/api/public/opportunity/search-result?",
+      "per_page": 3,
+      "prev_page_url": null,
+      "to": 3,
+      "total": 9999
+    }
+  }
+}

@@ -53,6 +53,12 @@ git push -u origin main         # only when you are ready: this publishes the co
 After that it runs by itself every day at 06:00 IST. Each run commits the refreshed `web/data/*.json` files.
 The `debug` artifact on each run has `rejected_titles.txt`: India job titles the filters rejected, so you can spot good jobs that were wrongly filtered out.
 
+## Sources that are not used (and why)
+- **SmartRecruiters**: robots.txt disallows all crawlers except LinkedInBot.
+- **The Muse**: its public API now returns 404 everywhere.
+- **Internshala**: its terms forbid "data mining, scraping, or similar data extraction methods", and robots.txt disallows `/api/`, every URL with a query string, and the search pages. Not permitted, so not built.
+- **Unstop**: built and tested but **switched off** in `custom.json` (`"enabled": false`). robots.txt explicitly allows `/api/public/*`, but the terms page is a JavaScript page that scripts cannot read. Read https://unstop.com/ "Legal" in your browser; if scraping public listings is not prohibited, set `"enabled": true`. The Sources tab shows it as `disabled` until then.
+
 ## How it works (short)
 | Piece | Where |
 |---|---|

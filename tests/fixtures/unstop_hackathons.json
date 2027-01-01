@@ -1,0 +1,1034 @@
+{
+  "url": "https://unstop.com/api/public/opportunity/search-result?opportunity=hackathons&per_page=3&page=1",
+  "method": "GET",
+  "captured": "2027-01-01",
+  "truncated_to_first_3_records": true,
+  "response": {
+    "data": {
+      "current_page": 1,
+      "data": [
+        {
+          "id": 1895527,
+          "public_url": "hackathons/tesseract-2027-parsec-70-iit-dharwad-1895527",
+          "title": "Tesseract-2027",
+          "organization_id": 2052729,
+          "type": "hackathons",
+          "subtype": "online_coding_challenge",
+          "regn_open": 1,
+          "updated_at": "2027-01-01T13:37:17+05:30",
+          "region": "hybrid",
+          "visibility": "public",
+          "details": "<p dir=\"ltr\">Tesseract-2027 is the Project Exhibition of PARSEC 7.0, the annual technical fest of IIT Dharwad. It provides a platform for students to showcase innovative ideas, working prototypes, hardware models and software solutions that address real-world problems.</p>\n<ul>\n<li dir=\"ltr\">Participants will get an opportunity to demonstrate their projects before a panel of judges and showcase their technical knowledge, creativity, problem-solving abilities and implementation skills.</li>\n</ul>\n<p dir=\"ltr\"><strong>Eligibility Criteria:</strong></p>\n<ul dir=\"ltr\">\n<li>Open to all students from colleges and universities across India.</li>\n<li>Each team must consist of 1-4 members.</li>\n<li>Inter-college teams are allowed.</li>\n<li>Inter-specialization and interdisciplinary teams are allowed.</li>\n<li>Each participant can be part of only one team.</li>\n<li>Each team can submit only one project.</li>\n<li>All participants must carry a valid college ID.</li>\n</ul>\n<p dir=\"ltr\"><strong>Domains and Categories:</strong></p>\n<p dir=\"ltr\">Participants can submit projects under any one of the following three categories:</p>\n<p dir=\"ltr\"><strong>Category 1:</strong></p>\n<ul dir=\"ltr\">\n<li>Computer Science</li>\n<li>AI and Data Science</li>\n<li>Electrical Engineering</li>\n<li>Electronics and Communication Engineering</li>\n<li>Robotics and Mechatronics</li>\n</ul>\n<p dir=\"ltr\"><strong>Category 2:</strong></p>\n<ul dir=\"ltr\">\n<li>Mechanical, Aerospace and Industrial Engineering</li>\n<li>Civil, Environmental and Earth Systems</li>\n<li>Chemical, Bio and Energy Engineering</li>\n<li>Materials Science and Nanotechnology</li>\n</ul>\n<p dir=\"ltr\"><strong>Category 3:</strong></p>\n<ul dir=\"ltr\">\n<li>Physics, Chemistry, Mathematics and Statistics</li>\n<li>Finance and Management Studies</li>\n<li>Humanities and Social Sciences</li>\n<li>Policy Studies</li>\n<li>Other relevant interdisciplinary fields</li>\n</ul>\n<p dir=\"ltr\">There are no fixed problem statements. Each team must identify a real-world problem and develop its own project under the relevant category.</p>\n<p dir=\"ltr\"><strong>Competition Format and Rounds:</strong></p>\n<p dir=\"ltr\">The competition consists of two rounds.</p>\n<p dir=\"ltr\"><strong>Round 1: Abstract Screening (Online)</strong></p>\n<p dir=\"ltr\">Teams must submit the following documents in PDF format:</p>\n<ul dir=\"ltr\">\n<li>Team Details: Names, college, course, email and phone number.</li>\n<li>Project title, category number and project abstract (250-300 words).</li>\n<li>Presentation of maximum 8 slides covering:\n<ul dir=\"ltr\">\n<li>Problem identification.</li>\n<li>Proposed solution.</li>\n<li>Methodology.</li>\n<li>Current project status.</li>\n<li>Expected or demonstrated impact.</li>\n</ul>\n</li>\n<li>Project poster containing the title, abstract, methodology, results and conclusion.</li>\n<li>Optional demonstration video of maximum 3 minutes.</li>\n<li>Submission Format: PDF only.</li>\n<li>Maximum File Size: 10 MB.</li>\n</ul>\n<p dir=\"ltr\"><strong>Round 2: Project Exhibition and Viva (Offline)</strong></p>\n<p dir=\"ltr\">Shortlisted teams will present their projects at IIT Dharwad.</p>\n<p dir=\"ltr\"><strong>Requirements:</strong></p>\n<ul dir=\"ltr\">\n<li>Teams must bring a working prototype, hardware model or software demonstration.</li>\n<li>Teams must display an A1-size portrait poster containing the project title, abstract, methodology, results and conclusion.</li>\n<li>Teams must deliver a live project demonstration before the judges.</li>\n<li>Teams will face questions from the judging panel.</li>\n</ul>\n<p dir=\"ltr\"><strong>Round 2 Duration:</strong></p>\n<ul dir=\"ltr\">\n<li>Project Demonstration: 8 minutes.</li>\n<li>Question and Answer (Q&amp;A): 5 minutes.</li>\n</ul>\n<p dir=\"ltr\"><strong>Rules and Regulations:</strong></p>\n<ul dir=\"ltr\">\n<li>All submitted projects must be the original work of the participating team.</li>\n<li>Any external code, datasets or hardware used must be properly credited.</li>\n<li>Plagiarism, fabricated results or false claims will lead to disqualification.</li>\n<li>One participant can register with only one team.</li>\n<li>Each team is allowed to submit only one project.</li>\n<li>Teams must bring their own project components, hardware, equipment and laptops.</li>\n<li>Organizers will provide a table, power socket and Wi-Fi facilities.</li>\n<li>Flammable, hazardous or unsafe equipment is strictly prohibited.</li>\n<li>Shortlisted teams must bring their working prototype/model/software demonstration and A1-size poster.</li>\n<li>Late or incomplete submissions will not be evaluated.</li>\n<li>All participants must carry valid college identity cards.</li>\n<li>Decisions made by the judges and organizers will be final.</li>\n</ul>\n<p dir=\"ltr\"><strong>Important Dates:</strong></p>\n<ul dir=\"ltr\">\n<li>Registration Opens: 2 January 2027</li>\n<li>Round 1 Submission Deadline: 20 January 2027</li>\n<li>Shortlist Announcement: 23 January 2027</li>\n<li>Round 2 - Project Exhibition and Viva: 29 January 2027</li>\n<li>Venue: IIT Dharwad</li>\n</ul>",
+          "short_id": "6GmMn8i",
+          "source": null,
+          "logoUrl2": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6b369a43f3d8a_whatsapp_image_2026-12-31_at_23_37_40.jpeg",
+          "organisation": {
+            "id": 2052729,
+            "name": "IIT Dharwad",
+            "public_url": "c/iit-dharwad-recruiter-career-interview-selection-process-job-profile-articles-videos-2052729",
+            "logoUrl": "",
+            "logoUrl2": "",
+            "show_evaluator_login_link": false,
+            "official_email_domains": null,
+            "tier": null
+          },
+          "seo_url": "https://unstop.com/hackathons/tesseract-2027-parsec-70-iit-dharwad-1895527",
+          "status": "LIVE",
+          "tags": [],
+          "thumb": null,
+          "isPaid": false,
+          "festival": {
+            "id": 590581,
+            "name": "PARSEC 7.0",
+            "abbr": null,
+            "organization_id": 14572,
+            "organisation": {
+              "id": 14572,
+              "name": "Indian Institute of Technology (IIT), Dharwad",
+              "logo": "6210da66bf89f_Indian_Institute_of_Technology_Dharwad_Logo.svg.png"
+            },
+            "start_date": "2027-01-29 00:00:39+05:30",
+            "end_date": "2026-12-31 14:31:46+05:30",
+            "theme_colour": "red-dark_un",
+            "header_type": 0,
+            "footer_type": 0,
+            "public_url": "college-fests/parsec-70-indian-institute-of-technology-iit-dharwad-590581",
+            "logoUrl2": "https://d8it4huxumps7.cloudfront.net/uploads/images/festival/logo/150x150/6b2e52ae577ab_1798197744222.jpg",
+            "regnRequirements": {
+              "id": 2598821,
+              "opportunity_id": null,
+              "festival_id": 590581,
+              "max_team_size": 6,
+              "min_team_size": 1,
+              "start_regn_dt": "2026-12-25T00:00:40+05:30",
+              "end_regn_dt": "2027-01-29T23:59:40+05:30",
+              "show_deadline": 1,
+              "open_for": 0,
+              "college_type": 0,
+              "same_organisation": 1,
+              "study_year_filter": 0,
+              "deleted_at": null,
+              "enable_payment": 0,
+              "reg_amount": null,
+              "payment_for": 0,
+              "service_charge_from": 0,
+              "allow_coupons": 0,
+              "eligibility": null,
+              "payout_data": null,
+              "gender": [
+                "A"
+              ],
+              "vendor_id": null,
+              "verified_email": 1,
+              "verified_mobile": 1,
+              "experience": null,
+              "only_official_domains": null,
+              "enable_verifications": null,
+              "enable_icsfile": null,
+              "proctoring": {
+                "face": false
+              },
+              "gender_diversity": null,
+              "allow_social_login": 1,
+              "allowed_countries": null,
+              "extendedFormData": null,
+              "extendRegForm": null,
+              "screening_round": null,
+              "consent_needed": 0,
+              "invitations_allowed": 0,
+              "registration_limit": null,
+              "same_graduation_year": 0,
+              "same_course": 0,
+              "same_user_type": 0,
+              "can_edit_extended_form": 0,
+              "extend_basic_form": null,
+              "core_req_fields": null,
+              "enable_draft_reg": false,
+              "closed_job_end_date": 0,
+              "reg_restricted": 0,
+              "free_webinar_for_unstop_pro": 0,
+              "email_reply_to": 0,
+              "verified_aadhaar": 0,
+              "verified_aadhaar_face": 0,
+              "player_extended_form": null,
+              "unique_face_verify": false,
+              "resume_parser": 0,
+              "display_compatibility_score": null,
+              "registration_config": {
+                "enable_newsletter_subscription": 0,
+                "one_click_registration": 1
+              },
+              "verified_driving_licence_face": 0,
+              "verified_aadhaar_face_via_digilocker": 0,
+              "audio_capture": 0,
+              "verification_service": 2,
+              "driver_for_proctoring": "aws",
+              "digilocker_verification_service": 1,
+              "allow_specific_cities": false,
+              "enable_data_transfer_to_SAP": 0,
+              "resume_match_config": "[{\"key\": \"work_experience\", \"label\": \"Work Experience\", \"include\": true, \"is_custom\": false, \"weightage\": 17, \"weight_level\": 1}, {\"key\": \"skills\", \"label\": \"Skills\", \"include\": true, \"is_custom\": false, \"weightage\": 17, \"weight_level\": 1}, {\"key\": \"education\", \"label\": \"Education\", \"include\": true, \"is_custom\": false, \"weightage\": 17, \"weight_level\": 1}, {\"key\": \"achievements\", \"label\": \"Achievements\", \"include\": true, \"is_custom\": false, \"weightage\": 17, \"weight_level\": 1}, {\"key\": \"certifications\", \"label\": \"Certifications\", \"include\": true, \"is_custom\": false, \"weightage\": 16, \"weight_level\": 1}, {\"key\": \"projects\", \"label\": \"Projects\", \"include\": true, \"is_custom\": false, \"weightage\": 16, \"weight_level\": 1}]",
+              "limit_type": 1,
+              "work_location_type": "city",
+              "gender_verification": false,
+              "sap_stage_id": null,
+              "has_compatibility_priority": 0,
+              "face_recog_driver": "aws",
+              "face_detect_driver": "aws",
+              "linkedin_verification_requirement": "NONE"
+            },
+            "regn_open": 2
+          },
+          "prizes": [],
+          "address_with_country_logo": {
+            "id": 1988983,
+            "address": "IIT Dharwad",
+            "city": "Dharwad",
+            "state": "Karnataka",
+            "country": {
+              "id": 94,
+              "name": "India",
+              "alpha_2": "in",
+              "alpha_3": "ind",
+              "iso": "IN",
+              "iso3": "IND",
+              "numcode": 356,
+              "phonecode": "+91   ",
+              "logos": {
+                "very_small": "https://d8it4huxumps7.cloudfront.net/images/flags/16x16/in.png",
+                "small": "https://d8it4huxumps7.cloudfront.net/images/flags/24x24/in.png",
+                "medium": "https://d8it4huxumps7.cloudfront.net/images/flags/32x32/in.png",
+                "large": "https://d8it4huxumps7.cloudfront.net/images/flags/48x48/in.png",
+                "xlarge": "https://d8it4huxumps7.cloudfront.net/images/flags/64x64/in.png",
+                "xxlarge": "https://d8it4huxumps7.cloudfront.net/images/flags/128x128/in.png"
+              }
+            },
+            "zip": null,
+            "lat": null,
+            "lng": null,
+            "addressable_id": 1895527,
+            "addressable_type": "App\\Model\\Opportunity",
+            "created_at": "2026-12-27T18:35:48+05:30",
+            "updated_at": "2027-01-01T13:36:03+05:30",
+            "deleted_at": null,
+            "address_title": "event_location",
+            "city_id": 131729,
+            "sort_order": 1,
+            "state_code": null,
+            "country_code": null
+          },
+          "short_url": "https://unstop.com/o/6GmMn8i",
+          "workfunction": [
+            {
+              "id": 1991,
+              "name": "Applied Research",
+              "description": "",
+              "created_at": "2026-02-06T23:31:46+05:30",
+              "updated_at": "2026-02-06T23:31:46+05:30",
+              "work_function_name": null,
+              "batch_id": 11,
+              "pivot": {
+                "entity_id": 1895527,
+                "subject_id": 1991,
+                "id": 7440452,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 1867,
+              "name": "Technology Consulting",
+              "description": "",
+              "created_at": "2026-02-06T23:31:46+05:30",
+              "updated_at": "2026-02-06T23:31:46+05:30",
+              "work_function_name": null,
+              "batch_id": 11,
+              "pivot": {
+                "entity_id": 1895527,
+                "subject_id": 1867,
+                "id": 7440441,
+                "ai_generated": false
+              }
+            }
+          ],
+          "assignedTag": {
+            "tag": null
+          },
+          "opportunity_config": {
+            "id": 1602389,
+            "opportunity_id": 1895527,
+            "banner_config": "{\"color\":\"color-bg7\",\"text\":\"Build A Bot 4.0\",\"type\":3,\"banner_data\":[14]}",
+            "show_registrations_count": 1,
+            "show_impressions": 1,
+            "show_team_size": 1,
+            "show_region": 1
+          },
+          "payment_services": [],
+          "filters": [
+            {
+              "id": 422,
+              "name": "Engineering Students",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": "engineering",
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/engineering.svg"
+            },
+            {
+              "id": 424,
+              "name": "Postgraduate",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": "postgraduate",
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/postgraduate.svg"
+            },
+            {
+              "id": 426,
+              "name": "Undergraduate",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": "undergraduate",
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/undergraduate.svg"
+            }
+          ],
+          "required_skills": [
+            {
+              "id": 645186,
+              "skill": "Technical Presentations",
+              "skill_name": "Technical Presentations",
+              "pivot": {
+                "entity_id": 1895527,
+                "subject_id": 645186,
+                "id": 7440447,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 644699,
+              "skill": "Product Demonstration",
+              "skill_name": "Product Demonstration",
+              "pivot": {
+                "entity_id": 1895527,
+                "subject_id": 644699,
+                "id": 7440448,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 1373,
+              "skill": "Problem Solving",
+              "skill_name": "Problem Solving",
+              "pivot": {
+                "entity_id": 1895527,
+                "subject_id": 1373,
+                "id": 7440449,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 645189,
+              "skill": "Technical Skills",
+              "skill_name": "Technical Skills",
+              "pivot": {
+                "entity_id": 1895527,
+                "subject_id": 645189,
+                "id": 7440450,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 1301,
+              "skill": "Critical Thinking",
+              "skill_name": "Critical Thinking",
+              "pivot": {
+                "entity_id": 1895527,
+                "subject_id": 1301,
+                "id": 7440451,
+                "ai_generated": true
+              }
+            }
+          ],
+          "locations": [],
+          "end_date": "2027-01-20T23:59:00+05:30",
+          "approved_date": "2027-01-01 13:37:14 GMT+0530",
+          "viewsCount": 64,
+          "registerCount": 2,
+          "regnRequirements": {
+            "opportunity_id": 1895527,
+            "start_regn_dt": "2026-12-30T00:00:00+05:30",
+            "end_regn_dt": "2027-01-11T23:59:00+05:30",
+            "show_deadline": 1,
+            "min_team_size": 4,
+            "max_team_size": 4,
+            "work_location_type": "city",
+            "eligibility": "{\"sector\":[\"students\"],\"engineering\":[\"allCourses\",{\"course\":\"btech\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":4},{\"course\":\"mtech\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"integrated\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":5},{\"course\":\"engOthers\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"bca\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"mca\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"mca1\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"mcm\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"phdEng\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":5},{\"course\":\"diploma\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":0}],\"bSchools\":[],\"arts\":[],\"medicine\":[],\"law\":[],\"others\":[\"all\"],\"experience\":[\"all\"],\"studentPassoutYearsSelected\":[\"all\"],\"fresherPassoutYearsSelected\":[\"all\"],\"schoolFilteredClasses\":[\"all\"],\"minMarks\":{\"high_school_perc\":0,\"high_school_cgpa\":0},\"locations\":[],\"location_type\":\"all\",\"professionalEligibility\":null,\"fresherEligibility\":null}",
+            "reg_status": "STARTED",
+            "remainingDaysArray": {
+              "durations": 10,
+              "text": " days left"
+            },
+            "remain_days": "10 days left",
+            "remaining_time": 899123
+          }
+        },
+        {
+          "id": 1908207,
+          "public_url": "hackathons/mockagent-ai-hackathon-2027-build-test-innovate-ai-agents-mockagent-ai-innovation-challenge-2027-mockagent-1908207",
+          "title": "MockAgent AI Hackathon 2027 – Build, Test & Innovate AI Agents",
+          "organization_id": 2265085,
+          "type": "hackathons",
+          "subtype": "online_coding_challenge",
+          "regn_open": 1,
+          "updated_at": "2027-01-01T11:06:40+05:30",
+          "region": "online",
+          "visibility": "public",
+          "details": "<p dir=\"ltr\">MockAgent AI Hackathon 2027 is an online innovation and development challenge organised by MockAgent&nbsp;for students, developers, AI enthusiasts and technology innovators.</p>\n<ul>\n<li dir=\"ltr\">The hackathon aims to encourage participants to build intelligent AI-powered applications, autonomous agents and innovative developer tools that solve real-world problems.</li>\n<li dir=\"ltr\">Participants will get an opportunity to demonstrate their skills in Artificial Intelligence, Generative AI, Large Language Models (LLMs), Agentic AI, software development and AI testing.</li>\n<li dir=\"ltr\">The challenge is to BUILD innovative solutions, TEST their capabilities and demonstrate how AI agents can make a meaningful impact.</li>\n</ul>\n<p dir=\"ltr\"><strong>Hackathon Themes and Problem Statements:</strong></p>\n<p dir=\"ltr\">Participants can choose one of the following five challenge domains:</p>\n<ul dir=\"ltr\">\n<li><strong>Track 1: AI Agent Development:</strong> Build intelligent AI agents capable of reasoning, planning, interacting with tools and completing complex tasks autonomously.</li>\n<li><strong>Track 2: Multi-Agent Systems:</strong> Develop systems where multiple AI agents collaborate, communicate and coordinate to solve complex problems.</li>\n<li><strong>Track 3: AI Testing and Evaluation:</strong> Create solutions to test, debug, simulate and evaluate AI agent workflows. Explore techniques for improving reliability and handling unexpected API responses.</li>\n<li><strong>Track 4: AI Developer Tools:</strong> Build tools, platforms or utilities that improve the development, debugging, testing and deployment of AI applications.</li>\n<li><strong>Track 5: Open Innovation:</strong> Develop any original AI-powered application that addresses a real-world challenge in healthcare, education, finance, productivity, cybersecurity or other domains.</li>\n</ul>\n<p dir=\"ltr\">Participants must select one track and develop a working solution.</p>\n<p dir=\"ltr\"><strong>Eligibility Criteria:</strong></p>\n<ul dir=\"ltr\">\n<li>Open to undergraduate and postgraduate college students across India.</li>\n<li>Students from all engineering and non-engineering specialisations are welcome.</li>\n<li>Participants from Computer Science, IT, AI/ML, Electronics, Mechanical, Civil, Management and other disciplines can participate.</li>\n<li>Students from different colleges and universities can form a team.</li>\n<li>Inter-college team participation is allowed.</li>\n<li>Inter-specialisation team participation is allowed.</li>\n<li>Both beginners and experienced developers are encouraged to participate.</li>\n</ul>\n<p dir=\"ltr\"><strong>Team Formation Rules:</strong></p>\n<ul dir=\"ltr\">\n<li>Participants can register individually or in teams.</li>\n<li>Minimum Team Size: 1 member.</li>\n<li>Maximum Team Size: 2 members.</li>\n<li>Inter-college teams are permitted.</li>\n<li>Inter-specialisation teams are permitted.</li>\n<li>Each participant can be part of only one registered team.</li>\n<li>One team representative must submit the final project.</li>\n</ul>\n<p dir=\"ltr\"><strong>Competition Format and Rounds:</strong></p>\n<p dir=\"ltr\">The hackathon will be conducted completely online.</p>\n<p dir=\"ltr\"><strong>Round 1: Registration and Idea Selection</strong></p>\n<p dir=\"ltr\">Participants register on Unstop and select their preferred challenge track. Teams identify a problem and prepare an initial project idea.</p>\n<p dir=\"ltr\"><strong>Round 2: Development and Implementation</strong></p>\n<p dir=\"ltr\">Participants develop their AI-powered applications and working prototypes using suitable technologies, frameworks, APIs and development tools.</p>\n<p dir=\"ltr\"><strong>Round 3: Final Project Submission</strong></p>\n<p dir=\"ltr\">Participants submit:</p>\n<ul dir=\"ltr\">\n<li>Project title and description.</li>\n<li>GitHub repository or source code.</li>\n<li>Working project demonstration.</li>\n<li>Project presentation or documentation.</li>\n<li>Demo video explaining the solution.</li>\n<li>Technologies and frameworks used.</li>\n</ul>\n<p dir=\"ltr\"><strong>Round 4: Evaluation and Final Results</strong></p>\n<p dir=\"ltr\">Submitted projects will be evaluated based on innovation, technical implementation, practical usefulness, AI integration and presentation quality.</p>\n<p dir=\"ltr\"><strong>Recommended Competition Schedule:</strong></p>\n<ul dir=\"ltr\">\n<li>Registration: As announced on Unstop.</li>\n<li>Development and Submission Window: 7 days from the official challenge launch.</li>\n<li>Final Submission Deadline: As announced on Unstop.</li>\n<li>Evaluation: After the submission deadline.</li>\n<li>Results Announcement: As announced by the organising team.</li>\n</ul>\n<p dir=\"ltr\"><strong>Evaluation Criteria:</strong></p>\n<p dir=\"ltr\">Projects will be evaluated using the following parameters:</p>\n<ul dir=\"ltr\">\n<li>Innovation and Originality: 25%</li>\n<li>Technical Implementation: 25%</li>\n<li>Practical Usefulness: 20%</li>\n<li>AI Integration and Functionality: 20%</li>\n<li>Presentation and Demonstration: 10%</li>\n<li>Total: 100%</li>\n</ul>\n<p dir=\"ltr\"><strong>Rules and Regulations:</strong></p>\n<ul dir=\"ltr\">\n<li>All participants must register through the official Unstop opportunity page.</li>\n<li>Participants must provide accurate registration information.</li>\n<li>All projects must be original and developed by the registered participants.</li>\n<li>Plagiarism, copied submissions and unauthorised reuse of another team's work are strictly prohibited.</li>\n<li>Open-source libraries, frameworks, datasets and third-party APIs are permitted.</li>\n<li>Participants must acknowledge relevant third-party resources used in their projects.</li>\n<li>AI coding assistants and development tools are permitted, but participants must understand and be able to explain their submitted work.</li>\n<li>Teams must submit their projects before the official deadline.</li>\n<li>Incomplete submissions may be rejected or receive lower evaluation scores.</li>\n<li>Participants must ensure that their submitted repositories and demonstrations are accessible to the evaluation team.</li>\n<li>Any attempt to manipulate evaluation results or misrepresent project functionality may result in disqualification.</li>\n<li>The organising team reserves the right to disqualify participants who violate competition rules.</li>\n<li>The judges' and organising team's decisions regarding evaluation and results will be final.</li>\n</ul>\n<p dir=\"ltr\"><strong>Technologies and Tools:</strong></p>\n<p dir=\"ltr\">Participants are free to use suitable technologies, including:</p>\n<ul dir=\"ltr\">\n<li>Python, JavaScript, TypeScript, Java and C++.</li>\n<li>React, Next.js, Django and FastAPI.</li>\n<li>OpenAI, Gemini, Claude and other LLM APIs.</li>\n<li>LangChain, LangGraph and CrewAI.</li>\n<li>Machine Learning and Generative AI frameworks.</li>\n<li>REST APIs, databases and cloud platforms.</li>\n<li>AI agent testing and simulation tools, including MockAgent.</li>\n</ul>\n<p dir=\"ltr\"><strong>Why Participate:</strong></p>\n<ul dir=\"ltr\">\n<li>Build practical AI-powered applications.</li>\n<li>Showcase your AI engineering and programming skills.</li>\n<li>Explore autonomous AI agents and multi-agent systems.</li>\n<li>Gain experience solving real-world problems.</li>\n<li>Collaborate with developers from different colleges and disciplines.</li>\n<li>Get recognition for your technical creativity and innovation.</li>\n</ul>",
+          "short_id": "GovnTuM",
+          "source": null,
+          "logoUrl2": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/6b373b4d04d81_organisation_image-DCHy8Im0lu511914784S8E1LXCvJ3.png",
+          "organisation": {
+            "id": 2265085,
+            "name": "Mockagent",
+            "public_url": "c/mockagent-2265085",
+            "logoUrl": "https://d8it4huxumps7.cloudfront.net/images/partners/new_organisation_image-DCHy8Im0lu511914784S8E1LXCvJ3.png",
+            "logoUrl2": "https://d8it4huxumps7.cloudfront.net/images/partners/new_organisation_image-DCHy8Im0lu511914784S8E1LXCvJ3.png",
+            "show_evaluator_login_link": false,
+            "official_email_domains": null,
+            "tier": null
+          },
+          "seo_url": "https://unstop.com/hackathons/mockagent-ai-hackathon-2027-build-test-innovate-ai-agents-mockagent-ai-innovation-challenge-2027-mockagent-1908207",
+          "status": "LIVE",
+          "tags": [],
+          "thumb": null,
+          "isPaid": false,
+          "festival": {
+            "id": 608344,
+            "name": "MockAgent AI Innovation Challenge 2027",
+            "abbr": null,
+            "organization_id": 2265085,
+            "organisation": {
+              "id": 2265085,
+              "name": "Mockagent",
+              "logo": "new_organisation_image-DCHy8Im0lu511914784S8E1LXCvJ3.png"
+            },
+            "start_date": "2026-12-31 00:00:00+05:30",
+            "end_date": "2027-01-31 18:55:55+05:30",
+            "theme_colour": "blue_un",
+            "header_type": 0,
+            "footer_type": 0,
+            "public_url": "college-fests/mockagent-ai-innovation-challenge-2027-mockagent-608344",
+            "logoUrl2": "https://d8it4huxumps7.cloudfront.net/images/partners/partners75/new_organisation_image-DCHy8Im0lu511914784S8E1LXCvJ3.png",
+            "regnRequirements": {
+              "id": 2638040,
+              "opportunity_id": null,
+              "festival_id": 608344,
+              "max_team_size": 4,
+              "min_team_size": 1,
+              "start_regn_dt": "2026-12-31T18:55:34+05:30",
+              "end_regn_dt": "2027-01-07T18:55:34+05:30",
+              "show_deadline": 1,
+              "open_for": 0,
+              "college_type": 0,
+              "same_organisation": 1,
+              "study_year_filter": 0,
+              "deleted_at": null,
+              "enable_payment": 0,
+              "reg_amount": null,
+              "payment_for": 0,
+              "service_charge_from": 0,
+              "allow_coupons": 0,
+              "eligibility": "{\"sector\":[\"all\"],\"engineering\":[\"all\",\"allCourses\"],\"bSchools\":[\"all\",\"allCourses\"],\"arts\":[\"all\",\"allCourses\"],\"passout\":[\"all\",\"allCourses\"],\"others\":[\"all\"],\"fresherPassoutYearsSelected\":[\"all\"],\"overallPassoutYear\":[{\"engineering\":{\"passoutYear\":{\"all\":true}},\"bSchools\":{\"passoutYear\":{\"all\":true}},\"arts\":{\"passoutYear\":{\"all\":true}}}]}",
+              "payout_data": null,
+              "gender": [
+                "A"
+              ],
+              "vendor_id": null,
+              "verified_email": 1,
+              "verified_mobile": 1,
+              "experience": null,
+              "only_official_domains": null,
+              "enable_verifications": null,
+              "enable_icsfile": null,
+              "proctoring": {},
+              "gender_diversity": null,
+              "allow_social_login": 1,
+              "allowed_countries": null,
+              "extendedFormData": null,
+              "extendRegForm": null,
+              "screening_round": null,
+              "consent_needed": 0,
+              "invitations_allowed": 0,
+              "registration_limit": null,
+              "same_graduation_year": 0,
+              "same_course": 0,
+              "same_user_type": 0,
+              "can_edit_extended_form": 0,
+              "extend_basic_form": null,
+              "core_req_fields": null,
+              "enable_draft_reg": false,
+              "closed_job_end_date": 0,
+              "reg_restricted": 0,
+              "free_webinar_for_unstop_pro": 0,
+              "email_reply_to": 0,
+              "verified_aadhaar": 0,
+              "verified_aadhaar_face": 0,
+              "player_extended_form": null,
+              "unique_face_verify": false,
+              "resume_parser": 0,
+              "display_compatibility_score": null,
+              "registration_config": {
+                "enable_newsletter_subscription": 0,
+                "one_click_registration": 1
+              },
+              "verified_driving_licence_face": 0,
+              "verified_aadhaar_face_via_digilocker": 0,
+              "audio_capture": 0,
+              "verification_service": 2,
+              "driver_for_proctoring": "aws",
+              "digilocker_verification_service": 1,
+              "allow_specific_cities": false,
+              "enable_data_transfer_to_SAP": 0,
+              "resume_match_config": "[{\"key\": \"work_experience\", \"label\": \"Work Experience\", \"include\": true, \"is_custom\": false, \"weightage\": 17, \"weight_level\": 1}, {\"key\": \"skills\", \"label\": \"Skills\", \"include\": true, \"is_custom\": false, \"weightage\": 17, \"weight_level\": 1}, {\"key\": \"education\", \"label\": \"Education\", \"include\": true, \"is_custom\": false, \"weightage\": 17, \"weight_level\": 1}, {\"key\": \"achievements\", \"label\": \"Achievements\", \"include\": true, \"is_custom\": false, \"weightage\": 17, \"weight_level\": 1}, {\"key\": \"certifications\", \"label\": \"Certifications\", \"include\": true, \"is_custom\": false, \"weightage\": 16, \"weight_level\": 1}, {\"key\": \"projects\", \"label\": \"Projects\", \"include\": true, \"is_custom\": false, \"weightage\": 16, \"weight_level\": 1}]",
+              "limit_type": 1,
+              "work_location_type": "city",
+              "gender_verification": false,
+              "sap_stage_id": null,
+              "has_compatibility_priority": 0,
+              "face_recog_driver": "aws",
+              "face_detect_driver": "aws",
+              "linkedin_verification_requirement": "NONE"
+            },
+            "regn_open": 2
+          },
+          "prizes": [],
+          "address_with_country_logo": {
+            "id": 2000516,
+            "address": "",
+            "city": "",
+            "state": "",
+            "country": null,
+            "zip": null,
+            "lat": null,
+            "lng": null,
+            "addressable_id": 1908207,
+            "addressable_type": "App\\Model\\Opportunity",
+            "created_at": "2026-12-31T19:09:58+05:30",
+            "updated_at": "2027-01-01T11:06:13+05:30",
+            "deleted_at": null,
+            "address_title": "event_location",
+            "city_id": null,
+            "sort_order": 1,
+            "state_code": null,
+            "country_code": null
+          },
+          "short_url": "https://unstop.com/o/GovnTuM",
+          "workfunction": [
+            {
+              "id": 2176,
+              "name": "Agentic AI Engineer",
+              "description": "",
+              "created_at": "2026-02-06T23:31:46+05:30",
+              "updated_at": "2026-02-06T23:31:46+05:30",
+              "work_function_name": null,
+              "batch_id": 11,
+              "pivot": {
+                "entity_id": 1908207,
+                "subject_id": 2176,
+                "id": 7439279,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 2106,
+              "name": "Artificial Intelligence",
+              "description": "",
+              "created_at": "2026-04-09T00:17:10+05:30",
+              "updated_at": "2026-04-09T00:17:10+05:30",
+              "work_function_name": null,
+              "batch_id": 11,
+              "pivot": {
+                "entity_id": 1908207,
+                "subject_id": 2106,
+                "id": 7439280,
+                "ai_generated": true
+              }
+            }
+          ],
+          "assignedTag": {
+            "tag": null
+          },
+          "opportunity_config": {
+            "id": 1615200,
+            "opportunity_id": 1908207,
+            "banner_config": "{\"color\":\"color-bg4\",\"text\":\"MockAgent AI Hackathon 2027 \\u2013 Build, Test & Innovate AI Agents\",\"type\":8,\"banner_data\":[3]}",
+            "show_registrations_count": 1,
+            "show_impressions": 1,
+            "show_team_size": 1,
+            "show_region": 1
+          },
+          "payment_services": [],
+          "filters": [
+            {
+              "id": 422,
+              "name": "Engineering Students",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": "engineering",
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/engineering.svg"
+            },
+            {
+              "id": 424,
+              "name": "Postgraduate",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": "postgraduate",
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/postgraduate.svg"
+            },
+            {
+              "id": 426,
+              "name": "Undergraduate",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": "undergraduate",
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/undergraduate.svg"
+            },
+            {
+              "id": 4022,
+              "name": "Management",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": null,
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/.svg"
+            },
+            {
+              "id": 4025,
+              "name": "Arts, Commerce, Sciences & Others",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": null,
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/.svg"
+            }
+          ],
+          "required_skills": [
+            {
+              "id": 645580,
+              "skill": "Artificial Intelligence (AI)",
+              "skill_name": "Artificial Intelligence (AI)",
+              "pivot": {
+                "entity_id": 1908207,
+                "subject_id": 645580,
+                "id": 7439274,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 647074,
+              "skill": "Python",
+              "skill_name": "Python",
+              "pivot": {
+                "entity_id": 1908207,
+                "subject_id": 647074,
+                "id": 7439275,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 643226,
+              "skill": "API Development (REST)",
+              "skill_name": "API Development (REST)",
+              "pivot": {
+                "entity_id": 1908207,
+                "subject_id": 643226,
+                "id": 7439276,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 647362,
+              "skill": "Software Testing Life Cycle (STLC)",
+              "skill_name": "Software Testing Life Cycle (STLC)",
+              "pivot": {
+                "entity_id": 1908207,
+                "subject_id": 647362,
+                "id": 7439277,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 646619,
+              "skill": "Machine Learning Concepts",
+              "skill_name": "Machine Learning Concepts",
+              "pivot": {
+                "entity_id": 1908207,
+                "subject_id": 646619,
+                "id": 7439278,
+                "ai_generated": true
+              }
+            }
+          ],
+          "locations": [],
+          "end_date": "2027-01-14T00:00:00+05:30",
+          "approved_date": "2027-01-01 11:06:37 GMT+0530",
+          "viewsCount": 5035,
+          "registerCount": 14,
+          "regnRequirements": {
+            "opportunity_id": 1908207,
+            "start_regn_dt": "2026-12-31T00:00:00+05:30",
+            "end_regn_dt": "2027-01-14T00:00:00+05:30",
+            "show_deadline": 1,
+            "min_team_size": 1,
+            "max_team_size": 1,
+            "work_location_type": "city",
+            "eligibility": "{\"sector\":[\"students\"],\"engineering\":[\"allCourses\",{\"course\":\"btech\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":4},{\"course\":\"mtech\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"integrated\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":5},{\"course\":\"engOthers\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"bca\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"mca\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"mca1\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"mcm\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"phdEng\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":5},{\"course\":\"diploma\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":0}],\"bSchools\":[\"allCourses\",{\"course\":\"mba1\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":1},{\"course\":\"mba2\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"bba\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"bSchoolOthers\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"bcom\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"mcom\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"bhm\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"ca\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"cs\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"pgdm\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"execMba\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":1},{\"course\":\"ipm\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":5},{\"course\":\"phdManagement\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3}],\"arts\":[\"allCourses\",{\"course\":\"bsc\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"msc\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"ba\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"ma\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"artsOthers\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"mdes\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"march\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"bdes\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"barch\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":5},{\"course\":\"bftech\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":4},{\"course\":\"bplan\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":4},{\"course\":\"mplan\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"phdArts\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":5},{\"course\":\"mftech\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"bfa\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":4},{\"course\":\"mfa\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"bs\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"ms\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"bed\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"med\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"beled\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":4},{\"course\":\"bped\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2}],\"medicine\":[],\"law\":[],\"others\":[\"all\"],\"experience\":[\"all\"],\"studentPassoutYearsSelected\":[\"all\"],\"fresherPassoutYearsSelected\":[\"all\"],\"schoolFilteredClasses\":[\"all\"],\"minMarks\":{\"high_school_perc\":0,\"high_school_cgpa\":0},\"locations\":[],\"location_type\":\"all\",\"professionalEligibility\":null,\"fresherEligibility\":null}",
+            "reg_status": "STARTED",
+            "remainingDaysArray": {
+              "durations": 12,
+              "text": " days left"
+            },
+            "remain_days": "12 days left",
+            "remaining_time": 1071877
+          }
+        },
+        {
+          "id": 1907017,
+          "public_url": "hackathons/quillctf-january-2027-quillaudits-1907017",
+          "title": "QuillCTF January 2027",
+          "organization_id": 737274,
+          "type": "hackathons",
+          "subtype": "online_coding_challenge",
+          "regn_open": 1,
+          "updated_at": "2027-01-01T10:41:54+05:30",
+          "region": "online",
+          "visibility": "public",
+          "details": "<p dir=\"ltr\">QuillCTF is a free online contest about smart contract security, run by QuillAudits. You get ten small Solidity contracts with one bug in each. You read the code, find the bug, work out how much an attacker could take, and send that number as your answer.</p>\n<ul>\n<li dir=\"ltr\">You play alone, from anywhere, and you can use any tool you like, AI included. Every player gets different amounts in the contracts, so the answer of a friend does not fit yours.</li>\n</ul>\n<p dir=\"ltr\"><strong>How to Join:</strong></p>\n<ul dir=\"ltr\">\n<li>Register here on Unstop.</li>\n<li>Try the warm-up. It is open now, and the page shows the answer if you get stuck.</li>\n<li>Come back on 16 January, when the contest starts. You pick a player name, get your own number and open the first five contracts.</li>\n</ul>\n<p dir=\"ltr\"><strong>Dates in Indian Time:</strong></p>\n<ul dir=\"ltr\">\n<li>16 January 2027, 11:00 AM: The contest starts, and contracts 1 to 5 open, 100 points each.</li>\n<li>23 January 2027, 11:00 AM: Contracts 6 to 10 open, 200 points each.</li>\n<li>28 January 2027, 11:59 PM: The contest ends.</li>\n<li>31 January 2027: Last day for the write-ups of the ten best players.</li>\n<li>3 February 2027: Winners&nbsp;</li>\n</ul>\n<p dir=\"ltr\"><strong>Prizes:</strong></p>\n<ul dir=\"ltr\">\n<li>1st Place: $100</li>\n<li>2nd Place: $75</li>\n<li>3rd Place: $50</li>\n<li>4th Place: $25</li>\n<li>1st to 5th Place: An interview for a paid internship with the QuillAudits audit team.</li>\n<li>Every Player Who Solves at Least One of the Ten Contracts: A certificate with their name, their points and the number of contracts they solved.</li>\n</ul>\n<p dir=\"ltr\">We pay the money in stablecoins by 28 February 2027, to winners in any country where the law allows it. The interviews are open to players from every country.</p>\n<p dir=\"ltr\"><strong>What You Need to Know:</strong></p>\n<p dir=\"ltr\">You need enough Solidity to read a contract of 36 to 110 lines. The first five contracts suit people who are still learning, and the last five take more time. A browser is enough to play. Only the four best need a wallet address, because we pay the prizes in stablecoins.</p>\n<p dir=\"ltr\"><strong>Rules:</strong></p>\n<ul dir=\"ltr\">\n<li>You play alone, with one free QuillShield account.</li>\n<li>You have 20 tries for each contract.</li>\n<li>With equal points, whoever reached them first is ahead.</li>\n<li>Keep answers and scripts to yourself until the contest has ended.</li>\n<li>The ten best players send us a short text about how they found the bugs. Whoever cannot explain their answers leaves the table.</li>\n<li>People who work at QuillAudits can play, but they cannot win.</li>\n</ul>",
+          "short_id": "hmfM6Td",
+          "source": null,
+          "logoUrl2": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6b363d3fccc1d_whatsapp_image_2026-12-31_at_16_54_07.jpeg",
+          "organisation": {
+            "id": 737274,
+            "name": "QuillAudits",
+            "public_url": "c/quillaudits-737274",
+            "logoUrl": "",
+            "logoUrl2": "",
+            "show_evaluator_login_link": false,
+            "official_email_domains": null,
+            "tier": null
+          },
+          "seo_url": "https://unstop.com/hackathons/quillctf-january-2027-quillaudits-1907017",
+          "status": "LIVE",
+          "tags": [],
+          "thumb": null,
+          "isPaid": false,
+          "festival": null,
+          "prizes": [],
+          "address_with_country_logo": {
+            "id": 2000419,
+            "address": "",
+            "city": "",
+            "state": "",
+            "country": null,
+            "zip": null,
+            "lat": null,
+            "lng": null,
+            "addressable_id": 1907017,
+            "addressable_type": "App\\Model\\Opportunity",
+            "created_at": "2026-12-31T18:05:51+05:30",
+            "updated_at": "2027-01-01T10:39:54+05:30",
+            "deleted_at": null,
+            "address_title": "event_location",
+            "city_id": null,
+            "sort_order": 1,
+            "state_code": null,
+            "country_code": null
+          },
+          "short_url": "https://unstop.com/o/hmfM6Td",
+          "workfunction": [
+            {
+              "id": 2014,
+              "name": "Quizzes & Treasure Hunt",
+              "description": "",
+              "created_at": "2026-02-06T23:31:46+05:30",
+              "updated_at": "2026-02-06T23:31:46+05:30",
+              "work_function_name": null,
+              "batch_id": 11,
+              "pivot": {
+                "entity_id": 1907017,
+                "subject_id": 2014,
+                "id": 7439057,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 2103,
+              "name": "Ethical Hacking",
+              "description": "",
+              "created_at": "2026-04-09T00:17:10+05:30",
+              "updated_at": "2026-04-09T00:17:10+05:30",
+              "work_function_name": null,
+              "batch_id": 11,
+              "pivot": {
+                "entity_id": 1907017,
+                "subject_id": 2103,
+                "id": 7439058,
+                "ai_generated": true
+              }
+            }
+          ],
+          "assignedTag": {
+            "tag": null
+          },
+          "opportunity_config": {
+            "id": 1615055,
+            "opportunity_id": 1907017,
+            "banner_config": "{\"color\":\"color-bg7\",\"text\":\"QuillCTF January 2027\",\"type\":3,\"banner_data\":[14]}",
+            "show_registrations_count": 1,
+            "show_impressions": 1,
+            "show_team_size": 1,
+            "show_region": 1
+          },
+          "payment_services": [],
+          "filters": [
+            {
+              "id": 421,
+              "name": "Experienced Professionals",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": "corporate",
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/corporate.svg"
+            },
+            {
+              "id": 422,
+              "name": "Engineering Students",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": "engineering",
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/engineering.svg"
+            },
+            {
+              "id": 424,
+              "name": "Postgraduate",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": "postgraduate",
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/postgraduate.svg"
+            },
+            {
+              "id": 426,
+              "name": "Undergraduate",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": "undergraduate",
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/undergraduate.svg"
+            },
+            {
+              "id": 679,
+              "name": "Fresher",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": "fresher",
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/fresher.svg"
+            },
+            {
+              "id": 4022,
+              "name": "Management",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": null,
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/.svg"
+            },
+            {
+              "id": 4025,
+              "name": "Arts, Commerce, Sciences & Others",
+              "type": "eligible",
+              "subtype": null,
+              "file_name": null,
+              "domain_id": 0,
+              "icon_url": "https://d8it4huxumps7.cloudfront.net/images/icons/color_icons/.svg"
+            }
+          ],
+          "required_skills": [
+            {
+              "id": 647377,
+              "skill": "Solidity",
+              "skill_name": "Solidity",
+              "pivot": {
+                "entity_id": 1907017,
+                "subject_id": 647377,
+                "id": 7439036,
+                "ai_generated": false
+              }
+            },
+            {
+              "id": 643346,
+              "skill": "Blockchain Security",
+              "skill_name": "Blockchain Security",
+              "pivot": {
+                "entity_id": 1907017,
+                "subject_id": 643346,
+                "id": 7439037,
+                "ai_generated": false
+              }
+            },
+            {
+              "id": 647330,
+              "skill": "Smart Contract Development",
+              "skill_name": "Smart Contract Development",
+              "pivot": {
+                "entity_id": 1907017,
+                "subject_id": 647330,
+                "id": 7439038,
+                "ai_generated": false
+              }
+            },
+            {
+              "id": 643347,
+              "skill": "Blockchain Technology",
+              "skill_name": "Blockchain Technology",
+              "pivot": {
+                "entity_id": 1907017,
+                "subject_id": 643347,
+                "id": 7439039,
+                "ai_generated": false
+              }
+            },
+            {
+              "id": 647377,
+              "skill": "Solidity",
+              "skill_name": "Solidity",
+              "pivot": {
+                "entity_id": 1907017,
+                "subject_id": 647377,
+                "id": 7439046,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 647330,
+              "skill": "Smart Contract Development",
+              "skill_name": "Smart Contract Development",
+              "pivot": {
+                "entity_id": 1907017,
+                "subject_id": 647330,
+                "id": 7439047,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 643346,
+              "skill": "Blockchain Security",
+              "skill_name": "Blockchain Security",
+              "pivot": {
+                "entity_id": 1907017,
+                "subject_id": 643346,
+                "id": 7439048,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 645676,
+              "skill": "Blockchain Development (Ethereum)",
+              "skill_name": "Blockchain Development (Ethereum)",
+              "pivot": {
+                "entity_id": 1907017,
+                "subject_id": 645676,
+                "id": 7439049,
+                "ai_generated": true
+              }
+            },
+            {
+              "id": 645370,
+              "skill": "Vulnerability Research",
+              "skill_name": "Vulnerability Research",
+              "pivot": {
+                "entity_id": 1907017,
+                "subject_id": 645370,
+                "id": 7439050,
+                "ai_generated": true
+              }
+            }
+          ],
+          "locations": [],
+          "end_date": "2027-01-28T23:59:00+05:30",
+          "approved_date": "2027-01-01 10:41:49 GMT+0530",
+          "viewsCount": 1199,
+          "registerCount": 3,
+          "regnRequirements": {
+            "opportunity_id": 1907017,
+            "start_regn_dt": "2026-12-31T00:00:00+05:30",
+            "end_regn_dt": "2027-01-28T23:59:00+05:30",
+            "show_deadline": 1,
+            "min_team_size": 1,
+            "max_team_size": 1,
+            "work_location_type": "city",
+            "eligibility": "{\"sector\":[\"students\",\"fresher\",\"corporates\"],\"engineering\":[\"allCourses\",{\"course\":\"btech\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":4},{\"course\":\"mtech\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"integrated\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":5},{\"course\":\"engOthers\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"bca\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"mca\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"mca1\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"mcm\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"phdEng\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":5},{\"course\":\"diploma\",\"type\":\"engineering\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":0}],\"bSchools\":[\"allCourses\",{\"course\":\"mba1\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":1},{\"course\":\"mba2\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"bba\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"bSchoolOthers\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"bcom\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"mcom\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"bhm\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"ca\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"cs\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"pgdm\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"execMba\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":1},{\"course\":\"ipm\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":5},{\"course\":\"phdManagement\",\"type\":\"bSchools\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3}],\"arts\":[\"allCourses\",{\"course\":\"bsc\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"msc\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"ba\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"ma\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"artsOthers\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"mdes\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"march\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"bdes\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"barch\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":5},{\"course\":\"bftech\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":4},{\"course\":\"bplan\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":4},{\"course\":\"mplan\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"phdArts\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":5},{\"course\":\"mftech\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"bfa\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":4},{\"course\":\"mfa\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"bs\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":3},{\"course\":\"ms\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"bed\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"med\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2},{\"course\":\"beled\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":4},{\"course\":\"bped\",\"type\":\"arts\",\"programme\":[\"all\"],\"passoutYear\":[\"all\"],\"specialization\":[\"all\"],\"duration\":2}],\"medicine\":[],\"law\":[],\"others\":[\"all\"],\"experience\":[\"all\"],\"studentPassoutYearsSelected\":[\"all\"],\"fresherPassoutYearsSelected\":[2026],\"schoolFilteredClasses\":[\"all\"],\"minMarks\":{\"high_school_perc\":0,\"high_school_cgpa\":0},\"locations\":[],\"location_type\":\"all\",\"professionalEligibility\":null,\"fresherEligibility\":null}",
+            "reg_status": "STARTED",
+            "remainingDaysArray": {
+              "durations": 27,
+              "text": " days left"
+            },
+            "remain_days": "27 days left",
+            "remaining_time": 2367923
+          }
+        }
+      ],
+      "first_page_url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=hackathons&per_page=3&page=1",
+      "from": 1,
+      "last_page": 2479,
+      "last_page_url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=hackathons&per_page=3&page=2479",
+      "links": [
+        {
+          "url": null,
+          "label": "&laquo; Previous",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=hackathons&per_page=3&page=1",
+          "label": "1",
+          "active": true
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=hackathons&per_page=3&page=2",
+          "label": "2",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=hackathons&per_page=3&page=3",
+          "label": "3",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=hackathons&per_page=3&page=4",
+          "label": "4",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=hackathons&per_page=3&page=5",
+          "label": "5",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=hackathons&per_page=3&page=6",
+          "label": "6",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=hackathons&per_page=3&page=7",
+          "label": "7",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=hackathons&per_page=3&page=8",
+          "label": "8",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=hackathons&per_page=3&page=9",
+          "label": "9",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=hackathons&per_page=3&page=10",
+          "label": "10",
+          "active": false
+        },
+        {
+          "url": null,
+          "label": "...",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=hackathons&per_page=3&page=2478",
+          "label": "2478",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=hackathons&per_page=3&page=2479",
+          "label": "2479",
+          "active": false
+        },
+        {
+          "url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=hackathons&per_page=3&page=2",
+          "label": "Next &raquo;",
+          "active": false
+        }
+      ],
+      "next_page_url": "https://unstop.com/api/public/opportunity/search-result?&opportunity=hackathons&per_page=3&page=2",
+      "path": "https://unstop.com/api/public/opportunity/search-result?",
+      "per_page": 3,
+      "prev_page_url": null,
+      "to": 3,
+      "total": 7435
+    }
+  }
+}

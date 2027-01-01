@@ -68,7 +68,9 @@
     "frontend intern",
     "full stack intern",
     "sde intern",
-    "software dev engineer"
+    "software dev engineer",
+    "data scientist",
+    "research engineer"
   ],
   "title_exclude": [
     "manager",
@@ -294,5 +296,9 @@
         "open-source"
       ]
     }
+  },
+  "unstop": {
+    "online_counts_as_india": false,
+    "_note": "false = work-from-home/online Unstop posts with no India location are dropped (CLAUDE.md: remote kept only if the posting says India/worldwide). true = keep them."
   }
 }
