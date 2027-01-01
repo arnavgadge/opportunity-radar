@@ -109,3 +109,16 @@ Sources marked `min_interval_hours` in `custom.json` (Unstop and the four feeds)
 - **`HTTP 429` on a Workday source:** Workday is rate limiting. The scripts back off and retry on their own; the source shows as `partial` and catches up on the next run.
 - **Workflow fails at "Commit refreshed data":** you skipped step 3 part 3 (Read and write permissions).
 - **A company is missing:** it may use its own careers site (no public API). See `discover_report.txt` -> NOT FOUND.
+
+## Email alerts (Phase 6, Part A: framework only)
+
+Built but switched off: there are no parsers yet, so **no mailbox is ever contacted**. The Sources tab shows the ten senders
+(Internshala, Naukri incl. Naukri Campus, Indeed, Glassdoor, Foundit, Wellfound, Instahyre, Cutshort, Hirist, Shine) as
+"disabled: no parser yet". LinkedIn is not an email source; it is a plain "check manually" link.
+
+How it will work once a sender is enabled: an alerts-only Gmail is read over IMAP (read-only, nothing marked read) with the
+GitHub Secrets `GMAIL_USER` and `GMAIL_APP_PASSWORD`. Only messages whose From address exactly matches an address listed for that sender in
+`config.json` (`email.senders`) are read. Each parser (`scripts/email_parsers/`) must be written against real sample emails in
+`tests/fixtures/emails/`, and returns title, company, location and a link only. Links are stripped of tracking parameters and
+unsubscribe/preference/mailto links are never stored. Email listings have no requirements or deadline ("Open for details") and expire after 30 days.
+If a parser fails on every email of a sender, that sender shows as failed with the real error.

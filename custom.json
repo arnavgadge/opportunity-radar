@@ -67,6 +67,96 @@
       "confirmed": true,
       "enabled": true,
       "note": "Needs JOOBLE_API_KEY."
+    },
+    {
+      "company": "Internshala",
+      "provider": "email",
+      "ref": "Internshala",
+      "confirmed": true,
+      "enabled": false,
+      "disabled_reason": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
+      "note": "Phase 6 alert-email source; needs GMAIL_USER and GMAIL_APP_PASSWORD."
+    },
+    {
+      "company": "Naukri",
+      "provider": "email",
+      "ref": "Naukri",
+      "confirmed": true,
+      "enabled": false,
+      "disabled_reason": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
+      "note": "Phase 6 alert-email source; needs GMAIL_USER and GMAIL_APP_PASSWORD."
+    },
+    {
+      "company": "Indeed",
+      "provider": "email",
+      "ref": "Indeed",
+      "confirmed": true,
+      "enabled": false,
+      "disabled_reason": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
+      "note": "Phase 6 alert-email source; needs GMAIL_USER and GMAIL_APP_PASSWORD."
+    },
+    {
+      "company": "Glassdoor",
+      "provider": "email",
+      "ref": "Glassdoor",
+      "confirmed": true,
+      "enabled": false,
+      "disabled_reason": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
+      "note": "Phase 6 alert-email source; needs GMAIL_USER and GMAIL_APP_PASSWORD."
+    },
+    {
+      "company": "Foundit",
+      "provider": "email",
+      "ref": "Foundit",
+      "confirmed": true,
+      "enabled": false,
+      "disabled_reason": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
+      "note": "Phase 6 alert-email source; needs GMAIL_USER and GMAIL_APP_PASSWORD."
+    },
+    {
+      "company": "Wellfound",
+      "provider": "email",
+      "ref": "Wellfound",
+      "confirmed": true,
+      "enabled": false,
+      "disabled_reason": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
+      "note": "Phase 6 alert-email source; needs GMAIL_USER and GMAIL_APP_PASSWORD."
+    },
+    {
+      "company": "Instahyre",
+      "provider": "email",
+      "ref": "Instahyre",
+      "confirmed": true,
+      "enabled": false,
+      "disabled_reason": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
+      "note": "Phase 6 alert-email source; needs GMAIL_USER and GMAIL_APP_PASSWORD."
+    },
+    {
+      "company": "Cutshort",
+      "provider": "email",
+      "ref": "Cutshort",
+      "confirmed": true,
+      "enabled": false,
+      "disabled_reason": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
+      "note": "Phase 6 alert-email source; needs GMAIL_USER and GMAIL_APP_PASSWORD."
+    },
+    {
+      "company": "Hirist",
+      "provider": "email",
+      "ref": "Hirist",
+      "confirmed": true,
+      "enabled": false,
+      "disabled_reason": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
+      "note": "Phase 6 alert-email source; needs GMAIL_USER and GMAIL_APP_PASSWORD."
+    },
+    {
+      "company": "Shine",
+      "provider": "email",
+      "ref": "Shine",
+      "confirmed": true,
+      "enabled": false,
+      "disabled_reason": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
+      "note": "Phase 6 alert-email source; needs GMAIL_USER and GMAIL_APP_PASSWORD."
     }
   ]
 }

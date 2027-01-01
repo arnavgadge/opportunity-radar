@@ -10,6 +10,11 @@ def source_key(listing_id):
     return "|".join(listing_id.split("|")[:2])
 
 
+def _limit(listing, exp):
+    """Days a time-limited listing may stay open: email-sourced ones use email_days, feeds use no_signal_days."""
+    return exp["email_days"] if listing["id"].startswith("email|") else exp["no_signal_days"]
+
+
 def is_suspect(prev_count, new_count, ratio=0.7, min_prev=10):
     """True if the source's listing count dropped by more than `ratio` versus the last good run."""
     return bool(prev_count) and prev_count >= min_prev and new_count < prev_count * (1 - ratio)
@@ -82,8 +87,8 @@ def merge(prev, results, now, cfg, known_sources, first_fetch_sources=frozenset(
     for l in out:
         if deadline_passed(l, today):
             close(l, "deadline passed")
-        elif source_key(l["id"]) in time_limited_sources and _d(l["first_seen"]) < now - timedelta(days=exp["no_signal_days"]):
-            close(l, f"no deadline, older than {exp['no_signal_days']} days")
+        elif source_key(l["id"]) in time_limited_sources and _d(l["first_seen"]) < now - timedelta(days=_limit(l, exp)):
+            close(l, f"no deadline, older than {_limit(l, exp)} days")
         else:
             final.append(l)
     return final, closed

@@ -13,6 +13,8 @@ import dedupe  # noqa: E402
 import fetch  # noqa: E402
 import lifecycle  # noqa: E402
 import rules  # noqa: E402
+from providers import mailbox_alerts  # noqa: E402
+import email_util  # noqa: E402
 from providers import amazon, ashby, greenhouse, hackernews, himalayas, jooble, lever, programs, recruitee, remoteok, unstop, workable, workday, wwr  # noqa: E402
 import programs as programs_script  # noqa: E402
 
@@ -558,6 +560,59 @@ class TestDedupe(unittest.TestCase):
         p2 = mk("p|2", "programs", "Acme", "Hack", "Online", type="program")
         dedupe.apply([a, b, p1, p2])
         self.assertTrue(all("duplicate_of" not in x for x in (a, b, p1, p2)))
+
+
+class TestEmailFramework(unittest.TestCase):
+    """Phase 6 Part A: the framework only. No sample emails exist yet, so no parser and no parsing test (no invented emails)."""
+    names = ["Internshala", "Naukri", "Indeed", "Glassdoor", "Foundit", "Wellfound", "Instahyre", "Cutshort", "Hirist", "Shine"]
+
+    def test_config_has_exactly_the_owner_senders_and_no_linkedin(self):
+        self.assertEqual(sorted(fetch.CFG["email"]["senders"]), sorted(self.names))
+        custom = json.loads((ROOT / "custom.json").read_text(encoding="utf-8"))["sources"]
+        self.assertFalse(any("linkedin" in c["company"].lower() for c in custom if c["provider"] == "email"))
+
+    def test_every_sender_is_off_until_a_parser_exists(self):
+        custom = json.loads((ROOT / "custom.json").read_text(encoding="utf-8"))["sources"]
+        em = {c["company"]: c for c in custom if c["provider"] == "email"}
+        self.assertEqual(sorted(em), sorted(self.names))
+        self.assertTrue(all(c["enabled"] is False and c["ref"] == c["company"] for c in em.values()))
+        from email_parsers import PARSERS
+        self.assertEqual(PARSERS, {})
+
+    def test_no_address_or_no_parser_means_no_connection(self):
+        import imaplib
+        real = imaplib.IMAP4_SSL
+        imaplib.IMAP4_SSL = lambda *a, **k: self.fail("must not connect")
+        try:
+            with self.assertRaisesRegex(RuntimeError, "no allowlisted sender address"):
+                mailbox_alerts.fetch("Internshala", {})
+            with self.assertRaisesRegex(RuntimeError, "no allowlisted sender address"):
+                mailbox_alerts.fetch("NotASender", {})
+        finally:
+            imaplib.IMAP4_SSL = real
+
+    def test_secrets_are_required_from_the_environment(self):
+        self.assertEqual(mailbox_alerts.ENV, ["GMAIL_USER", "GMAIL_APP_PASSWORD"])
+
+    def test_sender_must_match_exactly_not_as_a_substring(self):
+        ok = ["alerts@sender.invalid"]
+        self.assertTrue(email_util.sender_ok("Jobs <Alerts@Sender.invalid>", ok))
+        self.assertFalse(email_util.sender_ok("x-alerts@sender.invalid", ok))
+        self.assertFalse(email_util.sender_ok("alerts@sender.invalid.evil.test", ok))
+        self.assertFalse(email_util.sender_ok("", ok))
+
+    def test_personal_links_are_dropped_and_tracking_is_stripped(self):
+        self.assertEqual(email_util.canonical_url("https://x.invalid/unsubscribe?t=1"), "")
+        self.assertEqual(email_util.canonical_url("mailto:a@b.invalid"), "")
+        self.assertEqual(email_util.canonical_url("https://x.invalid/job/9?utm_source=mail&id=9#top"), "https://x.invalid/job/9?id=9")
+
+    def test_email_listings_expire_after_email_days_not_45(self):
+        cfg, now = fetch.CFG, datetime.datetime(2027, 1, 1, tzinfo=datetime.timezone.utc)
+        def l(i): return {"id": i, "status": "open", "first_seen": "2026-11-25T00:00:00+00:00", "last_seen": "2026-12-31T00:00:00+00:00", "missing_runs": 0, "deadline": ""}
+        keep = {"ok": True, "listings": [l("email|Shine|1"), l("feed|X|1")]}
+        out, closed = lifecycle.merge([l("email|Shine|1"), l("feed|X|1")], {"email|Shine": keep, "feed|X": keep}, now, cfg,
+                                      {"email|Shine", "feed|X"}, set(), {"email|Shine", "feed|X"})
+        self.assertEqual([c["id"] for c in closed], ["email|Shine|1"])  # 37 days old: past 30, inside 45
 
 
 if __name__ == "__main__":

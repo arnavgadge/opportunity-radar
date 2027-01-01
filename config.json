@@ -135,6 +135,23 @@
       "developer ii"
     ]
   },
+  "email": {
+    "imap_host": "imap.gmail.com",
+    "folder": "INBOX",
+    "_note": "addresses: ONLY exact From addresses copied from real sample emails. Empty = that sender is never read. LinkedIn is deliberately not here (checked manually).",
+    "senders": {
+      "Internshala": {"addresses": []},
+      "Naukri": {"addresses": []},
+      "Indeed": {"addresses": []},
+      "Glassdoor": {"addresses": []},
+      "Foundit": {"addresses": []},
+      "Wellfound": {"addresses": []},
+      "Instahyre": {"addresses": []},
+      "Cutshort": {"addresses": []},
+      "Hirist": {"addresses": []},
+      "Shine": {"addresses": []}
+    }
+  },
   "expiry": {
     "no_signal_days": 45,
     "email_days": 30,

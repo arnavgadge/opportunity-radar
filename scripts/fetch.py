@@ -18,11 +18,11 @@ import common  # noqa: E402
 import dedupe  # noqa: E402
 import lifecycle  # noqa: E402
 import rules  # noqa: E402
-from providers import (amazon, ashby, greenhouse, himalayas, hackernews, jooble, lever, programs, recruitee,  # noqa: E402
+from providers import (amazon, ashby, greenhouse, himalayas, hackernews, jooble, lever, mailbox_alerts, programs, recruitee,  # noqa: E402
                        remoteok, unstop, workable, workday, wwr)
 
 PROVIDERS = {m.NAME: m for m in (greenhouse, lever, ashby, workable, recruitee, workday, amazon, unstop, programs,
-                                 remoteok, wwr, himalayas, hackernews, jooble)}
+                                 remoteok, wwr, himalayas, hackernews, jooble, mailbox_alerts)}
 ATS_HOSTS = ("jobs.lever.co", "jobs.ashbyhq.com", "myworkdayjobs.com")
 CFG = rules.CFG
 ROOT = common.ROOT
@@ -120,7 +120,8 @@ def normalise(raw, src, now, rejected):
         "id": f"{src['provider']}|{src['company']}|{raw['source_id']}",
         "type": kind or ("internship" if level == "intern" else "job"),
         "title": raw["title"].strip(), "company": raw.get("company") or src["company"], "location": india_loc,
-        "is_remote": bool(raw.get("remote")), "url": raw["url"].strip() if raw.get("keep_url") else rules.clean_url(raw["url"]), "source": src["provider"],
+        "is_remote": bool(raw.get("remote")), "url": raw["url"].strip() if raw.get("keep_url") else rules.clean_url(raw["url"]),
+        "source": src["company"].lower() if src["provider"] == "email" else src["provider"],
         "posted": rules.iso(raw.get("posted")), "deadline": rules.iso(raw.get("deadline")),
         "stipend": raw.get("stipend", ""), "duration": "", "level": level,
         "tags": rules.tags_of(raw["title"], desc) + (["online"] if raw.get("work_mode") in ("wfh", "online") else []), "requirements": req[:DESC_CAP], "description": desc[:DESC_CAP],
@@ -233,7 +234,8 @@ def main():
         dropped += [d for d in prev_status_doc.get("dropped", []) if d["key"] not in ran and d["key"] not in have]  # keep earlier verdicts
     known = {s["key"] for s in sources} - {d["key"] for d in dropped}
     first_fetch = {k for k in results if k not in prev_status}
-    listings, closed = lifecycle.merge(prev_listings, results, now, CFG, known, first_fetch)
+    listings, closed = lifecycle.merge(prev_listings, results, now, CFG, known, first_fetch,
+                                       {s["key"] for s in sources if s["provider"] == "email"})
     live_ids = {l["id"] for l in listings}
     archive = lifecycle.update_archive(archive, closed, now, CFG, live_ids)
     dedupe.apply(listings)

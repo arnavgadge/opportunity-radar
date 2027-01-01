@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01T10:48:38+00:00",
+  "generated": "2027-01-01T11:50:56+00:00",
   "sources": [
     {
       "key": "workday|Cadence",
@@ -250,6 +250,86 @@
       "details_pending": 0,
       "last_success": "2027-01-01T10:48:38+00:00",
       "raw_count": 104,
+      "kept": 0
+    },
+    {
+      "key": "email|Cutshort",
+      "company": "Cutshort",
+      "provider": "email",
+      "status": "disabled",
+      "error": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
+      "kept": 0
+    },
+    {
+      "key": "email|Foundit",
+      "company": "Foundit",
+      "provider": "email",
+      "status": "disabled",
+      "error": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
+      "kept": 0
+    },
+    {
+      "key": "email|Glassdoor",
+      "company": "Glassdoor",
+      "provider": "email",
+      "status": "disabled",
+      "error": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
+      "kept": 0
+    },
+    {
+      "key": "email|Hirist",
+      "company": "Hirist",
+      "provider": "email",
+      "status": "disabled",
+      "error": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
+      "kept": 0
+    },
+    {
+      "key": "email|Indeed",
+      "company": "Indeed",
+      "provider": "email",
+      "status": "disabled",
+      "error": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
+      "kept": 0
+    },
+    {
+      "key": "email|Instahyre",
+      "company": "Instahyre",
+      "provider": "email",
+      "status": "disabled",
+      "error": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
+      "kept": 0
+    },
+    {
+      "key": "email|Internshala",
+      "company": "Internshala",
+      "provider": "email",
+      "status": "disabled",
+      "error": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
+      "kept": 0
+    },
+    {
+      "key": "email|Naukri",
+      "company": "Naukri",
+      "provider": "email",
+      "status": "disabled",
+      "error": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
+      "kept": 0
+    },
+    {
+      "key": "email|Shine",
+      "company": "Shine",
+      "provider": "email",
+      "status": "disabled",
+      "error": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
+      "kept": 0
+    },
+    {
+      "key": "email|Wellfound",
+      "company": "Wellfound",
+      "provider": "email",
+      "status": "disabled",
+      "error": "email alerts: no parser yet (waiting for real sample emails and the sender's exact From address)",
       "kept": 0
     },
     {
