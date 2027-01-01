@@ -1,0 +1,232 @@
+"""Runs every source, filters, applies the lifecycle rules and writes web/data/*.json.
+Usage:  python scripts/fetch.py [--only provider|company substring]
+Reads:   sources.json (written by discover.py, read-only here), custom.json, config.json, previous web/data/*.json
+Writes:  web/data/listings.json, archive.json, status.json, debug/rejected_titles.txt, .cache/fetch/*
+It never writes sources.json or .cache/discover.json, so it is safe to run while discover.py is running.
+"""
+import datetime
+import json
+import re
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import common  # noqa: E402
+import lifecycle  # noqa: E402
+import rules  # noqa: E402
+from providers import amazon, ashby, greenhouse, lever, recruitee, workable, workday  # noqa: E402
+
+PROVIDERS = {m.NAME: m for m in (greenhouse, lever, ashby, workable, recruitee, workday, amazon)}
+ATS_HOSTS = ("jobs.lever.co", "jobs.ashbyhq.com", "myworkdayjobs.com")
+CFG = rules.CFG
+ROOT = common.ROOT
+FETCH_CACHE = ROOT / ".cache" / "fetch"
+DESC_CAP = 9000
+VERIFY_MIN_SHARE = 0.3  # share of postings that must mention the company name
+
+
+# ---------------------------------------------------------------- sources
+def load_sources():
+    """Returns (sources, dropped). Unconfirmed low-confidence matches are dropped here (slug is only part of the name)."""
+    raw = None
+    for attempt in range(5):  # discover.py may be replacing the file right now
+        try:
+            raw = common.load_json("sources.json", {"companies": {}})
+            break
+        except ValueError:
+            time.sleep(2)
+    if raw is None:
+        raise RuntimeError("sources.json is unreadable (invalid JSON after 5 tries)")
+    sources, dropped = [], []
+    for company, entries in raw.get("companies", {}).items():
+        for e in entries:
+            key = f"{e['provider']}|{company}"
+            ref = e["ref"]
+            tenant = ref["tenant"] if isinstance(ref, dict) else ref
+            if not e.get("confirmed") and common.norm(tenant) != common.norm(company):
+                dropped.append({"key": key, "company": company, "provider": e["provider"],
+                                "reason": f"low confidence: slug '{tenant}' is only part of the company name"})
+                continue
+            sources.append({"key": key, "company": company, "provider": e["provider"], "ref": ref, "confirmed": bool(e.get("confirmed"))})
+    seen = {s["key"] for s in sources}
+    for c in common.load_json("custom.json", {}).get("sources", []):
+        key = f"{c['provider']}|{c['company']}"
+        if key not in seen:
+            sources.append({"key": key, "company": c["company"], "provider": c["provider"], "ref": c.get("ref"), "confirmed": True})
+    return sources, dropped
+
+
+def name_regex(company):
+    base = re.sub(r"\([^)]*\)", " ", company)
+    base = common._SUFFIX.sub(" ", base)
+    words = re.findall(r"[A-Za-z0-9]+", base) or re.findall(r"[A-Za-z0-9]+", company)
+    return re.compile(r"(?<![A-Za-z0-9])" + r"\W{0,3}".join(re.escape(w) for w in words) + r"(?![A-Za-z0-9])", re.I)
+
+
+def verify(company, texts):
+    """Company name must appear in the postings' own text (or apply URLs on the company's own domain)."""
+    if not texts:
+        return False, "no postings to check"
+    rx = name_regex(company)
+    hits = sum(1 for t in texts if rx.search(t))
+    share = hits / len(texts)
+    return share >= VERIFY_MIN_SHARE, f"name found in {hits}/{len(texts)} postings"
+
+
+def raw_texts(raw_records):
+    out = []
+    for r in raw_records:
+        t = rules.html_to_text(r.get("description", ""))
+        host = re.sub(r"^https?://([^/]+).*", r"\1", r.get("url", ""))
+        if not any(host.endswith(h) for h in ATS_HOSTS):
+            t += " " + r.get("url", "")
+        out.append(t)
+    return out
+
+
+# ---------------------------------------------------------------- normalisation
+def normalise(raw, src, now, rejected):
+    """raw record -> listing dict, or None (reason appended to `rejected` when the TITLE filter is what rejected it)."""
+    locs = [x for x in raw.get("locations", []) if x]
+    if not rules.india_ok(locs, raw.get("remote", False), raw.get("country_codes", ())):
+        return None
+    ok, why = rules.title_ok(raw["title"])
+    if not ok:
+        rejected.append(f"{src['company']} | {raw['title']} | {'; '.join(locs)[:80]} | {why}")
+        return None
+    desc = rules.html_to_text(raw.get("description", ""))
+    req = rules.html_to_text(raw.get("requirements", "")) or rules.extract_requirements(desc)
+    level = rules.level_of(raw["title"], raw.get("is_intern", False))
+    india_loc = next((l for l in locs if rules.INDIA.search(l)), locs[0] if locs else "")
+    listing = {
+        "id": f"{src['provider']}|{src['company']}|{raw['source_id']}",
+        "type": "internship" if level == "intern" else "job",
+        "title": raw["title"].strip(), "company": src["company"], "location": india_loc,
+        "is_remote": bool(raw.get("remote")), "url": rules.clean_url(raw["url"]), "source": src["provider"],
+        "posted": rules.iso(raw.get("posted")), "deadline": rules.iso(raw.get("deadline")),
+        "stipend": raw.get("stipend", ""), "duration": "", "level": level,
+        "tags": rules.tags_of(raw["title"], desc), "requirements": req[:DESC_CAP], "description": desc[:DESC_CAP],
+        "first_seen": "", "last_seen": "", "missing_runs": 0, "status": "open", "alt_sources": [],
+    }
+    if lifecycle.deadline_passed(listing, now.date()):
+        return None
+    return listing
+
+
+# ---------------------------------------------------------------- one source
+def run_source(src, prev_status, detail_cache, verdicts, now):
+    mod = PROVIDERS[src["provider"]]
+    st = {"key": src["key"], "company": src["company"], "provider": src["provider"], "confirmed": src["confirmed"],
+          "last_attempt": now.isoformat(timespec="seconds")}
+    out = {"status": st, "ok": False, "listings": [], "rejected": [], "dropped": None}
+    prev = prev_status.get(src["key"], {})
+    try:
+        ctx = {"title_ok": rules.title_ok, "cache": detail_cache, "need_verify": not src["confirmed"] and src["key"] not in verdicts}
+        res = mod.fetch(src["ref"], ctx)
+        if res.get("note") and not res["records"]:
+            st["note"] = res["note"]  # nothing to show, so nothing to verify
+        elif not src["confirmed"] and not verdicts.get(src["key"]):
+            texts = res.get("verify_texts") if src["provider"] == "workday" else raw_texts(res["records"])
+            good, detail = verify(src["company"], texts or [])
+            if not good:
+                out["dropped"] = {"key": src["key"], "company": src["company"], "provider": src["provider"], "reason": f"not verified: {detail}"}
+                st.update(status="dropped", error=out["dropped"]["reason"])
+                return out
+            verdicts[src["key"]] = detail
+        seen = set()
+        for raw in res["records"]:
+            l = normalise(raw, src, now, out["rejected"])
+            if l and l["id"] not in seen:
+                seen.add(l["id"])
+                out["listings"].append(l)
+        out["ok"] = True
+        if res.get("partial"):
+            out["partial"] = True
+        st.update(status="partial" if res.get("partial") else "ok", error=res.get("partial", ""), last_success=st["last_attempt"], raw_count=res["raw_count"], kept=len(out["listings"]))
+        if lifecycle.is_suspect(prev.get("raw_count"), res["raw_count"], CFG["expiry"]["suspect_drop_ratio"]):
+            out["suspect"] = True
+            st.update(status="suspect", raw_count=prev["raw_count"], error=f"listing count fell from {prev['raw_count']} to {res['raw_count']} (>70% drop); previous listings kept")
+    except Exception as e:  # visible failure: real error text on the Sources tab
+        st.update(status="failed", error=f"{type(e).__name__}: {e}"[:300])
+    if not out["ok"] or out.get("suspect"):
+        for k in ("last_success", "raw_count", "kept"):
+            if k in prev and k not in st or (out.get("suspect") and k == "last_success"):
+                st[k] = prev[k]
+    return out
+
+
+# ---------------------------------------------------------------- main
+def main():
+    now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
+    only = sys.argv[sys.argv.index("--only") + 1].lower() if "--only" in sys.argv else None
+    FETCH_CACHE.mkdir(parents=True, exist_ok=True)
+    detail_cache = json.loads((FETCH_CACHE / "workday_detail.json").read_text(encoding="utf-8")) if (FETCH_CACHE / "workday_detail.json").exists() else {}
+    verdicts = json.loads((FETCH_CACHE / "verdicts.json").read_text(encoding="utf-8")) if (FETCH_CACHE / "verdicts.json").exists() else {}
+
+    prev_doc = common.load_json("web/data/listings.json", {"listings": []})
+    prev_listings = prev_doc["listings"]
+    archive = common.load_json("web/data/archive.json", {"listings": []})["listings"]
+    prev_status_doc = common.load_json("web/data/status.json", {"sources": []})
+    prev_status = {s["key"]: s for s in prev_status_doc["sources"]}
+
+    sources, dropped = load_sources()
+    todo = [s for s in sources if not only or only in s["key"].lower()]
+    print(f"{len(todo)} sources to fetch ({len(dropped)} dropped as low confidence)", flush=True)
+    results, statuses, rejected = {}, [], []
+
+    def job(s):
+        r = run_source(s, prev_status, detail_cache, verdicts, now)
+        print(f"  {r['status']['status']:<8} {s['key']:<45} raw={r['status'].get('raw_count', '-')} kept={len(r['listings'])} {r['status'].get('error', '')[:90]}", flush=True)
+        return s, r
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for s, r in ex.map(job, todo):
+            statuses.append(r["status"])
+            rejected += r["rejected"]
+            if r["dropped"]:
+                dropped.append(r["dropped"])
+            elif r["status"]["status"] != "dropped":
+                results[s["key"]] = {"ok": r["ok"], "suspect": r.get("suspect", False), "partial": r.get("partial", False), "listings": r["listings"]}
+
+    if only:  # partial run: untouched sources keep their previous state
+        ran = {s["key"] for s in todo}
+        statuses += [v for k, v in prev_status.items() if k not in ran and k in {s["key"] for s in sources}]
+    known = {s["key"] for s in sources} - {d["key"] for d in dropped}
+    first_fetch = {k for k in results if k not in prev_status}
+    listings, closed = lifecycle.merge(prev_listings, results, now, CFG, known, first_fetch)
+    live_ids = {l["id"] for l in listings}
+    archive = lifecycle.update_archive(archive, closed, now, CFG, live_ids)
+    listings.sort(key=lambda l: (l["posted"] or l["first_seen"]), reverse=True)
+
+    kept_by_key = {}
+    for l in listings:
+        kept_by_key[lifecycle.source_key(l["id"])] = kept_by_key.get(lifecycle.source_key(l["id"]), 0) + 1
+    for st in statuses:
+        st["kept"] = kept_by_key.get(st["key"], 0)
+    for d in dropped:
+        d.setdefault("company", "")
+    statuses.sort(key=lambda s: (s["status"] in ("ok", "dropped"), s["status"] != "failed", s["key"].lower()))
+    gen = now.isoformat(timespec="seconds")
+    common.save_json("web/data/listings.json", {"generated": gen, "listings": listings})
+    common.save_json("web/data/archive.json", {"generated": gen, "listings": archive})
+    common.save_json("web/data/status.json", {"generated": gen, "sources": statuses, "dropped": dropped,
+                                              "totals": {"open": sum(1 for l in listings if l["status"] == "open"),
+                                                         "stale": sum(1 for l in listings if l["status"] == "stale"),
+                                                         "internships": sum(1 for l in listings if l["type"] == "internship"),
+                                                         "jobs": sum(1 for l in listings if l["type"] == "job")}})
+    if not only:  # a partial run must not overwrite the full review file
+        (ROOT / "debug").mkdir(exist_ok=True)
+        (ROOT / "debug" / "rejected_titles.txt").write_text("\n".join(sorted(set(rejected))) + "\n", encoding="utf-8")
+    live_urls = {l["url"] for l in listings}
+    pruned = {k: v for k, v in detail_cache.items() if rules.clean_url(v.get("externalUrl") or "") in live_urls}
+    (FETCH_CACHE / "workday_detail.json").write_text(json.dumps(pruned), encoding="utf-8")
+    (FETCH_CACHE / "verdicts.json").write_text(json.dumps(verdicts), encoding="utf-8")
+    bad = [s for s in statuses if s["status"] in ("failed", "suspect", "partial")]
+    print(f"\nlistings={len(listings)} (internships={sum(1 for l in listings if l['type']=='internship')}) closed_now={len(closed)} "
+          f"archive={len(archive)} sources_ok={sum(1 for s in statuses if s['status']=='ok')} failing={len(bad)} dropped={len(dropped)} rejected_titles={len(set(rejected))}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

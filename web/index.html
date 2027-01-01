@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Opportunity Radar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#list">Skip to listings</a>
+<header>
+  <div class="wrap head">
+    <h1>Opportunity Radar</h1>
+    <p id="summary" class="muted" aria-live="polite">Loading…</p>
+  </div>
+  <nav class="wrap tabs" role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-internships" data-tab="internships" aria-selected="true">Internships <span class="count" id="n-internships"></span></button>
+    <button role="tab" id="tab-jobs" data-tab="jobs" aria-selected="false">Jobs <span class="count" id="n-jobs"></span></button>
+    <button role="tab" id="tab-programs" data-tab="programs" aria-selected="false">Programs</button>
+    <button role="tab" id="tab-sources" data-tab="sources" aria-selected="false">Sources</button>
+  </nav>
+</header>
+<main class="wrap">
+  <section id="filters" aria-label="Filters">
+    <div class="row">
+      <label class="grow">Search<input id="f-search" type="search" placeholder="title, company, skill…" autocomplete="off"></label>
+      <label>Company<select id="f-company"><option value="">All</option></select></label>
+      <label>Location<select id="f-location"><option value="">All</option></select></label>
+      <label>Level<select id="f-level"><option value="">All</option><option value="intern">Intern</option><option value="entry">Entry</option><option value="mid">Mid</option><option value="senior">Senior</option></select></label>
+    </div>
+    <div class="row chips" id="f-tags" role="group" aria-label="Tags"></div>
+    <div class="row checks">
+      <label><input type="checkbox" id="f-new"> New in 48h</label>
+      <label><input type="checkbox" id="f-closing"> Closing soon (7 days)</label>
+      <label><input type="checkbox" id="f-saved"> Saved only</label>
+      <label><input type="checkbox" id="f-hideapplied"> Hide applied</label>
+      <label><input type="checkbox" id="f-closed"> Include closed (last 30 days)</label>
+      <button id="f-reset" type="button" class="link">Reset filters</button>
+    </div>
+    <p class="muted small">Saved and Applied marks are stored only in this browser (localStorage). They are not synced anywhere.</p>
+  </section>
+  <p id="result-count" class="muted" aria-live="polite"></p>
+  <div id="list" tabindex="-1"></div>
+  <div class="center"><button id="more" type="button" hidden>Show more</button></div>
+  <section id="programs" hidden>
+    <h2>Programs</h2>
+    <p>Programs (GSoC, hackathons, fellowships) are coming soon. Nothing is listed here until real, verified data exists.</p>
+  </section>
+  <section id="sources" hidden></section>
+  <aside class="manual" aria-labelledby="manual-h">
+    <h2 id="manual-h">Check these manually</h2>
+    <ul>
+      <li><a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">National Career Service (ncs.gov.in)</a></li>
+      <li><a href="https://internship.aicte-india.org/" target="_blank" rel="noopener">AICTE internship portal</a></li>
+      <li><a href="https://pminternship.mca.gov.in/" target="_blank" rel="noopener">PM Internship Scheme</a></li>
+    </ul>
+  </aside>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

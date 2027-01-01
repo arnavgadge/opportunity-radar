@@ -1,5 +1,6 @@
 """Shared helpers: polite HTTP, slug guessing, config loading. Standard library only."""
 import json
+import os
 import re
 import sys
 import threading
@@ -27,7 +28,7 @@ _next_ok = {}  # host -> earliest time of next request
 def _wait(host):
     if host.endswith(".myworkdayjobs.com"):
         host = "myworkdayjobs.com"  # all tenants share one rate limit (429 seen when hitting them in parallel)
-    gap = 2.5 if host == "myworkdayjobs.com" else MIN_GAP  # Workday returns 429 when hit faster
+    gap = 4.0 if host == "myworkdayjobs.com" else MIN_GAP  # Workday returns 429 when hit faster
     with _lock:
         now = time.monotonic()
         at = max(now, _next_ok.get(host, 0.0))
@@ -46,7 +47,8 @@ def http(url, body=None, timeout=30):
         data = json.dumps(body).encode()
         headers["Content-Type"] = "application/json"
     last = (0, "")
-    for attempt in range(2):
+    retries_429, retries_other = 2, 1  # 429: back off twice; 5xx / network error: retry once
+    while True:
         _wait(host)
         req = urllib.request.Request(url, data=data, headers=headers)
         try:
@@ -54,21 +56,31 @@ def http(url, body=None, timeout=30):
                 return r.status, r.read().decode("utf-8", "replace")
         except urllib.error.HTTPError as e:
             text = e.read().decode("utf-8", "replace")
-            if e.code < 429 or (e.code < 500 and e.code != 429):
-                return e.code, text
             last = (e.code, text)
-            if e.code == 429 and attempt == 0:
-                time.sleep(15)  # rate limited: back off, then the one allowed retry
+            if e.code == 429 and retries_429 > 0:
+                time.sleep(20 * (3 - retries_429))  # 20 s, then 40 s
+                retries_429 -= 1
+                continue
+            if e.code >= 500 and retries_other > 0:
+                retries_other -= 1
+                continue
+            return last
         except Exception as e:  # DNS failure, timeout, reset ...
             last = (0, f"{type(e).__name__}: {e}")
-    return last
+            if retries_other > 0:
+                retries_other -= 1
+                continue
+            return last
+
 
 
 def get_json(url, body=None):
     """Returns (status, parsed_json_or_None, error_text)."""
     status, text = http(url, body)
     if status != 200:
-        return status, None, text[:200]
+        if text.lstrip().startswith("<"):
+            text = "HTML error page (rate limited or blocked)" if status in (403, 429) else "HTML error page"
+        return status, None, " ".join(text.split())[:200]
     try:
         return status, json.loads(text), ""
     except ValueError as e:
@@ -85,7 +97,9 @@ def load_json(name, default=None):
 def save_json(name, obj):
     p = ROOT / name
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    tmp = p.with_name(p.name + ".tmp")  # write-then-rename so a reader never sees half a file
+    tmp.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    os.replace(tmp, p)
 
 
 def norm(s):

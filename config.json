@@ -1,14 +1,298 @@
 {
   "india": {
-    "locations": ["India", "Bengaluru", "Bangalore", "Hyderabad", "Pune", "Mumbai", "Navi Mumbai", "Thane", "Delhi", "New Delhi", "Gurgaon", "Gurugram", "Noida", "Chennai", "Kolkata", "Ahmedabad", "Kochi", "Coimbatore", "Indore", "Jaipur", "Chandigarh", "Mohali", "Bhubaneswar", "Trivandrum", "Thiruvananthapuram", "Nagpur", "Nashik", "Lucknow", "Vadodara", "Mysuru", "Mysore", "Visakhapatnam", "Surat"]
+    "locations": [
+      "India",
+      "Bengaluru",
+      "Bangalore",
+      "Hyderabad",
+      "Pune",
+      "Mumbai",
+      "Navi Mumbai",
+      "Thane",
+      "Delhi",
+      "New Delhi",
+      "Gurgaon",
+      "Gurugram",
+      "Noida",
+      "Chennai",
+      "Kolkata",
+      "Ahmedabad",
+      "Kochi",
+      "Coimbatore",
+      "Indore",
+      "Jaipur",
+      "Chandigarh",
+      "Mohali",
+      "Bhubaneswar",
+      "Trivandrum",
+      "Thiruvananthapuram",
+      "Nagpur",
+      "Nashik",
+      "Lucknow",
+      "Vadodara",
+      "Mysuru",
+      "Mysore",
+      "Visakhapatnam",
+      "Surat"
+    ]
   },
-  "title_include": ["software engineer", "software developer", "sde", "swe", "backend", "back-end", "frontend", "front-end", "full-stack", "full stack", "fullstack", "member of technical staff", "mts", "smts", "machine learning", "ml engineer", "ai engineer", "data engineer", "developer", "software intern", "engineering intern"],
-  "title_exclude": ["manager", "director", "vp", "vice president", "head of", "recruiter", "sales", "marketing", "hardware", "mechanical", "electrical", "civil", "support engineer", "solutions engineer", "sales engineer", "technician", "qa engineer", "test engineer", "network engineer", "site reliability"],
+  "title_include": [
+    "software engineer",
+    "software developer",
+    "sde",
+    "swe",
+    "backend",
+    "back-end",
+    "frontend",
+    "front-end",
+    "full-stack",
+    "full stack",
+    "fullstack",
+    "member of technical staff",
+    "mts",
+    "smts",
+    "machine learning",
+    "ml engineer",
+    "ai engineer",
+    "data engineer",
+    "developer",
+    "software intern",
+    "engineering intern",
+    "software development engineer",
+    "technical staff",
+    "applied scientist",
+    "ml intern",
+    "ai intern",
+    "data intern",
+    "backend intern",
+    "frontend intern",
+    "full stack intern",
+    "sde intern",
+    "software dev engineer"
+  ],
+  "title_exclude": [
+    "manager",
+    "director",
+    "vp",
+    "vice president",
+    "head of",
+    "recruiter",
+    "sales",
+    "marketing",
+    "hardware",
+    "mechanical",
+    "electrical",
+    "civil",
+    "support engineer",
+    "solutions engineer",
+    "sales engineer",
+    "technician",
+    "qa engineer",
+    "test engineer",
+    "network engineer",
+    "site reliability"
+  ],
   "level_rules": {
-    "intern": ["intern", "internship", "trainee", "apprentice"],
-    "entry": ["new grad", "graduate", "associate", "junior", "sde 1", "sde i", "sde-1", "early career", "entry level"],
-    "senior": ["senior", "staff", "lead", "principal", "sde 3", "sde iii"]
+    "intern": [
+      "intern",
+      "internship",
+      "trainee",
+      "apprentice"
+    ],
+    "entry": [
+      "new grad",
+      "graduate",
+      "associate",
+      "junior",
+      "sde 1",
+      "sde i",
+      "sde-1",
+      "early career",
+      "entry level"
+    ],
+    "senior": [
+      "senior",
+      "staff",
+      "lead",
+      "principal",
+      "sde 3",
+      "sde iii",
+      "sde iii",
+      "sde 3",
+      "engineer iii",
+      "sr.",
+      "sr "
+    ],
+    "mid": [
+      "sde 2",
+      "sde ii",
+      "sde-2",
+      "software engineer ii",
+      "engineer ii",
+      "software engineer 2",
+      "developer ii"
+    ]
   },
-  "expiry": {"no_signal_days": 45, "email_days": 30, "archive_days": 30, "missing_runs_to_close": 2, "suspect_drop_ratio": 0.7, "new_badge_hours": 48},
-  "_note": "Phase 0: only 'india' is used so far (coverage numbers). The rest is read by Phase 1."
+  "expiry": {
+    "no_signal_days": 45,
+    "email_days": 30,
+    "archive_days": 30,
+    "missing_runs_to_close": 2,
+    "suspect_drop_ratio": 0.7,
+    "new_badge_hours": 48
+  },
+  "_note": "All classification rules live here. 'tags': a tag applies if a 'title' phrase is in the title, or >=2 'body' phrase hits in the description.",
+  "tags": {
+    "ai-ml": {
+      "title": [
+        "machine learning",
+        "ml",
+        "ai",
+        "artificial intelligence",
+        "deep learning",
+        "nlp",
+        "computer vision",
+        "llm",
+        "genai",
+        "data scientist",
+        "applied scientist"
+      ],
+      "body": [
+        "machine learning",
+        "deep learning",
+        "pytorch",
+        "tensorflow",
+        "llm",
+        "neural network"
+      ]
+    },
+    "fullstack": {
+      "title": [
+        "full-stack",
+        "full stack",
+        "fullstack",
+        "mern"
+      ],
+      "body": [
+        "full-stack",
+        "full stack",
+        "mern",
+        "react and node"
+      ]
+    },
+    "frontend": {
+      "title": [
+        "frontend",
+        "front-end",
+        "front end",
+        "ui engineer",
+        "react"
+      ],
+      "body": [
+        "react",
+        "angular",
+        "vue"
+      ]
+    },
+    "backend": {
+      "title": [
+        "backend",
+        "back-end",
+        "back end",
+        "server-side"
+      ],
+      "body": [
+        "microservices",
+        "rest api",
+        "distributed systems"
+      ]
+    },
+    "python": {
+      "title": [
+        "python",
+        "django",
+        "flask",
+        "fastapi"
+      ],
+      "body": [
+        "python",
+        "django",
+        "flask",
+        "fastapi"
+      ]
+    },
+    "cpp": {
+      "title": [
+        "c++",
+        "cpp"
+      ],
+      "body": [
+        "c++"
+      ]
+    },
+    "java": {
+      "title": [
+        "java",
+        "spring"
+      ],
+      "body": [
+        "java",
+        "spring boot"
+      ]
+    },
+    "data": {
+      "title": [
+        "data engineer",
+        "data engineering",
+        "analytics engineer",
+        "etl"
+      ],
+      "body": [
+        "spark",
+        "airflow",
+        "etl",
+        "data pipeline"
+      ]
+    },
+    "mobile": {
+      "title": [
+        "android",
+        "ios",
+        "mobile",
+        "flutter",
+        "react native"
+      ],
+      "body": [
+        "android",
+        "ios",
+        "flutter",
+        "react native"
+      ]
+    },
+    "devops": {
+      "title": [
+        "devops",
+        "cloud",
+        "infrastructure",
+        "platform engineer",
+        "sre"
+      ],
+      "body": [
+        "kubernetes",
+        "terraform",
+        "ci/cd",
+        "docker"
+      ]
+    },
+    "open-source": {
+      "title": [
+        "open source",
+        "open-source"
+      ],
+      "body": [
+        "open source",
+        "open-source"
+      ]
+    }
+  }
 }

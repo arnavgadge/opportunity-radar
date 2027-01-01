@@ -1,26 +1,74 @@
 # Opportunity Radar
 
-A personal site that lists real, current software internships, SDE jobs and programs for one student in India.
-Data is fetched by scripts from official public job-board APIs; nothing is mocked. See `CLAUDE.md` for the full brief.
+A personal website that lists **real, current** software internships and SDE jobs in India (plus programs later), so you open one page instead of 30 sites.
+Data is pulled once a day from the public job-board APIs of about 150 companies (Greenhouse, Lever, Ashby, Workable, Recruitee, Workday, Amazon).
+Every listing has an Apply button that opens the original posting. Closed or expired listings disappear. Nothing is mocked: with no data the site says "No listings yet."
 
-**Status: Phase 0 (foundation + live verification). There is no website yet.**
+Hosting is free: a GitHub Actions job refreshes the data every day and GitHub Pages serves the `web/` folder. No server, no database.
+The full brief is in `CLAUDE.md`. Current status: **Phase 1 done** (Jobs and Internships tabs). Programs, Internshala/Unstop and more sources come in later phases.
 
-## Requirements
-- Python 3.10+ (tested on 3.14). Only the standard library is used, nothing to `pip install`.
-- Git.
+## What you need
+- Windows with **Python 3.10+** (check with `python --version`; the scripts use only the standard library, nothing to `pip install`)
+- **Git**
+- A GitHub account
 
-## Commands (Windows PowerShell, run from the project folder `d:\SDE RADAR`)
+All commands below are for **Windows PowerShell**, run from the project folder (`d:\SDE RADAR`). They also work on Linux/Mac (use `python3` if `python` is missing).
+
+## 1. Run it on your computer
 ```powershell
-python --version                          # or: py --version
-python scripts/check.py                   # one live request per provider; prints OK/FAIL with a real sample
-python scripts/check.py --save-fixtures   # same, and saves real responses to tests/fixtures/
-python scripts/discover.py --limit 20     # quick test on the first 20 companies
-python scripts/discover.py                # full run (long: about 30 min for most providers; Workday is slower)
+cd "d:\SDE RADAR"
+python scripts/fetch.py            # downloads listings (takes several minutes; Workday is slow on purpose)
+python -m http.server 8000 --directory web
 ```
-The commands are identical on the Linux GitHub Actions runner (use `python3` there if `python` is missing).
-`discover.py` caches results in `.cache/discover.json`; if it is interrupted, run it again and it resumes.
-Delete `.cache` to force a fresh run. Outputs: `sources.json`, `discover_report.txt`.
+Open http://localhost:8000 in your browser. (Opening `index.html` by double-click will not work, because browsers block loading the JSON files from `file://`.)
+Press Ctrl+C in the terminal to stop the server.
+
+Other useful commands:
+```powershell
+python -m unittest discover -s tests          # unit tests (run on real captured responses)
+python scripts/check.py                       # one live request per provider: OK/FAIL with a real sample
+python scripts/fetch.py --only "greenhouse|Stripe"    # fetch a single source (partial run)
+python scripts/discover.py                    # re-discover which platform each company uses (slow, resumable)
+```
+`scripts/discover.py` writes `sources.json`. `scripts/fetch.py` only reads it, so you may run both at the same time. New Workday tenants found by a later discovery run are picked up by the next `fetch.py` run automatically.
+
+## 2. Put it on GitHub (first time)
+The repository is https://github.com/arnavgadge/opportunity-radar (public).
+```powershell
+git status
+git push -u origin main         # only when you are ready: this publishes the code
+```
+## 3. Turn on GitHub Pages
+1. Open the repository on github.com, then **Settings -> Pages**.
+2. Under **Build and deployment -> Source**, choose **GitHub Actions**.
+3. Under **Settings -> Actions -> General -> Workflow permissions**, choose **Read and write permissions** and save.
+
+## 4. Run the workflow once
+1. Open the **Actions** tab, choose **Update listings and deploy** in the left list.
+2. Click **Run workflow -> Run workflow**.
+3. Wait for both jobs (`build`, `deploy`) to turn green. The site address is shown in the `deploy` job and under Settings -> Pages
+   (normally https://arnavgadge.github.io/opportunity-radar/).
+
+After that it runs by itself every day at 06:00 IST. Each run commits the refreshed `web/data/*.json` files.
+The `debug` artifact on each run has `rejected_titles.txt`: India job titles the filters rejected, so you can spot good jobs that were wrongly filtered out.
+
+## How it works (short)
+| Piece | Where |
+|---|---|
+| Filters (India cities, title include/exclude, levels, tags, expiry) | `config.json` (edit this, not the code) |
+| Which company uses which job platform | `sources.json` (generated), `custom.json` (hand-added) |
+| Fetch + lifecycle rules | `scripts/fetch.py`, `scripts/lifecycle.py` |
+| One file per job platform | `scripts/providers/` |
+| The website | `web/index.html`, `web/app.js`, `web/style.css` |
+| Generated data | `web/data/listings.json`, `archive.json`, `status.json` |
+
+Rules of the game: a listing closes when its deadline passes or when it is missing from its source on 2 successful runs in a row.
+If a source fails, its old listings stay (marked stale) and the Sources tab shows the real error. Closed listings are kept in `archive.json` for 30 days.
+Saved/Applied marks live only in your browser (localStorage).
 
 ## Troubleshooting
-- Garbled characters in the console: the scripts force UTF-8 output; if it still looks wrong run `chcp 65001`.
-- `HTTP 429` in a result: the site is rate limiting. Wait a few minutes and run again; do not lower the delays.
+- **Page says "No listings yet."** Run `python scripts/fetch.py` first, and serve with `python -m http.server`, not by double-click.
+- **Garbled characters in PowerShell:** the scripts force UTF-8; if it still looks wrong run `chcp 65001`.
+- **`HTTP 429` on a Workday source:** Workday is rate limiting. The scripts back off and retry on their own; the source shows as `partial` and catches up on the next run.
+- **Workflow fails at "Commit refreshed data":** you skipped step 3 part 3 (Read and write permissions).
+- **A company is missing:** it may use its own careers site (no public API). See `discover_report.txt` -> NOT FOUND.
