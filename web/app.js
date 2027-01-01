@@ -43,7 +43,7 @@
   function pool() {
     var want = state.tab === "internships" ? "internship" : state.tab === "programs" ? "program" : "job";
     var all = state.listings.concat(filters.closed && state.archive ? state.archive : []);
-    return all.filter(function (l) { return l.type === want || (want === "job" && l.type === "post"); });
+    return all.filter(function (l) { return !l.duplicate_of && (l.type === want || (want === "job" && l.type === "post")); });
   }
   function matches(l) {
     var f = filters;
@@ -77,8 +77,12 @@
     fillSelect("f-company", Object.keys(comp).sort(), filters.company);
     fillSelect("f-location", Object.keys(loc).sort(), filters.location);
     var box = $("f-tags"); box.textContent = "";
-    Object.keys(tags).sort().forEach(function (t) {
-      var b = el("button", "", t); b.type = "button";
+    var PRIORITY = [["ai-ml", "AI/ML"], ["fullstack", "Full-stack"], ["backend", "Backend"], ["python", "Python"], ["cpp", "C++"], ["open-source", "Open source"]];
+    var names = {}, order = [];
+    PRIORITY.forEach(function (p) { names[p[0]] = p[1]; order.push(p[0]); });  // owner priorities first, always shown
+    Object.keys(tags).sort().forEach(function (t) { if (!names[t]) { names[t] = t; order.push(t); } });
+    order.forEach(function (t) {
+      var b = el("button", PRIORITY.some(function (p) { return p[0] === t; }) ? "priority" : "", names[t]); b.type = "button";
       b.setAttribute("aria-pressed", activeTags().indexOf(t) >= 0 ? "true" : "false");
       b.addEventListener("click", function () {
         var a = activeTags().slice(), i = a.indexOf(t);
@@ -132,6 +136,15 @@
         det = el("div", "detail");
         if (l.requirements) { det.appendChild(el("h3", "", "Requirements")); det.appendChild(el("pre", "", l.requirements)); }
         if (l.description) { det.appendChild(el("h3", "", "Description")); det.appendChild(el("pre", "", l.description)); }
+        if (l.alt_sources && l.alt_sources.length) {
+          var also = el("p", "muted small", "Also listed on: ");
+          l.alt_sources.forEach(function (a, i) {
+            if (!/^https?:\/\//.test(a.url)) return;
+            if (i) also.appendChild(document.createTextNode(", "));
+            var al = el("a", "", a.source); al.setAttribute("href", a.url); al.setAttribute("target", "_blank"); al.setAttribute("rel", "noopener"); also.appendChild(al);
+          });
+          det.appendChild(also);
+        }
         if (!l.requirements && !l.description) det.appendChild(el("p", "muted", "Open for details on the original posting."));
         var a = el("a", "apply", "Apply on original posting");
         a.setAttribute("href", /^https?:\/\//.test(l.url) ? l.url : "#"); a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener");
@@ -214,7 +227,7 @@
 
   function summary() {
     var n = { internship: 0, job: 0, program: 0 };
-    state.listings.forEach(function (l) { var t = l.type === "post" ? "job" : l.type; if (n[t] !== undefined) n[t]++; });
+    state.listings.forEach(function (l) { if (l.duplicate_of) return; var t = l.type === "post" ? "job" : l.type; if (n[t] !== undefined) n[t]++; });
     $("n-internships").textContent = n.internship; $("n-jobs").textContent = n.job;
     var st = state.status, bad = st ? st.sources.filter(function (s) { return s.status === "failed" || s.status === "suspect"; }).length : 0;
     $("summary").textContent = "Updated " + ago(state.generated) + " · " + n.internship + " internships · " + n.job + " jobs" + (n.program ? " · " + n.program + " programs" : "") +

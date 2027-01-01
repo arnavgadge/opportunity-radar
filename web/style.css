@@ -47,3 +47,5 @@ table{width:100%;border-collapse:collapse;font-size:.85rem}th,td{text-align:left
 
 .section-head{margin:20px 0 6px}
 .credit{margin:20px 0 8px;font-size:.85rem}
+.chips button.priority{font-weight:600}
+@media(max-width:420px){.tabs{gap:0}.tabs button{padding:10px 8px;font-size:.92rem}.tabs .count{display:none}}

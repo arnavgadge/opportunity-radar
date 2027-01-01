@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import common  # noqa: E402
+import dedupe  # noqa: E402
 import fetch  # noqa: E402
 import lifecycle  # noqa: E402
 import rules  # noqa: E402
@@ -544,6 +545,45 @@ class TestSkippedSources(unittest.TestCase):
         self.assertEqual(listings[0]["status"], "open")
         self.assertEqual(listings[0]["missing_runs"], 0)
         self.assertFalse(closed)
+
+
+def mk(id_, source, company, title, location, **kw):
+    d = {"id": id_, "source": source, "type": "job", "status": "open", "company": company, "title": title, "location": location,
+         "url": f"https://x.test/{id_}", "description": "", "requirements": "", "deadline": "", "first_seen": "2027-01-01", "alt_sources": []}
+    d.update(kw)
+    return d
+
+
+class TestDedupe(unittest.TestCase):
+    def test_same_company_title_city_merge_richest_wins_and_others_listed(self):
+        a = mk("greenhouse|Acme|1", "greenhouse", "Acme Inc.", "Software Engineer", "Pune, India", description="x" * 3000, requirements="Python")
+        b = mk("lever|Acme|2", "lever", "ACME", "Software  Engineer", "Pune")
+        c = mk("lever|Acme|3", "lever", "Acme", "Software Engineer", "Bengaluru, India")
+        out = dedupe.apply([b, a, c])
+        self.assertIsNone(a.get("duplicate_of"))
+        self.assertEqual(b["duplicate_of"], a["id"])
+        self.assertNotIn("duplicate_of", c)  # different city is a different listing
+        self.assertEqual([x["source"] for x in a["alt_sources"]], ["lever"])
+        d2 = mk("lever|Acme|4", "lever", "Acme", "Software Engineer", "Bengaluru")
+        dedupe.apply([c, d2])
+        self.assertNotIn("duplicate_of", d2)  # same source twice (two requisitions) is not a cross-source duplicate
+        dedupe.apply([b, a, c])
+        self.assertEqual(len(out), 3)  # nothing is deleted, so the lifecycle still tracks every record
+
+    def test_rerun_is_idempotent_and_feeds_with_credit_terms_never_merge(self):
+        a = mk("greenhouse|Acme|1", "greenhouse", "Acme", "Backend Engineer", "Pune", description="d" * 900)
+        h = mk("himalayas|Himalayas|9", "himalayas", "Acme", "Backend Engineer", "Pune")
+        dedupe.apply([a, h]); dedupe.apply([a, h])
+        self.assertNotIn("duplicate_of", h)
+        self.assertEqual(a["alt_sources"], [])
+
+    def test_closed_and_programs_are_left_alone(self):
+        a = mk("a|1", "amazon", "Acme", "SDE", "Pune", description="d" * 900)
+        b = mk("b|1", "lever", "Acme", "SDE", "Pune", status="closed")
+        p1 = mk("p|1", "unstop", "Acme", "Hack", "Online", type="program")
+        p2 = mk("p|2", "programs", "Acme", "Hack", "Online", type="program")
+        dedupe.apply([a, b, p1, p2])
+        self.assertTrue(all("duplicate_of" not in x for x in (a, b, p1, p2)))
 
 
 if __name__ == "__main__":

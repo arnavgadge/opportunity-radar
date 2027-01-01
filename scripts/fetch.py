@@ -15,6 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common  # noqa: E402
+import dedupe  # noqa: E402
 import lifecycle  # noqa: E402
 import rules  # noqa: E402
 from providers import (adzuna, amazon, ashby, greenhouse, himalayas, hackernews, jooble, lever, programs, recruitee,  # noqa: E402
@@ -235,6 +236,7 @@ def main():
     listings, closed = lifecycle.merge(prev_listings, results, now, CFG, known, first_fetch)
     live_ids = {l["id"] for l in listings}
     archive = lifecycle.update_archive(archive, closed, now, CFG, live_ids)
+    dedupe.apply(listings)
     listings.sort(key=lambda l: (l["posted"] or l["first_seen"]), reverse=True)
 
     kept_by_key = {}
@@ -274,6 +276,15 @@ def main():
     bad = [s for s in statuses if s["status"] in ("failed", "suspect", "partial")]
     print(f"\nlistings={len(listings)} (internships={sum(1 for l in listings if l['type']=='internship')}) closed_now={len(closed)} "
           f"archive={len(archive)} sources_ok={sum(1 for s in statuses if s['status']=='ok')} failing={len(bad)} dropped={len(dropped)} rejected_titles={len(set(rejected))}")
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:  # visible on the Actions run page; failures are warnings, never a failed workflow
+        lines = [f"### Opportunity Radar: {len(listings)} listings, {len(bad)} source(s) need attention\n"]
+        for s_ in bad + [x for x in statuses if x["status"] == "not_configured"]:
+            lines.append(f"- **{s_['key']}**: {s_['status']} {s_.get('error', '')[:160]}")
+            if s_["status"] in ("failed", "suspect"):
+                print(f"::warning title=Source {s_['key']} {s_['status']}::{s_.get('error', '')[:160]}")
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
     return 0
 
 
